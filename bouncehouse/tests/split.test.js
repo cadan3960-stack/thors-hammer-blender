@@ -1,0 +1,14 @@
+// node tests/split.test.js : checks the listening half of the splitter (js/unmix.js) on sounds whose notes are known. No model or browser needed.
+const assert = require('assert'); globalThis.window = globalThis; require('../js/music.js'); if (!globalThis.Music) globalThis.Music = require('../js/music.js'); require('../js/instruments.js'); require('../js/fft.js'); const U = require('../js/unmix.js'), SR = 44100;
+const f1 = (ref, est, tol) => { const u = new Set(); let n = 0; for (const r of ref) { const i = est.findIndex((e, k) => !u.has(k) && e.p === r.p && Math.abs(e.t - r.t) < tol); if (i >= 0) { u.add(i); n++; } } return 2 * n / (ref.length + est.length || 1); };
+for (const [kit, bpm, sec] of [['s_house', 96.5, 40], ['s_808', 128, 40], ['s_dusty', 82, 45]]) {
+  const x = new Float32Array(SR * sec), b = 60 / bpm, lead = .37, ref = []; for (let q = 0; lead + q * b / 2 < sec - 1; q++) { const t = lead + q * b / 2, hit = (p, v) => { ref.push({ p, t, v }); const s = Inst.drumHit(kit, p), o = Math.round(t * SR); for (let i = 0; i < s.length && o + i < x.length; i++) x[o + i] += s[i] * v * .5; }; hit(42, .5); if (q % 8 === 0 || q % 8 === 5) hit(36, .9); if (q % 4 === 2) hit(38, .9); }
+  const h = U.drumHits(x), g = U.build([x, null, null, null, null, null].map(a => a || new Float32Array(x.length)), {}, sec), one = g.pad ? 4 * b - g.pad : 0, r = [36, 38, 42].map(p => +f1(ref.filter(n => n.p === p), h.filter(n => n.p === p), .012).toFixed(2)); let off = ((lead - (-g.pad)) / b) % 4; off = Math.min(off, 4 - off) * b;
+  console.log(kit, 'tempo', g.bpm, '/', bpm, 'kick snare hat', r.join(' '), 'bar line off by', (off * 1000).toFixed(1), 'ms'); assert(Math.abs(g.bpm - bpm) < .03); assert(r[0] > .95 && r[1] > .9 && r[2] > .7); assert(off < .008); assert(g.steady);
+}
+{ // a pitch map with two chords, one repeated note and an overtone
+  const F = 600, K = 88, ft = 256 / 22050, note = new Float32Array(F * K), on = new Float32Array(F * K), put = (p, a, b, v = .8) => { for (let f = a; f < b; f++) note[f * K + p - 21] = v; for (const [d, w] of [[-1, .3], [0, .9], [1, .3]]) on[(a + d) * K + p - 21] = w; }; for (const p of [60, 64, 67]) put(p, 50, 200); for (const p of [57, 60, 65]) put(p, 250, 400); put(72, 420, 450); put(72, 452, 500);
+  const n = U.decode(note, on, F, ft); assert.strictEqual(n.length, 8); assert(n.every(q => Math.abs(q.t / ft - Math.round(q.t / ft)) < 1e-6)); assert.deepStrictEqual(n.filter(q => q.p === 72).map(q => Math.round(q.t / ft)), [420, 452]); console.log('note maps read back', n.length, 'of 8');
+}
+for (const [k, s] of [[0, 'major'], [9, 'minor'], [6, 'minor'], [10, 'major']]) { const sc = s === 'major' ? [0, 4, 7, 0, 5, 9, 7, 11, 2, 0] : [0, 3, 7, 0, 5, 8, 7, 10, 2, 0], r = U.key(sc.map(d => ({ p: 48 + (k + d) % 12, d: .5 }))); assert.strictEqual(r.key, k); assert.strictEqual(r.scale, s); } console.log('keys ok');
+console.log('all good');

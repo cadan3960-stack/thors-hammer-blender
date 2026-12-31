@@ -24,7 +24,7 @@
       <output id="pos" aria-label="Position"><b>1.1</b><span>0:00</span></output>
     </div>
     <div class="grp" id="meta">
-      <label class="num">Tempo<input id="bpm" type="number" min="40" max="240" inputmode="numeric"></label>
+      <label class="num">Tempo<input id="bpm" type="number" min="40" max="240" step="any" inputmode="decimal"></label>
       <button data-a="tap" title="Tap the beat to set the tempo">Tap</button>
       <label class="num">Key<select id="key"></select></label>
       <select id="scale" aria-label="Scale"></select>
@@ -52,8 +52,10 @@
   <section id="dock" aria-label="Editor"><div id="grip" title="Drag to resize"></div><div id="dtabs" role="tablist"></div><div id="dbody"></div></section>
 </div>
 <dialog id="dlg"></dialog>
+<section id="job" hidden aria-label="Splitting a song"></section>
 <div id="toast" role="status" aria-live="polite"></div>
 <input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple hidden aria-label="Import audio files">
+<input id="sfile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" hidden aria-label="Choose a song to split">
 <input id="pfile" type="file" accept=".json,application/json" hidden aria-label="Open a project file">
 <script src="js/vendor/lame.min.js" defer></script>
 <script src="js/music.js"></script>
@@ -64,5 +66,6 @@
 <script src="js/app.js"></script>
 <script src="js/editors.js"></script>
 <script src="js/panels.js"></script>
+<script src="js/splitter.js"></script>
 </body>
 </html>
