@@ -1,0 +1,24 @@
+// node tests/tune.test.js : sings known wrong notes, checks the tuner lands them in key.
+const T = require('../js/tune.js'), assert = require('assert'), sr = 44100;
+let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const pcs = [0, 2, 3, 5, 7, 8, 10], want = [60, 63, 65, 67, 70, 68, 67, 55, 72];
+const notes = want.map((m, i) => ({ t: .1 + i * .62, d: .55, m, v: 'aoeiu'[i % 5], c: 1 }));
+const x = T.demoVoice(sr, notes, rnd);
+let t0 = Date.now(); const an = T.analyze(x, sr); const ta = Date.now() - t0;
+const mid = (a, n) => { const o = []; for (let t = n.t + .2; t < n.t + n.d - .08; t += .01) { const f = a.f0[Math.round(t / .01)]; if (f) o.push(f); } o.sort((p, q) => p - q); return o; };
+const cents = a => notes.map((n, i) => { const o = mid(a, n); return o.length ? Math.round(100 * (o[o.length >> 1] - want[i])) : NaN; });
+const spread = a => notes.map(n => { const o = mid(a, n); return Math.round(100 * (o[Math.floor(o.length * .9)] - o[Math.floor(o.length * .1)])); });
+console.log('before (cents off)', cents(an).join(' '), '| wobble', spread(an).join(' '), '| notes', an.notes.length);
+t0 = Date.now(); const [y] = T.retune(x, sr, an, { amount: 1, speed: 0, pcs }); const tr = Date.now() - t0;
+const a2 = T.analyze(y, sr); console.log('hard tune        ', cents(a2).join(' '), '| wobble', spread(a2).join(' '));
+cents(a2).forEach(c => assert(Math.abs(c) < 12, 'hard tune off by ' + c)); spread(a2).forEach(c => assert(c < 25));
+const [z] = T.retune(x, sr, an, { amount: .7, speed: 90, pcs }); const a3 = T.analyze(z, sr); console.log('natural          ', cents(a3).join(' '), '| wobble', spread(a3).join(' '));
+const ix = an.notes.findIndex(n => n.a <= notes[2].t + .3 && n.b > notes[2].t + .3); const [e] = T.retune(x, sr, an, { amount: 1, speed: 0, pcs }, { [ix]: 68 }); const ec = cents(T.analyze(e, sr))[2]; console.log('edited note 65->68:', ec); assert(Math.abs(ec - 300) < 15);
+const h = T.retune(x, sr, an, { amount: 1, speed: 0, pcs, harm: [2, 4] }); assert(h.length === 2 && h[0].every(Number.isFinite));
+const [oct] = T.retune(x, sr, an, { amount: 1, speed: 0, pcs, shift: -5 }); const oc = cents(T.analyze(oct, sr)); console.log('shift -5         ', oc.join(' ')); 
+const L = new T.LiveTuner(sr); L.set({ pcs, speed: 0, amount: 1 }); const lv = new Float32Array(x.length); for (let i = 0; i + 128 <= x.length; i += 128) L.process(x.subarray(i, i + 128), lv.subarray(i, i + 128));
+const al = T.analyze(lv, sr), lc = cents(al); console.log('live             ', lc.join(' '), '| wobble', spread(al).join(' ')); lc.forEach(c => assert(Math.abs(c) < 25, 'live off by ' + c));
+const rms = a => Math.sqrt(a.reduce((p, q) => p + q * q, 0) / a.length); console.log('level in/out/live', rms(x).toFixed(3), rms(y).toFixed(3), rms(lv).toFixed(3)); assert(rms(y) / rms(x) > .7 && rms(y) / rms(x) < 1.4);
+let jump = 0, ij = 0; for (let i = 1; i < x.length; i++) { jump = Math.max(jump, Math.abs(y[i] - y[i - 1])); ij = Math.max(ij, Math.abs(x[i] - x[i - 1])); } console.log('largest sample step in/out', ij.toFixed(3), jump.toFixed(3));
+console.log('key', T.findKey(a2), `| ${(x.length / sr).toFixed(1)}s audio: analyze ${ta}ms, retune ${tr}ms`);
+console.log('ok');

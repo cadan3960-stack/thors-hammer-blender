@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bouncehouse studio</title>
+<meta name="claude:search" content="Bouncehouse studio is a browser music studio (DAW) like BandLab or GarageBand. Generate a beat in 16 genres, edit it in a piano roll or drum grid, play piano, guitar, drums and 70+ instruments, record or import vocals, Auto-Tune them live or note by note, mix with effects, and export MP3, WAV, stems or MIDI. Dark wine-red layout with candy-coloured clips on a timeline.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <h1><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 28V13c0-3 2-4 4-4V5a3 3 0 0 1 6 0v3c3-3 7-3 10 0V5a3 3 0 0 1 6 0v4c2 0 4 1 4 4v15z" fill="#ff7a59"/><path d="M11 28V19a6 6 0 0 1 12 0v9z" fill="#240b18"/><circle cx="17" cy="21" r="3" fill="#ffd34d"/></svg><span>Bouncehouse</span></h1>
+    <input id="songName" aria-label="Song name" maxlength="60" autocomplete="off" spellcheck="false">
+    <div class="grp" id="hist"><button class="ic" data-a="undo" aria-label="Undo" title="Undo (Ctrl+Z)"></button><button class="ic" data-a="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"></button></div>
+    <div id="transport">
+      <button class="ic" data-a="home" aria-label="Back to start" title="Back to start (Enter)"></button>
+      <button id="play" data-a="play" aria-label="Play" title="Play or stop (Space)"></button>
+      <button id="rec" data-a="rec" aria-label="Record" title="Record onto the selected track (R)"></button>
+      <button class="ic" data-a="loop" aria-label="Loop" title="Loop the marked region (L)"></button>
+      <button class="ic" data-a="metro" aria-label="Metronome" title="Metronome (M)"></button>
+      <output id="pos" aria-label="Position"><b>1.1</b><span>0:00</span></output>
+    </div>
+    <div class="grp" id="meta">
+      <label class="num">Tempo<input id="bpm" type="number" min="40" max="240" inputmode="numeric"></label>
+      <button data-a="tap" title="Tap the beat to set the tempo">Tap</button>
+      <label class="num">Key<select id="key"></select></label>
+      <select id="scale" aria-label="Scale"></select>
+      <label class="num">Swing<input id="swing" type="range" min="0" max="1" step=".05"></label>
+    </div>
+    <div class="grp end"><span id="saved" role="status"></span><claude-share hidden><button>Share</button></claude-share><button class="cta" data-a="export">Export</button></div>
+  </header>
+  <nav id="rail" aria-label="Tools"></nav>
+  <aside id="panel" aria-label="Tool panel"></aside>
+  <main id="arr">
+    <div id="tools">
+      <button data-a="addTrack" class="soft">Add track</button>
+      <span class="sep"></span>
+      <button class="ic" data-a="split" aria-label="Split" title="Split clip at playhead (S)"></button>
+      <button class="ic" data-a="dup" aria-label="Duplicate" title="Duplicate clip (Ctrl+D)"></button>
+      <button class="ic" data-a="del" aria-label="Delete" title="Delete clip (Del)"></button>
+      <span class="sep"></span>
+      <label>Snap <select id="snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value=".25">1/16</option><option value="0">Off</option></select></label>
+      <button class="ic phone" data-a="metro" aria-label="Metronome"></button>
+      <span class="gap"></span>
+      <button class="ic" data-a="zoomOut" aria-label="Zoom out" title="Zoom out (-)"></button><button data-a="fit" title="Fit the song (F)">Fit</button><button class="ic" data-a="zoomIn" aria-label="Zoom in" title="Zoom in (+)"></button>
+    </div>
+    <div id="tl" tabindex="0" aria-label="Arrangement"><div id="ruler"></div><div id="rows"></div><div id="ph" aria-hidden="true"></div></div>
+  </main>
+  <section id="dock" aria-label="Editor"><div id="grip" title="Drag to resize"></div><div id="dtabs" role="tablist"></div><div id="dbody"></div></section>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac" multiple hidden aria-label="Import audio files">
+<input id="pfile" type="file" accept=".json,application/json" hidden aria-label="Open a project file">
+<script src="js/vendor/lame.min.js" defer></script>
+<script src="js/music.js"></script>
+<script src="js/soundmap.js"></script>
+<script src="js/instruments.js"></script>
+<script src="js/tune.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+<script src="js/editors.js"></script>
+<script src="js/panels.js"></script>
+</body>
+</html>
