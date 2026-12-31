@@ -22,5 +22,15 @@
       for (let k = 0; k < B; k++) { const m = (n - k) & (n - 1), ar = (re[k] + re[m]) / 2, ai = (im[k] - im[m]) / 2, br = (im[k] + im[m]) / 2, bi = (re[m] - re[k]) / 2; out[f * B + k] = Math.hypot(ar, ai); if (f + 1 < F) out[(f + 1) * B + k] = Math.hypot(br, bi); }
     } return { F, B, m: out };
   }
-  root.FFT = { fft, hann, mags }; if (typeof module !== 'undefined') module.exports = root.FFT;
+  /* the same numbers as mags, but only a few rows are kept at a time: a whole song held at once takes hundreds of megabytes */
+  function rows(x, n, hop, keep = 64) { // x may be 16-bit
+    const F = Math.floor(x.length / hop) + 1, B = n / 2, w = x instanceof Int16Array ? hann(n).map(v => v / 32767) : hann(n), re = new Float64Array(n), im = new Float64Array(n), has = new Int32Array(keep).fill(-1), mem = Array.from({ length: keep }, () => [new Float32Array(B), new Float32Array(B)]);
+    return { F, B, row(f) {
+      const q = f >> 1, s = q % keep, o = mem[s]; if (has[s] !== q) {
+        const a = 2 * q * hop - B, b = a + hop; for (let i = 0; i < n; i++) { re[i] = (x[a + i] || 0) * w[i]; im[i] = (x[b + i] || 0) * w[i]; } fft(re, im);
+        for (let k = 0; k < B; k++) { const m = (n - k) & (n - 1), ar = (re[k] + re[m]) / 2, ai = (im[k] - im[m]) / 2, br = (im[k] + im[m]) / 2, bi = (re[m] - re[k]) / 2; o[0][k] = Math.hypot(ar, ai); o[1][k] = Math.hypot(br, bi); } has[s] = q;
+      } return o[f & 1];
+    } };
+  }
+  root.FFT = { fft, hann, mags, rows }; if (typeof module !== 'undefined') module.exports = root.FFT;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

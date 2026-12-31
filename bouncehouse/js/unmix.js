@@ -2,38 +2,38 @@
    No page or audio-context code in here, so it runs in a worker (js/split-worker.js) and in tests (tests/split.test.js). */
 (function (root) {
   'use strict';
-  const { mags } = root.FFT || require('./fft.js'), SR = 44100, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const { rows } = root.FFT || require('./fft.js'), SR = 44100, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const STEMS = ['drums', 'bass', 'other', 'vocals', 'guitar', 'piano'];
   const pct = (a, q) => { const b = Float32Array.from(a).sort(); return b.length ? b[clamp(Math.floor(q * (b.length - 1)), 0, b.length - 1)] : 0; }, med = a => pct(a, .5), sum = a => { let s = 0; for (const v of a) s += v; return s; };
-  const rms = (x, a = 0, b = x.length) => { let s = 0; a = Math.max(0, a | 0); b = Math.min(x.length, b | 0); for (let i = a; i < b; i++) s += x[i] * x[i]; return Math.sqrt(s / Math.max(1, b - a)); };
+  const unit = x => x instanceof Int16Array ? 1 / 32767 : 1; // parts may come as 16-bit samples, to save memory
+  const rms = (x, a = 0, b = x.length) => { let s = 0; a = Math.max(0, a | 0); b = Math.min(x.length, b | 0); for (let i = a; i < b; i++) s += x[i] * x[i]; return Math.sqrt(s / Math.max(1, b - a)) * unit(x); };
 
-  /* rise in level inside a frequency band, one value per frame */
-  function flux(S, lo, hi, sr, n) {
-    const a = Math.max(1, Math.round(lo * n / sr)), b = Math.min(S.B, Math.max(a + 1, Math.round(hi * n / sr))), o = new Float32Array(S.F), lv = new Float32Array(S.F);
-    for (let f = 0; f < S.F; f++) { let r = 0, l = 0; for (let k = a; k < b; k++) { const v = S.m[f * S.B + k], p = f > 1 ? S.m[(f - 2) * S.B + k] : 0; l += v * v; if (v > p) r += v - p; } o[f] = r / Math.sqrt(b - a); lv[f] = Math.sqrt(l / (b - a)); } return { r: o, l: lv };
+  /* rise in level inside each frequency band, one value per frame */
+  function flux(S, bands, sr, n) {
+    const o = bands.map(([lo, hi]) => { const a = Math.max(1, Math.round(lo * n / sr)); return { a, b: Math.min(S.B, Math.max(a + 1, Math.round(hi * n / sr))), r: new Float32Array(S.F), l: new Float32Array(S.F) }; });
+    for (let f = 0; f < S.F; f++) { const x = S.row(f), y = f > 1 ? S.row(f - 2) : null; for (const q of o) { let r = 0, l = 0; for (let k = q.a; k < q.b; k++) { const v = x[k], p = y ? y[k] : 0; l += v * v; if (v > p) r += v - p; } q.r[f] = r / Math.sqrt(q.b - q.a); q.l[f] = Math.sqrt(l / (q.b - q.a)); } } return o;
   }
   const peaksOf = (x, thr, gap) => { const o = []; for (let i = 1; i < x.length - 1; i++) if (x[i] >= thr && x[i] >= x[i - 1] && x[i] > x[i + 1]) { const l = o[o.length - 1]; if (l != null && i - l < gap) { if (x[i] > x[l]) o[o.length - 1] = i; } else o.push(i); } return o; };
 
   /* move a rough onset time onto the moment the sound really starts */
-  const attack = (x, t, back = .03) => {
-    const W = 44, n = Math.round((back + .032) * 1000), a = Math.floor((t - back) * SR), e = new Float32Array(n + 3); for (let k = 0; k < n + 3; k++) for (let i = Math.max(0, a + k * W); i < a + (k + 1) * W; i++) e[k] = Math.max(e[k], Math.abs(x[i] || 0));
+  const attack = (x, t, back = .03, crisp) => { // crisp: listen to the clicky part only
+    const W = 44, n = Math.round((back + .032) * 1000), a = Math.floor((t - back) * SR), e = new Float32Array(n + 3), u = unit(x); for (let k = 0; k < n + 3; k++) for (let i = Math.max(0, a + k * W); i < a + (k + 1) * W; i++) e[k] = Math.max(e[k], Math.abs(crisp ? i > 1 && i < x.length ? Math.fround(x[i] - 2 * x[i - 1] + x[i - 2]) : 0 : x[i] || 0) * u);
     let pk = 0, pj = 0; for (let k = 0; k < n; k++) if (e[k] > pk * 1.15) { pk = e[k]; pj = k; } if (pk < 1e-3) return t; let lo = 1e9, lj = 0; for (let k = 0; k <= pj; k++) { const v = Math.max(e[k], e[k + 1], e[k + 2]); if (v <= lo * 1.05) { lo = Math.min(lo, v); lj = k; } } if (lo > pk * .7) return t;
     for (let k = lj; k <= pj; k++) if (e[k] > lo + .22 * (pk - lo)) return Math.max(0, (a + k * W) / SR); return t;
   };
-  const crisp = x => { const o = new Float32Array(x.length); for (let i = 2; i < x.length; i++) o[i] = x[i] - 2 * x[i - 1] + x[i - 2]; return o; };
 
   /* ---- drums: which piece was hit, when and how hard ----
      Each hit is described by how much 13 frequency bands jump. Kicks live under 200 Hz, snares add a body near 200-300 Hz plus noise,
      claps are noise around 1-2 kHz with no body, rims are one narrow band there, and hats only exist high up. */
   const HOP = 256, FT = HOP / SR, EDGE = [40, 80, 120, 200, 320, 500, 800, 1300, 2000, 3200, 5000, 8000, 11000, 16000];
   function drumHits(x) {
-    if (rms(x) < 1e-3) return []; const S = mags(x, 1024, HOP), S2 = mags(x, 2048, HOP), hits = [], BN = EDGE.slice(0, 13).map((e, j) => { const p = Math.max(1, Math.round(e * 2048 / SR)); return [p, Math.max(p + 1, Math.round(EDGE[j + 1] * 2048 / SR))]; });
-    const bands = [[40, 160], [180, 500], [900, 5000], [8000, 16000]].map(([a, b]) => flux(S, a, b, SR, 1024)), top = f => { const p = peaksOf(f.r, 0, 9).map(i => f.r[i]).sort((a, b) => b - a); return p[Math.min(p.length - 1, Math.max(3, Math.floor(x.length / SR * .5)))] || 1; };
+    if (rms(x) < 1e-3) return []; const S2 = rows(x, 2048, HOP), hits = [], BN = EDGE.slice(0, 13).map((e, j) => { const p = Math.max(1, Math.round(e * 2048 / SR)); return [p, Math.max(p + 1, Math.round(EDGE[j + 1] * 2048 / SR))]; });
+    const bands = flux(rows(x, 1024, HOP), [[40, 160], [180, 500], [900, 5000], [8000, 16000]], SR, 1024), top = f => { const p = peaksOf(f.r, 0, 9).map(i => f.r[i]).sort((a, b) => b - a); return p[Math.min(p.length - 1, Math.max(3, Math.floor(x.length / SR * .5)))] || 1; };
     const c = []; bands.forEach((f, j) => { const t = top(f); for (const i of peaksOf(f.r, t * [.22, .3, .22, .12][j], j === 3 ? 7 : 11)) { let l = 0; for (let k = i - 5; k < i - 2; k++) l = Math.max(l, f.l[k] || 0); if (f.r[i] > l * [.45, .6, .5, .5][j]) c.push([i, f.r[i] / t, j]); } }); c.sort((a, b) => a[0] - b[0]);
     const ev = []; for (const q of c) { const l = ev[ev.length - 1]; if (l && q[0] - l.f <= 5) { l.b[q[2]] = Math.max(l.b[q[2]], q[1]); if (q[1] > l.s) { l.s = q[1]; l.f = Math.round((l.f + q[0]) / 2); } } else { const b = [0, 0, 0, 0]; b[q[2]] = q[1]; ev.push({ f: q[0], s: q[1], b }); } }
-    for (const e of ev) { e.v = BN.map(([a, b]) => { let s = 0; for (let k = a; k < b; k++) s += S2.m[Math.min(S2.F - 1, e.f + 3) * S2.B + k] ** 2 - S2.m[Math.max(0, e.f - 6) * S2.B + k] ** 2; return Math.sqrt(Math.max(0, s)); }); const v = e.v; e.lo = Math.max(v[0], v[1], v[2]); e.body = Math.max(0, Math.max(v[3], v[4] * .9) - .19 * e.lo); e.mid = (v[6] + v[7] + v[8]) / 3; e.hi = (v[11] + v[12]) / 2; }
-    const T = k => { const a = ev.map(e => e[k]).sort((p, q) => q - p); return a[Math.min(a.length - 1, Math.max(2, Math.floor(x.length / SR * .4)))] || 1e-9; }, tl = T('lo'), tb = T('body'), tm = T('mid'), th = T('hi'), sharp = crisp(x), add = (e, p, v) => { const t0 = e.f * FT, low = p === 36 || p >= 45 && p !== 46 && p !== 49, t1 = attack(sharp, t0), t2 = low && t1 === t0 ? attack(sharp, t0, .055) : t1, h = { t: low && t2 === t0 ? attack(x, t0) : t2, p, v: clamp(v, .15, 1) }; hits.push(h); return h; };
-    const later = (e, s) => { let a = 0, b = 0; const g = Math.min(S2.F - 1, e.f + Math.round(s / FT)); for (let k = 370; k < 743; k++) { a += S2.m[Math.min(S2.F - 1, e.f + 3) * S2.B + k]; b += S2.m[g * S2.B + k]; } return a ? b / a : 0; };
+    for (const e of ev) { const hi = S2.row(Math.min(S2.F - 1, e.f + 3)), lo = S2.row(Math.max(0, e.f - 6)); e.v = BN.map(([a, b]) => { let s = 0; for (let k = a; k < b; k++) s += hi[k] ** 2 - lo[k] ** 2; return Math.sqrt(Math.max(0, s)); }); const v = e.v; e.lo = Math.max(v[0], v[1], v[2]); e.body = Math.max(0, Math.max(v[3], v[4] * .9) - .19 * e.lo); e.mid = (v[6] + v[7] + v[8]) / 3; e.hi = (v[11] + v[12]) / 2; }
+    const T = k => { const a = ev.map(e => e[k]).sort((p, q) => q - p); return a[Math.min(a.length - 1, Math.max(2, Math.floor(x.length / SR * .4)))] || 1e-9; }, tl = T('lo'), tb = T('body'), tm = T('mid'), th = T('hi'), add = (e, p, v) => { const t0 = e.f * FT, low = p === 36 || p >= 45 && p !== 46 && p !== 49, t1 = attack(x, t0, .03, true), t2 = low && t1 === t0 ? attack(x, t0, .055, true) : t1, h = { t: low && t2 === t0 ? attack(x, t0) : t2, p, v: clamp(v, .15, 1) }; hits.push(h); return h; };
+    const later = (e, s) => { let a = 0, b = 0; const g = S2.row(Math.min(S2.F - 1, e.f + Math.round(s / FT))), h = S2.row(Math.min(S2.F - 1, e.f + 3)); for (let k = 370; k < 743; k++) { a += h[k]; b += g[k]; } return a ? b / a : 0; };
     const snares = tb > tl * .06, hats = [];
     for (const e of ev) {
       const v = e.v, kick = e.b[0] > .2 && e.lo > tl * .25 && e.lo > Math.max(v[3], v[4]) * 1.25, body = snares && e.body > tb * .35, noisy = e.mid > tm * .3 && e.mid > e.hi * .3; if (kick) add(e, 36, .35 + .55 * Math.min(1.1, e.lo / tl));
@@ -52,7 +52,7 @@
 
   /* ---- tempo: one steady grid that fits the whole song ---- */
   function onsetEnv(parts) { // [ [samples, weight] ]
-    let o; for (const [x, w] of parts) { const S = mags(x, 2048, 512), f = new Float32Array(S.F); for (const [a, b] of [[30, 150], [150, 600], [600, 3000], [3000, 14000]]) { const q = flux(S, a, b, SR, 2048).r, m = pct(q, .97) || 1; for (let i = 0; i < f.length; i++) f[i] += Math.min(2, q[i] / m) * (a < 100 ? 1.4 : 1); } if (!o) o = new Float32Array(S.F); for (let i = 0; i < o.length; i++) o[i] += f[i] * w; }
+    let o; for (const [x, w] of parts) { const S = rows(x, 2048, 512), f = new Float32Array(S.F), B4 = [[30, 150], [150, 600], [600, 3000], [3000, 14000]], fl = flux(S, B4, SR, 2048); for (const [n, [a]] of B4.entries()) { const q = fl[n].r, m = pct(q, .97) || 1; for (let i = 0; i < f.length; i++) f[i] += Math.min(2, q[i] / m) * (a < 100 ? 1.4 : 1); } if (!o) o = new Float32Array(S.F); for (let i = 0; i < o.length; i++) o[i] += f[i] * w; }
     const m = new Float32Array(o.length); let s = 0; const W = 43; for (let i = 0; i < o.length; i++) { s += o[i]; if (i >= W) s -= o[i - W]; m[i] = Math.max(0, o[i] - s / Math.min(i + 1, W) * .9); } return { e: m, ft: 512 / SR };
   }
   function tempo(env) {
@@ -81,8 +81,8 @@
   }
   /* listens to one pitch (with its overtones) inside a part: hit() is how much it jumps at a moment, cuts() finds every moment the part is struck */
   function ear(x) {
-    const H = 512, S = mags(x, 2048, H), F = S.F, B = S.B, on = flux(S, 60, 5000, SR, 2048), pk = pct(on.r, .97) || 1, P = peaksOf(on.r, pk * .3, 6).filter(i => on.r[i] > (on.l[Math.max(0, i - 4)] || 0) * .18).map(i => i * H / SR);
-    const level = (p, f, a, b) => { let s = 0; const hz = 440 * 2 ** ((p - 69) / 12); for (let h = 1; h < 7; h++) { const k = Math.round(hz * h * 2048 / SR); if (k + 1 >= B) break; for (let g = f + a; g <= f + b; g++) { const i = Math.max(0, Math.min(F - 1, g)) * B + k; s += Math.max(S.m[i], S.m[i + 1], S.m[i - 1] || 0) * (h > 2 ? 1.5 : 1); } } return s / (b - a + 1); };
+    const H = 512, S = rows(x, 2048, H), F = S.F, B = S.B, on = flux(S, [[60, 5000]], SR, 2048)[0], pk = pct(on.r, .97) || 1, P = peaksOf(on.r, pk * .3, 6).filter(i => on.r[i] > (on.l[Math.max(0, i - 4)] || 0) * .18).map(i => i * H / SR);
+    const level = (p, f, a, b) => { let s = 0; const hz = 440 * 2 ** ((p - 69) / 12); for (let h = 1; h < 7; h++) { const k = Math.round(hz * h * 2048 / SR); if (k + 1 >= B) break; for (let g = f + a; g <= f + b; g++) { const r = S.row(Math.max(0, Math.min(F - 1, g))); s += Math.max(r[k], r[k + 1], r[k - 1] || 0) * (h > 2 ? 1.5 : 1); } } return s / (b - a + 1); };
     return { cuts: P, hit: (p, t) => { const f = Math.round(t * SR / H); let m = 0; for (const d of [-1, 0, 1]) m = Math.max(m, level(p, f + d, 1, 4) / (level(p, f + d, -6, -3) + 1e-6)); return m; } };
   }
   /* the pitch map often chops a held note in pieces, or runs repeated notes together: put the joins where the string was really struck */
@@ -131,12 +131,12 @@
 
   /* ---- the closest instrument we have, from how the part sounds ---- */
   function sound(x, ns, stem) {
-    const S = mags(x.length > SR * 60 ? x.subarray(Math.floor(x.length / 2 - SR * 30), Math.floor(x.length / 2 + SR * 30)) : x, 2048, 1024); let c = 0, w = 0, hf = 0; for (let f = 0; f < S.F; f++) for (let k = 2; k < S.B; k++) { const m = S.m[f * S.B + k] ** 2; c += m * k; w += m; if (k > 93) hf += m; } const bright = w ? c / w * SR / 2048 : 0, air = w ? hf / w : 0;
+    const S = rows(x.length > SR * 60 ? x.subarray(Math.floor(x.length / 2 - SR * 30), Math.floor(x.length / 2 + SR * 30)) : x, 2048, 1024); let c = 0, w = 0, hf = 0; for (let f = 0; f < S.F; f++) for (let k = 2, r = S.row(f); k < S.B; k++) { const m = r[k] ** 2; c += m * k; w += m; if (k > 93) hf += m; } const bright = w ? c / w * SR / 2048 : 0, air = w ? hf / w : 0;
     const long = ns.filter(n => n.d > .3), hold = long.length ? med(long.map(n => rms(x, (n.t + n.d * .6) * SR, (n.t + n.d * .85) * SR) / (rms(x, (n.t + .01) * SR, (n.t + .1) * SR) + 1e-6))) : 0, len = ns.length ? med(ns.map(n => n.d)) : 0, hi = ns.length ? med(ns.map(n => n.p)) : 60; let mono = 0; for (let i = 1; i < ns.length; i++) if (ns[i].t > ns[i - 1].t + ns[i - 1].d - .06) mono++; mono = ns.length > 1 ? mono / (ns.length - 1) : 0; const m = { bright: Math.round(bright), air, hold, len, hi, mono };
     const inst = stem === 'bass' ? (bright < 95 && len > .35 && hold > .5 ? 'y_808' : bright < 120 ? 'y_sub' : bright > 420 ? 'pick' : 'finger') : stem === 'piano' ? (bright < 420 ? 'rhodes' : 'piano') : stem === 'guitar' ? (hold > .75 && bright > 900 ? (bright > 1500 ? 'dist' : 'overdrive') : bright > 1300 ? 'steel' : bright < 500 ? 'nylon' : 'clean') : mono > .7 ? (hold > .6 ? (bright > 1200 ? 'y_lead' : hi > 70 ? 'flute' : 'y_square') : hi > 72 ? 'y_glass' : 'y_pluck') : hold > .6 ? (bright > 1300 ? 'y_super' : bright > 600 ? 'strings' : 'y_pad') : len < .25 ? 'y_pluck' : bright < 700 ? 'rhodes' : 'piano';
     return { inst, m };
   }
-  function kitFor(hits, x) { const k = hits.filter(h => h.p === 36), tail = k.length ? med(k.map(h => rms(x, (h.t + .16) * SR, (h.t + .2) * SR) / (rms(x, h.t * SR, (h.t + .05) * SR) + 1e-6))) : 0; const S = mags(x.length > SR * 30 ? x.subarray(0, SR * 30) : x, 2048, 1024); let hf = 0, w = 0; for (let f = 0; f < S.F; f++) for (let j = 2; j < S.B; j++) { const m = S.m[f * S.B + j]; w += m; if (j > 370) hf += m; } hf /= w || 1; return tail > .45 ? 's_808' : hf < .16 ? 's_dusty' : hf > .4 ? 's_house' : 'k_studio'; }
+  function kitFor(hits, x) { const k = hits.filter(h => h.p === 36), tail = k.length ? med(k.map(h => rms(x, (h.t + .16) * SR, (h.t + .2) * SR) / (rms(x, h.t * SR, (h.t + .05) * SR) + 1e-6))) : 0; const S = rows(x.length > SR * 30 ? x.subarray(0, SR * 30) : x, 2048, 1024); let hf = 0, w = 0; for (let f = 0; f < S.F; f++) for (let j = 2, r = S.row(f); j < S.B; j++) { const m = r[j]; w += m; if (j > 370) hf += m; } hf /= w || 1; return tail > .45 ? 's_808' : hf < .16 ? 's_dusty' : hf > .4 ? 's_house' : 'k_studio'; }
   /* the cleanest single hit of each drum, so an edited beat still sounds like this song */
   function oneShots(hits, max = 1.2) {
     const o = {}, T = hits.map(h => h.t); for (const p of new Set(hits.map(h => h.p))) { const c = hits.filter(h => h.p === p); if (c.length < 2 && p !== 49) continue; const vm = pct(c.map(h => h.v), .75); let b, bs = -1; for (const h of c) { let nx = 1e9, near = 0; for (const t of T) { if (t > h.t + .03) nx = Math.min(nx, t - h.t); if (Math.abs(t - h.t) <= .03) near++; } const s = Math.min(nx, p === 42 ? .15 : p === 36 || p === 38 ? .5 : .8) * (near === 1 ? 1 : .3) * (1 - Math.min(.7, Math.abs(h.v - vm))); if (s > bs) { bs = s; b = { t: Math.max(0, h.t - .012), d: Math.min(max, nx - .012, p === 42 ? .2 : 9), v: h.v }; } } if (b.d > .05) o[p] = b; } return o;
@@ -164,5 +164,5 @@
     if (live[3]) parts.push({ stem: 3, kind: 'audio' });
     return { bpm: g.bpm, steady: g.steady, dev: g.dev, pad, key: k.key, scale: k.scale, keyR: k.r, down: db.tot, bars, sections: sections(x.map((p, i) => live[i] ? p : null), [...chords, ...bass], g, bars, t0).map(s => ({ name: s.name, start: s.a * 4, len: s.len * 4 })), parts, lv };
   }
-  root.Unmix = { STEMS, SR, attack, ear, glue, drumHits, tempo, onsetEnv, decode, single, tidy, key, downbeat, sections, sound, oneShots, build, rms, mags }; if (typeof module !== 'undefined') module.exports = root.Unmix;
+  root.Unmix = { STEMS, SR, attack, ear, glue, drumHits, tempo, onsetEnv, decode, single, tidy, key, downbeat, sections, sound, oneShots, build, rms }; if (typeof module !== 'undefined') module.exports = root.Unmix;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

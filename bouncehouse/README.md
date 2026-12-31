@@ -39,7 +39,7 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 | `js/warp.js`, `js/fft.js` | Time stretching and pitch shifting (pure functions) |
 | `js/gallery.js` | Takes the sound out of a video without loading the whole file |
 | `js/remix.js` | Edit with AI: describes the song, checks and applies the edits that come back |
-| `tools/slim_demucs.py` | Rebuilds `models/split.*.bin` |
+| `tools/slim_demucs.py`, `tools/slim_umx.py` | Rebuild `models/split.*.bin` and `models/lite.*.bin` |
 | `tools/render_sounds.py` | Rebuilds `sounds/` from the soundfont |
 
 ## Tests
@@ -52,6 +52,7 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
     node tests/ui.shot.js <outdir> <sound|edit|files|phone|claude>   # needs Playwright
     node tests/ask.ui.js <outdir>                                   # Edit with AI, with a stand-in for Claude
     node tests/split.ui.js <outdir> [song.wav]                      # splits a song for real, about a minute
+    node tests/small.ui.js <outdir> <song>                          # the phone route: light splitter, memory, recovery after a crash
     node tests/gallery.ui.js <outdir>                               # the gallery buttons, needs ffmpeg
 
 ## Credits
@@ -61,8 +62,10 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 
 ## Splitting: what to expect
 
-- The first song downloads about 60 MB of model, which is then kept in the browser. A computer with a graphics card is quickest. On a plain processor a song takes minutes, and it needs about 2 GB of free memory, so phones may not manage it.
+- The first song downloads about 60 MB of model, which is then kept in the browser. A computer with a graphics card is quickest. On a plain processor a song takes minutes, and it needs about 2 GB of free memory.
+- Phones and small computers (4 GB or less) get a light splitter instead, Open-Unmix: a 27 MB download, about 0.5 GB of memory for a 3.5 minute song, songs up to 5 minutes. It gives vocals, drums, bass and everything else, without guitar and piano of their own. A computer that runs out of memory once is moved to it as well.
+- A phone closes the whole app when a page uses too much memory. Heavy steps leave a note first (`App.step`), so the next visit can say what was going on.
 - Until you edit a part, it plays the recording taken from the song. Edit its notes or swap the instrument and that part plays app sounds instead. Undo brings the recording back.
 - Notes are read by ear and need some fixing, most of all in dense chords.
 
-Models and libraries: Demucs (Meta, MIT) and Basic Pitch (Spotify, Apache 2.0), see `models/LICENSES.txt`; ONNX Runtime Web (Microsoft, MIT), see `js/vendor/ort/LICENSE.txt`.
+Models and libraries: Demucs (Meta, MIT), Open-Unmix (Inria, MIT) and Basic Pitch (Spotify, Apache 2.0), see `models/LICENSES.txt`; ONNX Runtime Web (Microsoft, MIT), see `js/vendor/ort/LICENSE.txt`.

@@ -62,14 +62,16 @@
 
   /* ---- recordings and tuning ---- */
   const audio = new Map(); // id -> {ch:[Float32Array], sr, buf, an}
-  const addAudio = (id, ch, sr) => { const buf = new AudioBuffer({ length: Math.max(1, ch[0].length), numberOfChannels: ch.length, sampleRate: sr }); ch.forEach((c, i) => buf.copyToChannel(c, i)); const a = { ch: ch.map((_, i) => buf.getChannelData(i)), sr, buf }; audio.set(id, a); // reading back from the buffer keeps one copy in memory
+  /* ch: float or 16-bit channels, or an AudioBuffer to take over as it is. Channels are read back from the buffer, so only one copy stays in memory. */
+  const addAudio = (id, ch, sr) => { let buf = ch; if (!(ch instanceof AudioBuffer)) { buf = new AudioBuffer({ length: Math.max(1, ch[0].length), numberOfChannels: ch.length, sampleRate: sr }); ch.forEach((c, i) => { if (!(c instanceof Int16Array)) return buf.copyToChannel(c, i); const o = buf.getChannelData(i); for (let k = 0; k < c.length; k++) o[k] = c[k] / 32767; }); }
+    const a = { ch: Array.from({ length: Math.min(2, buf.numberOfChannels) }, (_, i) => buf.getChannelData(i)), sr: buf.sampleRate, buf }; audio.set(id, a);
     return a; };
   const Svc = {
     n: 0, wait: new Map(), w: undefined,
     worker() { if (this.w === undefined) { try { this.w = new Worker('js/tune.js'); this.w.onmessage = e => { const q = this.wait.get(e.data.id); this.wait.delete(e.data.id); if (q) e.data.err ? q[1](new Error(e.data.err)) : q[0](e.data.r); }; this.w.onerror = () => { this.w = null; for (const [, q] of this.wait) q[2](); this.wait.clear(); }; } catch { this.w = null; } } return this.w; },
-    call(op, d) { const main = () => new Promise(r => setTimeout(() => r(op === 'analyze' ? Tune.analyze(d.x, d.sr) : Tune.retune(d.x, d.sr, d.an, d.opts, d.edits)), 20)), w = this.worker(); if (!w) return main(); return new Promise((ok, no) => { const id = ++this.n; this.wait.set(id, [ok, no, () => main().then(ok, no)]); w.postMessage({ id, op, ...d }); }); }
+    call(op, d) { const main = () => new Promise(r => setTimeout(() => r(op === 'analyze' ? Tune.analyze(d.x, d.sr) : Tune.retune(d.x, d.sr, d.an, d.opts, d.edits)), 20)), w = this.worker(); if (!w) return main(); const big = d.x.length > 60 * d.sr; return new Promise((ok, no) => { const id = ++this.n; this.wait.set(id, [ok, no, () => big ? no(new Error('too long for this device')) : main().then(ok, no)]); w.postMessage({ id, op, ...d }); if (big) d.x = null; }).finally(() => { if (big && !this.wait.size && this.w === w) { w.terminate(); this.w = undefined; } }); } // a long job leaves a lot behind: start over with a fresh worker
   };
-  const mono = a => { if (a.ch.length < 2) return a.ch[0]; if (!a.mono) { a.mono = new Float32Array(a.ch[0].length); for (let i = 0; i < a.mono.length; i++) a.mono[i] = (a.ch[0][i] + a.ch[1][i]) / 2; } return a.mono; };
+  const mono = a => { if (a.ch.length < 2) return a.ch[0]; if (a.mono) return a.mono; const o = new Float32Array(a.ch[0].length); for (let i = 0; i < o.length; i++) o[i] = (a.ch[0][i] + a.ch[1][i]) / 2; if (o.length < 60 * a.sr) a.mono = o; return o; }; // a long one is not worth keeping in memory
   const analysis = id => { const a = audio.get(id); if (!a) return Promise.reject(new Error('missing audio')); return a.anP || (a.anP = Svc.call('analyze', { x: mono(a), sr: a.sr }).then(r => a.an = r)); };
   const tuned = new Map();
   /* c.move: semitones a clip was moved with its song's key. It was sung in the old key, so that is the key it is tuned in, then it is shifted */
@@ -87,7 +89,7 @@
      A note clip can carry `song`: the separated recording its notes were read from. It plays that recording until its notes, instrument or
      the tempo change (compared through `h`), then the notes play instead. Undoing the change brings the recording back. */
   const sig = c => { let h = Math.round(c.src * 480); for (const n of c.notes) h = Math.imul(h, 33) + n.p * 7919 + Math.round(n.s * 480) * 31 + Math.round(n.l * 480) * 17 + Math.round(n.v * 100) | 0; return h; };
-  const realSet = p => { const o = new Set(); for (const t of p.tracks) if (t.kind !== 'audio') for (const c of t.clips) if (c.song && c.song.on && c.song.bpm === p.bpm && c.song.inst === t.inst && audio.has(c.song.a) && c.song.h === sig(c)) o.add(c); return o; };
+  const realSet = (p, away) => { const o = new Set(); for (const t of p.tracks) if (t.kind !== 'audio') for (const c of t.clips) if (c.song && c.song.on && c.song.bpm === p.bpm && c.song.inst === t.inst && (away || audio.has(c.song.a)) && c.song.h === sig(c)) o.add(c); return o; };
   /* every stretch of recorded sound in the project: start in beats, dur and off in seconds. pre/post: it runs straight on from, or into, a neighbour */
   function spans(p, real) {
     const s = spb(p), all = []; for (const t of p.tracks) {
