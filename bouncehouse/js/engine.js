@@ -72,12 +72,13 @@
   const mono = a => { if (a.ch.length < 2) return a.ch[0]; if (!a.mono) { a.mono = new Float32Array(a.ch[0].length); for (let i = 0; i < a.mono.length; i++) a.mono[i] = (a.ch[0][i] + a.ch[1][i]) / 2; } return a.mono; };
   const analysis = id => { const a = audio.get(id); if (!a) return Promise.reject(new Error('missing audio')); return a.anP || (a.anP = Svc.call('analyze', { x: mono(a), sr: a.sr }).then(r => a.an = r)); };
   const tuned = new Map();
-  const tuneOpts = (p, t) => { const u = t.tune; return { amount: u.amount, speed: u.speed, shift: u.shift, formant: u.formant, vib: u.vib, harm: u.harm, harmVol: u.harmVol, pcs: M.pcs(u.key ?? p.key, u.scale || p.scale) }; };
+  /* c.move: semitones a clip was moved with its song's key. It was sung in the old key, so that is the key it is tuned in, then it is shifted */
+  const tuneOpts = (p, t, c) => { const u = t.tune, mv = c && c.move || 0, k = u.key ?? ((p.key - mv) % 12 + 12) % 12, pcs = M.pcs(k, u.scale || p.scale); return u.on || !mv ? { amount: u.amount, speed: u.speed, shift: u.shift + mv, formant: u.formant, vib: u.vib, harm: u.harm, harmVol: u.harmVol, pcs } : { amount: 0, speed: 0, shift: mv, formant: 0, vib: 0, harm: [], harmVol: 0, pcs }; };
   function clipBuffer(p, t, c, cb) {
-    const a = audio.get(c.audio); if (!a) return null; if (!t.tune || !t.tune.on) return a.buf;
-    const o = tuneOpts(p, t), key = c.audio + JSON.stringify(o) + JSON.stringify(c.edits || {}), hit = tuned.get(key); if (hit && hit.buf) return hit.buf;
+    const a = audio.get(c.audio); if (!a) return null; if (!t.tune || !t.tune.on && !c.move) return a.buf;
+    const o = tuneOpts(p, t, c), key = c.audio + JSON.stringify(o) + JSON.stringify(t.tune.on && c.edits || {}), hit = tuned.get(key); if (hit && hit.buf) return hit.buf;
     if (!hit) { const h = {}; tuned.set(key, h); if (tuned.size > 24) for (const k of tuned.keys()) { if (tuned.size <= 16) break; if (k !== key && tuned.get(k).buf) tuned.delete(k); }
-      h.p = analysis(c.audio).then(an => Svc.call('retune', { x: mono(a), sr: a.sr, an, opts: o, edits: c.edits || {} })).then(ch => { const b = new AudioBuffer({ length: ch[0].length, numberOfChannels: ch.length, sampleRate: a.sr }); ch.forEach((d, i) => b.copyToChannel(d, i)); return h.buf = b; }).catch(e => { tuned.delete(key); throw e; }); }
+      h.p = analysis(c.audio).then(an => Svc.call('retune', { x: mono(a), sr: a.sr, an, opts: o, edits: t.tune.on && c.edits || {} })).then(ch => { const b = new AudioBuffer({ length: ch[0].length, numberOfChannels: ch.length, sampleRate: a.sr }); ch.forEach((d, i) => b.copyToChannel(d, i)); return h.buf = b; }).catch(e => { tuned.delete(key); throw e; }); }
     if (cb) (tuned.get(key).p).then(cb, () => { }); return null;
   }
   const tuneReady = (p, t, c) => new Promise(r => { const b = clipBuffer(p, t, c, r); if (b) r(b); });

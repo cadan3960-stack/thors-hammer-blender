@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Bouncehouse studio</title>
-<meta name="claude:search" content="Bouncehouse studio is a browser music studio (DAW) like BandLab or GarageBand. Generate a beat in 16 genres, edit it in a piano roll or drum grid, play piano, guitar, drums and 70+ instruments, record or import vocals, Auto-Tune them live or note by note, mix with effects, and export MP3, WAV, stems or MIDI. Dark wine-red layout with candy-coloured clips on a timeline.">
+<meta name="claude:search" content="Bouncehouse studio is a browser music studio (DAW) like BandLab or GarageBand. Split a finished song into stems (vocals, drums, bass, guitar, piano) as editable tracks with notes, then edit or remix it by asking AI in plain words. Generate a beat in 16 genres, edit it in a piano roll or drum grid, play piano, guitar, drums and 70+ instruments, record or import vocals, Auto-Tune them live or note by note, mix with effects, and export MP3, WAV, stems or MIDI. Dark wine-red layout with candy-coloured clips on a timeline.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
@@ -37,6 +37,7 @@
   <main id="arr">
     <div id="tools">
       <button data-a="addTrack" class="soft">Add track</button>
+      <button data-a="ask" class="soft" id="askb">Edit with AI</button>
       <span class="sep"></span>
       <button class="ic" data-a="split" aria-label="Split" title="Split clip at playhead (S)"></button>
       <button class="ic" data-a="dup" aria-label="Duplicate" title="Duplicate clip (Ctrl+D)"></button>
@@ -67,5 +68,6 @@
 <script src="js/editors.js"></script>
 <script src="js/panels.js"></script>
 <script src="js/splitter.js"></script>
+<script src="js/remix.js"></script>
 </body>
 </html>

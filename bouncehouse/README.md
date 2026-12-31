@@ -12,6 +12,8 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 
 ## What is in it
 
+- Split a song: put in a finished track and get vocals, drums, bass, guitar, piano and the rest as separate, editable tracks, with the notes, drum hits, tempo, key and sections filled in. It runs on your own device
+- Edit with AI: say what should change ("slow it down and swap the guitar for piano") and the tracks change, as one undo step. Free typing needs the page to be open on claude.ai; the quick buttons and simple phrases work anywhere
 - Beat maker: 16 styles, three lengths, re-roll one part at a time, or describe the beat in words
 - 88 sounds: piano, guitars, basses, strings, brass, winds, mallets, world, voices, synths, 12 drum kits
 - Editors: drum grid with rolls and triplets, piano roll with velocity and chords, vocal pitch editor
@@ -31,15 +33,32 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 | `js/instruments.js` | Sample loading, synths, drum synthesis |
 | `js/engine.js` | Mixer, transport, microphone, offline rendering, file writers |
 | `js/app.js`, `js/editors.js`, `js/panels.js` | Interface |
+| `js/splitter.js`, `js/split-worker.js` | Song splitting: runs the models, builds the project, moves recordings to a new tempo or key |
+| `js/unmix.js` | Finds hits, notes, tempo, key, bar lines and sections in the separated parts (pure functions) |
+| `js/warp.js`, `js/fft.js` | Time stretching and pitch shifting (pure functions) |
+| `js/remix.js` | Edit with AI: describes the song, checks and applies the edits that come back |
+| `tools/slim_demucs.py` | Rebuilds `models/split.*.bin` |
 | `tools/render_sounds.py` | Rebuilds `sounds/` from the soundfont |
 
 ## Tests
 
     node tests/tune.test.js
     node tests/music.test.js
+    node tests/split.test.js
+    node tests/warp.test.js
     node tests/ui.shot.js <outdir> <sound|edit|files|phone|claude>   # needs Playwright
+    node tests/ask.ui.js <outdir>                                   # Edit with AI, with a stand-in for Claude
+    node tests/split.ui.js <outdir> [song.wav]                      # splits a song for real, about a minute
 
 ## Credits
 
 - Sampled instruments are rendered from FluidR3 GM by Frank Wen, MIT licence (`sounds/LICENSE.txt`)
 - MP3 encoding is LAME (lame.sourceforge.net) through lamejs 1.2.1, LGPL
+
+## Splitting: what to expect
+
+- The first song downloads about 60 MB of model, which is then kept in the browser. A computer with a graphics card is quickest. On a plain processor a song takes minutes, and it needs about 2 GB of free memory, so phones may not manage it.
+- Until you edit a part, it plays the recording taken from the song. Edit its notes or swap the instrument and that part plays app sounds instead. Undo brings the recording back.
+- Notes are read by ear and need some fixing, most of all in dense chords.
+
+Models and libraries: Demucs (Meta, MIT) and Basic Pitch (Spotify, Apache 2.0), see `models/LICENSES.txt`; ONNX Runtime Web (Microsoft, MIT), see `js/vendor/ort/LICENSE.txt`.

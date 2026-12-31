@@ -46,7 +46,8 @@ self.onmessage = async e => {
     if (d.op === 'init') {
       await runtime(d.gpu, d.threads);
       ses = await ort.InferenceSession.create(new Uint8Array(d.model), { executionProviders: [d.gpu ? 'webgpu' : 'wasm'], graphOptimizationLevel: 'all', enableCpuMemArena: false }); d.model = null; self.postMessage({ ready: true });
-    } else if (d.op === 'song') self.postMessage({ id: d.id, song: await song(d) });
+    } else if (d.op === 'warp') { if (!self.Warp) importScripts('warp.js'); const o = Warp.run(d.ch, d.r, d.semis, d.kind); self.postMessage({ ch: o }, o.map(c => c.buffer)); }
+    else if (d.op === 'song') self.postMessage({ id: d.id, song: await song(d) });
     else {
       const { L, R } = d, mix = new Float32Array(2 * N); mix.set(L); mix.set(R, N);
       const r = await ses.run({ mix: new ort.Tensor('float32', mix, [1, 2, N]), spec: new ort.Tensor('float32', spec(L, R), [1, 4, B, T]) }), fq = r.freq.data, tm = r.time.data, out = [];
