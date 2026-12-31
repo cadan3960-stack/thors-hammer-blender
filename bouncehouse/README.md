@@ -13,6 +13,7 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 ## What is in it
 
 - Split a song: put in a finished track and get vocals, drums, bass, guitar, piano and the rest as separate, editable tracks, with the notes, drum hits, tempo, key and sections filled in. It runs on your own device
+- Upload audio files, or a video from your phone's gallery: only its sound is used
 - Edit with AI: say what should change ("slow it down and swap the guitar for piano") and the tracks change, as one undo step. Free typing needs the page to be open on claude.ai; the quick buttons and simple phrases work anywhere
 - Beat maker: 16 styles, three lengths, re-roll one part at a time, or describe the beat in words
 - 88 sounds: piano, guitars, basses, strings, brass, winds, mallets, world, voices, synths, 12 drum kits
@@ -36,6 +37,7 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 | `js/splitter.js`, `js/split-worker.js` | Song splitting: runs the models, builds the project, moves recordings to a new tempo or key |
 | `js/unmix.js` | Finds hits, notes, tempo, key, bar lines and sections in the separated parts (pure functions) |
 | `js/warp.js`, `js/fft.js` | Time stretching and pitch shifting (pure functions) |
+| `js/gallery.js` | Takes the sound out of a video without loading the whole file |
 | `js/remix.js` | Edit with AI: describes the song, checks and applies the edits that come back |
 | `tools/slim_demucs.py` | Rebuilds `models/split.*.bin` |
 | `tools/render_sounds.py` | Rebuilds `sounds/` from the soundfont |
@@ -46,9 +48,11 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
     node tests/music.test.js
     node tests/split.test.js
     node tests/warp.test.js
+    node tests/gallery.test.js                                      # needs ffmpeg
     node tests/ui.shot.js <outdir> <sound|edit|files|phone|claude>   # needs Playwright
     node tests/ask.ui.js <outdir>                                   # Edit with AI, with a stand-in for Claude
     node tests/split.ui.js <outdir> [song.wav]                      # splits a song for real, about a minute
+    node tests/gallery.ui.js <outdir>                               # the gallery buttons, needs ffmpeg
 
 ## Credits
 
