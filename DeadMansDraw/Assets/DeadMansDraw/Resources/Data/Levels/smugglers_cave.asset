@@ -1,0 +1,293 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: smugglers_cave
+  m_EditorClassIdentifier: 
+  id: "smugglers_cave"
+  displayName: "Smugglers' Cave"
+  region: "Deadman's Canyon"
+  sky: "none"
+  ground: "stone"
+  music: ""
+  ambience: "amb_cave"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 1700
+  darkness: 0.85
+  layers:
+  - "bg_cave:.5:0"
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 360, y: 0}
+  - {x: 430, y: -50}
+  - {x: 700, y: -50}
+  - {x: 780, y: 0}
+  - {x: 980, y: 0}
+  - {x: 990, y: 56}
+  - {x: 1180, y: 56}
+  - {x: 1240, y: 0}
+  - {x: 1700, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "deadmans_canyon|d_smugglers_cave"
+    cond: ""
+  - type: "spawn"
+    id: "door"
+    x: 80
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 30
+    y: 60
+    w: 150
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 260
+    y: 100
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 620
+    y: 60
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 1080
+    y: 160
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 1440
+    y: 110
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 520
+    y: -50
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 470
+    y: -50
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 640
+    y: -50
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw2"
+    x: 880
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_stone_96"
+    x: 930
+    y: 48
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 1100
+    y: 56
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 1290
+    y: 0
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "gunslinger"
+    x: 1400
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "chest"
+    id: ""
+    x: 1560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "whiskey_crate:1,whiskey:3,money:45"
+    cond: ""
+  - type: "prop"
+    id: "barrel"
+    x: 1610
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "barrel"
+    x: 1640
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "crate"
+    x: 1500
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "smugglers_hoard"
+    x: 1560
+    y: 0
+    w: 100
+    h: 0
+    flip: 0
+    order: 0
+    data: "The Smugglers' Hoard"
+    cond: ""
+  - type: "prop"
+    id: "rockg1"
+    x: 187.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg1"
+    x: 305.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 758.9
+    y: -13.2
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg1"
+    x: 908.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -91
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 1130.1
+    y: 56
+    w: 0
+    h: 0
+    flip: 0
+    order: -86
+    data: ""
+    cond: ""

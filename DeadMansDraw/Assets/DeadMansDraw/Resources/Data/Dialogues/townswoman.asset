@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: townswoman
+  m_EditorClassIdentifier: 
+  id: "townswoman"
+  script: "? mo:missing_boy:3 -> back\n? ms:missing_boy -> lost\n? m:missing_boy -> wait\nMrs. Vane: Mister Rook. Toby's told the whole school he saw you climb out. He didn't. Please don't correct him.\n-> end\n:wait\nMrs. Vane: The mine. He'll have gone to the mine. Please.\n-> end\n:lost\nMrs. Vane: Have you seen Toby? He's nine. He heard them say the Red Rock mine was open again and now his lantern's gone.\n* I'll find him. -> go\n* I can't, just now. -> end\n:go\n!start missing_boy\nMrs. Vane: It's past Pike's Claim. He'll say he isn't frightened. He's lying.\n-> end\n:back\nRook: He's on his way home. He has a lump of silver and a great many opinions.\nMrs. Vane: Oh, thank God. ...Was he frightened?\nRook: Not a bit.\nMrs. Vane: You're a poor liar, Mister Rook. Take this. It was his father's. It never worked for him, either."

@@ -34,7 +34,7 @@ namespace DeadMansDraw
         static string Arg(string[] a, int i, string def = "") { return i < a.Length ? a[i] : def; }
         static void Place(Placement p, LevelData lv, GameState gs, string key)
         {
-            var col = W.col; var a = D(p); float gy = p.y; bool condActor = p.type == "npc" || p.type == "enemy" || p.type == "animal"; if (!string.IsNullOrEmpty(p.cond) && !condActor && p.type != "door" && p.type != "trigger" && p.type != "inspect" && p.type != "use" && p.type != "exit" && !ScriptRunner.Check(p.cond)) return;
+            var col = W.col; var a = D(p); float gy = p.y; bool condActor = p.type == "npc" || p.type == "enemy" || p.type == "animal"; if (!string.IsNullOrEmpty(p.cond) && !condActor && p.type != "door" && p.type != "trigger" && p.type != "inspect" && p.type != "use" && p.type != "exit" && p.type != "chest" && !ScriptRunner.Check(p.cond)) return;
             switch (p.type)
             {
                 case "prop": { var r = Sprite(p.id, p.x, gy, p.order, p.flip); Dress(p, r); break; }
@@ -55,7 +55,7 @@ namespace DeadMansDraw
                 case "npc": W.conditional.Add(new ConditionalActor { p = p, key = key }); break;
                 case "enemy": if (!W.Cleared(key)) W.conditional.Add(new ConditionalActor { p = p, key = key }); break;
                 case "animal": if (!W.Cleared(key)) W.conditional.Add(new ConditionalActor { p = p, key = key }); break;
-                case "landmark": W.triggers.Add(new TriggerZone { r = new Rect(p.x - p.w / 2, -500, p.w, 2000), commands = "discover " + p.id + "|" + p.data, cond = "", key = "d:" + p.id, once = true }); break;
+                case "landmark": W.triggers.Add(new TriggerZone { r = new Rect(p.x - p.w / 2, p.y > 0 ? p.y - 12 : -500, p.w, 2500), commands = "discover " + p.id + "|" + p.data, cond = "", key = "d:" + p.id, once = true }); break;
                 default: Debug.LogError("Unknown placement type '" + p.type + "' in " + lv.id); break;
             }
         }

@@ -1,0 +1,718 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: dusty_outskirts
+  m_EditorClassIdentifier: 
+  id: "dusty_outskirts"
+  displayName: "The Outskirts"
+  region: "Dusty Creek"
+  sky: "warm"
+  ground: "dirt"
+  music: "mus_desert"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 2700
+  darkness: 0
+  layers:
+  - "bg_desert_far:.06:70"
+  - "bg_desert_mid:.16:62"
+  - "bg_desert_near:.34:50"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 6}
+  - {x: 430, y: 6}
+  - {x: 520, y: 0}
+  - {x: 900, y: 0}
+  - {x: 980, y: 14}
+  - {x: 1320, y: 14}
+  - {x: 1400, y: 0}
+  - {x: 1560, y: 0}
+  - {x: 1640, y: 26}
+  - {x: 1800, y: 26}
+  - {x: 1900, y: 0}
+  - {x: 2700, y: 0}
+  objects:
+  - type: "spawn"
+    id: "start"
+    x: 160
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "east"
+    x: 2600
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "ridge"
+    x: 1490
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 6
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "ghost_town|east"
+    cond: "md:grave"
+  - type: "exit"
+    id: ""
+    x: 2682
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|west"
+    cond: ""
+  - type: "landmark"
+    id: "potters_field"
+    x: 200
+    y: 0
+    w: 300
+    h: 0
+    flip: 0
+    order: 0
+    data: "Potter's Field"
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 60
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 118
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave3"
+    x: 160
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 290
+    y: 6
+    w: 0
+    h: 0
+    flip: 1
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 345
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree2"
+    x: 30
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree1"
+    x: 405
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 250
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 470
+    y: 3.3
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "headstone"
+    x: 208
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Read the stone|NATHANIEL ROOK~PLOT NINETEEN. PAID IN FULL.~No dates. Whoever ordered it was in a hurry, or did not care to know.|grave2"
+    cond: ""
+  - type: "trigger"
+    id: ""
+    x: 185
+    y: 6
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: "tip {Left} and {Right} to move. {Interact} to read, open and talk."
+    cond: "m:grave"
+  - type: "solid"
+    id: "rock1"
+    x: 557
+    y: 0
+    w: 46
+    h: 24
+    flip: 0
+    order: 0
+    data: "dirt"
+    cond: ""
+  - type: "trigger"
+    id: ""
+    x: 520
+    y: 0
+    w: 40
+    h: 0
+    flip: 0
+    order: 0
+    data: "tip {Jump} to jump. Hold it to jump higher."
+    cond: "m:grave"
+  - type: "platform"
+    id: "plat_wood_96"
+    x: 700
+    y: 46
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_wood_64"
+    x: 800
+    y: 92
+    w: 64
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "pickup"
+    id: "bandage"
+    x: 800
+    y: 94
+    w: 2
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "trigger"
+    id: ""
+    x: 690
+    y: 0
+    w: 60
+    h: 0
+    flip: 0
+    order: 0
+    data: "tip {Dodge} to roll. Nothing touches you in the middle of it."
+    cond: "m:grave"
+  - type: "cover"
+    id: "crate"
+    x: 905
+    y: 0.9
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 930
+    y: 5.2
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "trigger"
+    id: ""
+    x: 880
+    y: 0
+    w: 36
+    h: 0
+    flip: 0
+    order: 0
+    data: "dialogue diggers"
+    cond: "m:grave"
+  - type: "prop"
+    id: "fire_0"
+    x: 1120
+    y: 14
+    w: 0
+    h: 0
+    flip: 0
+    order: 5
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent"
+    x: 1230
+    y: 14
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bedroll"
+    x: 1165
+    y: 14
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "log"
+    x: 1040
+    y: 14
+    w: 46
+    h: 22
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 1290
+    y: 14
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 1100
+    y: 14
+    w: 30
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_diggers story"
+    cond: "m:grave"
+  - type: "enemy"
+    id: "outlaw"
+    x: 1210
+    y: 14
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_diggers story"
+    cond: "m:grave"
+  - type: "chest"
+    id: ""
+    x: 1260
+    y: 14
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "grave_page:1,money:14,ammo_rev:10"
+    cond: ""
+  - type: "prop"
+    id: "wagon"
+    x: 1360
+    y: 7
+    w: 0
+    h: 0
+    flip: 0
+    order: -75
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 1480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 1480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "blackwater|Ridge trail|trailhead|Not yet."
+    cond: ""
+  - type: "prop"
+    id: "watertower"
+    x: 1720
+    y: 26
+    w: 0
+    h: 0
+    flip: 0
+    order: -75
+    data: ""
+    cond: ""
+  - type: "ladder"
+    id: ""
+    x: 1720
+    y: 26
+    w: 0
+    h: 112
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: ""
+    x: 1720
+    y: 138
+    w: 64
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "pickup"
+    id: "tonic"
+    x: 1712
+    y: 140
+    w: 1
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "pickup"
+    id: "dynamite"
+    x: 1732
+    y: 140
+    w: 2
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "cc_body"
+    x: 1840
+    y: 15.6
+    w: 40
+    h: 0
+    flip: 0
+    order: 0
+    data: "Look closer|Flattened grass, an old stain. This is where they found Billy Crane.~Shot from behind, from no more than ten feet. His own gun was still strapped down.~Pressed in the mud, a neat square heel. Nobody works cattle in a boot like that."
+    cond: "m:crane_case"
+  - type: "prop"
+    id: "windmill"
+    x: 2010
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_house2"
+    x: 2200
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 2080
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 2330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "hay"
+    x: 2390
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "trough"
+    x: 2290
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "townsman"
+    x: 2260
+    y: 0
+    w: 60
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "day"
+  - type: "animal"
+    id: "deer"
+    x: 1620
+    y: 19.5
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "lonely_1"
+    x: 2530
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "A small grave|No name, just a tin cup on a stick. Somebody left flowers here, a long time ago.~You find yourself pulling the weeds.|grave3"
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 199.3
+    y: 6
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 501
+    y: -0.7
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 627.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 689.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -91
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 811.2
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1454.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 1557.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 1617.6
+    y: 16.7
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1800.7
+    y: 25.8
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 1903.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 1954
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 2514.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 2567.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus0"
+    x: 2621.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -84
+    data: ""
+    cond: ""

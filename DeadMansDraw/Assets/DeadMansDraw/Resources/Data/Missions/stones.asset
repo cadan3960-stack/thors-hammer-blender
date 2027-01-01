@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: stones
+  m_EditorClassIdentifier: 
+  id: "stones"
+  title: "Flowers for Nobody"
+  giver: "inspect:lonely_1"
+  giverLevel: "dusty_outskirts"
+  description: ""
+  type: 10
+  requires: ""
+  objectives:
+  - kind: 4
+    target: "lonely_*"
+    text: "Tend the lonely graves"
+    level: ""
+    count: 3
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  money: 0
+  xp: 250
+  reputation: 0
+  rewardItem: "antique"
+  rewardCount: 1
+  onStart: ""
+  onComplete: "honor 10\ntoast Flowers for Nobody|At the third grave, wrapped in oilcloth, somebody had left a gun for whoever came last."
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 1

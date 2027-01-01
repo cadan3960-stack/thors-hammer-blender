@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362a9da6d970769f36edbbef14080db9, type: 3}
+  m_Name: ruth_friendly
+  m_EditorClassIdentifier: 
+  id: "ruth_friendly"
+  displayName: "Ruth Ames"
+  title: "A Lesson, With Wax Bullets"
+  sprite: "ruth"
+  weapon: "ranger"
+  rating: 1050
+  reaction: 0.56
+  reactionJitter: 0.05
+  accuracy: 0.66
+  hesitation: 0.25
+  intro: "Ruth: Wax loads. They sting, so pay attention. Wait for the bell AND the word."
+  winLine: "Again when you like. Wax is cheap."
+  loseLine: "Good. Now do it when it's not wax."
+  rounds: 1
+  purse: 0
+  xp: 30
+  honor: 0
+  feints: 1
+  distance: 220
+  dirty: 0
+  fakeBells: 0
+  winCommands: ""
+  loseCommands: ""

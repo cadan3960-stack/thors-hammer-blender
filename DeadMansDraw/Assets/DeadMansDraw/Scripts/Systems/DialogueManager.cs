@@ -34,7 +34,7 @@ namespace DeadMansDraw
                 if (pc < lines.Length && lines[pc].StartsWith("*")) { string sp = speaker, tx = text, fc = face; int vo = voice; Step(); speaker = sp; text = tx; face = fc; voice = vo; } return;
             }
         }
-        static string Expand(string s) { var g = GameManager.I.state; return s.Replace("{horse}", g.horse.name).Replace("{money}", g.money.ToString()).Replace("{fine}", g.bountyOnHead.ToString()).Replace("{days}", g.day.ToString()).Replace("{wins}", g.duelsWon.ToString()); }
+        static string Expand(string s) { if (s.IndexOf('{') < 0) return s; foreach (Act k in System.Enum.GetValues(typeof(Act))) s = s.Replace("{" + k + "}", GameInput.Label(k)); var g = GameManager.I.state; return s.Replace("{horse}", g.horse.name).Replace("{money}", g.money.ToString()).Replace("{fine}", g.bountyOnHead.ToString()).Replace("{days}", g.day.ToString()).Replace("{wins}", g.duelsWon.ToString()); }
         public bool Typing { get { return shown < text.Length; } }
         public void Tick(float dt)
         {

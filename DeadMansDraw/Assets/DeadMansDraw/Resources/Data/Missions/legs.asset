@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: legs
+  m_EditorClassIdentifier: 
+  id: "legs"
+  title: "Something With Legs"
+  giver: "stablehand"
+  giverLevel: "stable"
+  description: "Wren Talley says you walk like a man who has been let down by feet."
+  type: 9
+  requires: "md:dead_man"
+  objectives:
+  - kind: 8
+    target: "horse"
+    text: "Buy a horse from Wren"
+    level: "stable"
+    count: 1
+    optional: 0
+    x: 260
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 8
+    target: "mount"
+    text: "Call your horse outdoors and get on"
+    level: "dusty_creek"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  money: 0
+  xp: 120
+  reputation: 0
+  rewardItem: "apple"
+  rewardCount: 5
+  onStart: ""
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

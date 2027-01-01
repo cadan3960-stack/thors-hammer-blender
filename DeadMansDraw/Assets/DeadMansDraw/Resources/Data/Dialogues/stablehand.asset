@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: stablehand
+  m_EditorClassIdentifier: 
+  id: "stablehand"
+  script: "? ms:legs -> legs\nWren: He's had his oats. Have you?\n:menu\n* Show me the horses. -> shop\n* How do I keep one happy? -> tip\n* Just looking. -> end\n:shop\n!stable\n-> end\n:tip\nWren: Apples. Brush him. Don't gallop him blind. A horse that likes you runs longer. People are the same but less use.\n-> end\n:legs\nWren: You walked here. On purpose?\nRook: I was short of options.\nWren: You were short of a horse. Hundred and twenty for the bay, and he won't flinch at gunfire. Got no money, Lupe lends one out for the flats race.\n!start legs\n-> menu"

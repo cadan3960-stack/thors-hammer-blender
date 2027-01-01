@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: grave
+  m_EditorClassIdentifier: 
+  id: "grave"
+  title: "Plot Nineteen"
+  giver: ""
+  giverLevel: "dusty_outskirts"
+  description: "You woke under two feet of dirt in Potter's Field. They did not dig deep, and they did not check."
+  type: 0
+  requires: ""
+  objectives:
+  - kind: 4
+    target: "headstone"
+    text: "Read the stone you crawled out from under"
+    level: "dusty_outskirts"
+    count: 1
+    optional: 0
+    x: 208
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 2
+    target: "q_diggers"
+    text: "Settle up with the gravediggers"
+    level: "dusty_outskirts"
+    count: 2
+    optional: 0
+    x: 1150
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 3
+    target: "grave_page"
+    text: "Search their strongbox"
+    level: "dusty_outskirts"
+    count: 1
+    optional: 0
+    x: 1260
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 1
+    target: "dusty_creek"
+    text: "Walk into Dusty Creek"
+    level: "dusty_creek"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  money: 10
+  xp: 120
+  reputation: 0
+  rewardItem: ""
+  rewardCount: 0
+  onStart: ""
+  onComplete: "start dead_man"
+  completeText: "You are dead, buried and on your feet."
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

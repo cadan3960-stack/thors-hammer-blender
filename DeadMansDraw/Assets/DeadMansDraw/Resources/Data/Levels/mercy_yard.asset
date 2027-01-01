@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: mercy_yard
+  m_EditorClassIdentifier: 
+  id: "mercy_yard"
+  displayName: "The Burying Yard"
+  region: "Ghost Town"
+  sky: "ghost"
+  ground: "grey"
+  music: "mus_ghost"
+  ambience: "amb_ghost"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 1600
+  darkness: 0
+  layers:
+  - "bg_ghost_far:.06:72"
+  - "bg_ghost_mid:.18:62"
+  - "bg_ghost_near:.36:50"
+  weather:
+  - "fog"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 1600, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "ghost_town|west"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree2"
+    x: 250
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree2"
+    x: 1400
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree1"
+    x: 1180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 430
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1250
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 350
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 620
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 1010
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 1320
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 760
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 1120
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave3"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave3"
+    x: 900
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 200
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 1480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "coffin"
+    x: 690
+    y: 0
+    w: 30
+    h: 36
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "coffin"
+    x: 960
+    y: 0
+    w: 30
+    h: 36
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "undertaker"
+    x: 860
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "story"
+    cond: "m:balance !f:beat_undertaker"
+  - type: "trigger"
+    id: ""
+    x: 560
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "boss undertaker"
+    cond: "m:balance !f:beat_undertaker"
+  - type: "npc"
+    id: "marshal"
+    x: 980
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "marshal_burn"
+    cond: "f:beat_undertaker"
+  - type: "prop"
+    id: "fire_0"
+    x: 1060
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 5
+    data: ""
+    cond: "f:beat_undertaker"
+  - type: "prop"
+    id: "skull"
+    x: 164.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -88
+    data: ""
+    cond: ""

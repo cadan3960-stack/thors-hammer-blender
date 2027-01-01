@@ -1,0 +1,500 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: ghost_town
+  m_EditorClassIdentifier: 
+  id: "ghost_town"
+  displayName: "Mercy"
+  region: "Ghost Town"
+  sky: "ghost"
+  ground: "grey"
+  music: "mus_ghost"
+  ambience: "amb_ghost"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 3000
+  darkness: 0
+  layers:
+  - "bg_ghost_far:.06:72"
+  - "bg_ghost_mid:.18:62"
+  - "bg_ghost_near:.36:50"
+  weather:
+  - "clear"
+  - "fog"
+  - "fog"
+  - "storm"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 3000, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 2982
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_outskirts|west"
+    cond: ""
+  - type: "spawn"
+    id: "east"
+    x: 2900
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "trailhead"
+    x: 2820
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "mercy"
+    x: 2700
+    y: 0
+    w: 240
+    h: 0
+    flip: 0
+    order: 0
+    data: "Mercy"
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 2940
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_hotel"
+    x: 2560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_store"
+    x: 2280
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_saloon"
+    x: 1960
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 1960
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "ghost_saloon|The old saloon|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_ghost_saloon"
+    x: 1960
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_house1"
+    x: 1700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_bank"
+    x: 1440
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_house2"
+    x: 1180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_church"
+    x: 620
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 620
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "crypt|Down to the crypt|door|A heavy vestry lock. There must be a key."
+    cond: "item:crypt_key"
+  - type: "spawn"
+    id: "d_crypt"
+    x: 620
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_g_cabin"
+    x: 330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "well"
+    x: 840
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1060
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1580
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 2120
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 2420
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "wagon_broken"
+    x: 2420
+    y: 0
+    w: 100
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 1840
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 1300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 1560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 980
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "coffin"
+    x: 1060
+    y: 0
+    w: 30
+    h: 36
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "mercy_records"
+    x: 1452
+    y: 0
+    w: 30
+    h: 0
+    flip: 0
+    order: 0
+    data: "The records office|Ninety-one residents. One winter.~Against every name: DECEASED, and the same neat signature. The dates run on for a month after the stagecoach stopped coming. There was nobody left to die."
+    cond: ""
+  - type: "inspect"
+    id: "mercy_well"
+    x: 840
+    y: 0
+    w: 30
+    h: 0
+    flip: 0
+    order: 0
+    data: "The well|Boarded over. Lime around the rim.~It wasn't fever. The town was sitting on the only good water for sixty miles, and it would not sell."
+    cond: ""
+  - type: "inspect"
+    id: "mercy_bell"
+    x: 700
+    y: 0
+    w: 30
+    h: 0
+    flip: 0
+    order: 0
+    data: "The bell rope|New rope. Somebody has been ringing this for a town with nobody in it.~He likes to keep the hours."
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 2340
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: "mg:mercy:0"
+  - type: "enemy"
+    id: "hollow"
+    x: 2060
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: "mg:mercy:0"
+  - type: "enemy"
+    id: "hollow"
+    x: 1560
+    y: 0
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 1100
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "ledgerman"
+    x: 960
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: "mg:mercy:0"
+  - type: "enemy"
+    id: "hollow"
+    x: 520
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: "night"
+  - type: "prop"
+    id: "signpost"
+    x: 140
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 140
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "mercy_yard|The burying yard|west|Chained. Somebody is digging on the other side."
+    cond: "md:mercy"
+  - type: "prop"
+    id: "deadtree2"
+    x: 89.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 221.1
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 451
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree1"
+    x: 744.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree1"
+    x: 2713.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 2839.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -88
+    data: ""
+    cond: ""

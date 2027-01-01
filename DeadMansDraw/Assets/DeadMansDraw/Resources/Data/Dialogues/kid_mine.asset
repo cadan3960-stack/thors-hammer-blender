@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: kid_mine
+  m_EditorClassIdentifier: 
+  id: "kid_mine"
+  script: "Toby: I wasn't scared.\nRook: I can see that.\nToby: I was sitting down because I wanted to.\nRook: There's three men between here and the daylight. I'll go first. You count to a hundred, then walk.\nToby: I can only count to eighty.\nRook: Then count slowly.\n!flag toby_safe"

@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: gunsmith
+  m_EditorClassIdentifier: 
+  id: "gunsmith"
+  script: "? mo:dead_man:2 -> first\n? ms:proper_tool -> tool\nHollis: There he is. What does she need?\n:menu\n* Work on my guns. -> bench\n* Show me the rack. -> shop\n* How do I beat a man in armour? | m:pike -> armour\n* Nothing today. -> end\n:bench\n!gunsmith\n-> end\n:shop\n!shop guns\n-> end\n:armour\nHollis: Get behind him, or make him run into something. Iron doesn't stop quickly. And he can't see to load with the visor down.\n-> menu\n:first\nHollis: Mind the floor, it's... you're dead. I made the plate for the box.\nRook: The plate said PAID IN FULL.\nHollis: I charged by the letter.\nRook: Pike. The armour. How do I get through it?\nHollis: You don't. I rolled that steel, God forgive me. Front of it would turn a cannon. Well. A small cannon.\nHollis: But it weighs ninety pounds and he loves to charge. Let him meet a wall. Then shoot what falls open. Or dynamite. Dynamite is not particular.\nHollis: Take these. And come back when you've money, I can do something about that gun. It hurts me to look at it.\n-> end\n:tool\nHollis: That gun of yours. It fits everybody. You know what fits everybody? A barrel.\n!start proper_tool\nHollis: Come to the bench. New grip, a bit of blue on the steel. You'll shoot better for it, and I'll sleep.\n-> menu"

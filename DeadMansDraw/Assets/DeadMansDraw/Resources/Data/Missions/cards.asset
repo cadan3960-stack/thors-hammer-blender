@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: cards
+  m_EditorClassIdentifier: 
+  id: "cards"
+  title: "House Rules"
+  giver: "sheriff"
+  giverLevel: "dusty_creek"
+  description: "Mercer took Doc Webb to patch up his wounded. The doctor signed your death certificate. You have questions, and he has an appointment with a rope."
+  type: 0
+  requires: "md:raid"
+  objectives:
+  - kind: 1
+    target: "deadmans_canyon"
+    text: "Follow the canyon road"
+    level: "deadmans_canyon"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 1
+    target: "mercers_camp"
+    text: "Cross the canyon to Mercer's camp"
+    level: "mercers_camp"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 2
+    target: "q_camp"
+    text: "Thin out the camp"
+    level: "mercers_camp"
+    count: 4
+    optional: 0
+    x: 800
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "doctor"
+    text: "Speak to the doctor through the bars"
+    level: "mercers_camp"
+    count: 1
+    optional: 0
+    x: 1290
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 6
+    target: "black_jack"
+    text: "Sit down with Black Jack Mercer"
+    level: "mercers_camp"
+    count: 1
+    optional: 0
+    x: 1560
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 3
+    target: "marsh_page"
+    text: "Open Mercer's strongbox"
+    level: "mercers_camp"
+    count: 1
+    optional: 0
+    x: 2080
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 8
+    target: "disc_high_ledge"
+    text: "Find the high ledge above the canyon"
+    level: "deadmans_canyon"
+    count: 1
+    optional: 1
+    x: 1700
+    bonusMoney: 25
+    onBegin: ""
+  money: 120
+  xp: 400
+  reputation: 15
+  rewardItem: "bigtonic"
+  rewardCount: 1
+  onStart: ""
+  onComplete: "start widow_trail"
+  completeText: "The doctor went home. The jack of spades did not."
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

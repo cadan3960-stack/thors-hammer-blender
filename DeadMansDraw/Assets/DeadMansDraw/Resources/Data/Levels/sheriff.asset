@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: sheriff
+  m_EditorClassIdentifier: 
+  id: "sheriff"
+  displayName: "Sheriff's Office"
+  region: "Dusty Creek"
+  sky: "none"
+  ground: "dirt"
+  music: ""
+  ambience: ""
+  room: "room_sheriff"
+  interior: 1
+  safe: 1
+  left: 0
+  right: 660
+  darkness: 0
+  layers: []
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 660, y: 0}
+  objects:
+  - type: "spawn"
+    id: "door"
+    x: 64
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|d_sheriff"
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 14
+    y: 40
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "sheriff"
+    x: 250
+    y: 0
+    w: 30
+    h: 0
+    flip: 0
+    order: 4
+    data: ""
+    cond: "!m:raid"
+  - type: "prop"
+    id: "desk"
+    x: 290
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cell"
+    x: 520
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "gunrack"
+    x: 400
+    y: 44
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "stove"
+    x: 610
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "poster"
+    x: 140
+    y: 34
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 140
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Bounty board|bounty"
+    cond: "md:dead_man"
+  - type: "inspect"
+    id: "cell_wall"
+    x: 520
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Scratched in the brick|Nineteen tallies, then the word SOON. Then nineteen more."
+    cond: ""

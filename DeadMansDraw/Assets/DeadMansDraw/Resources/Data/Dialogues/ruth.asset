@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: ruth
+  m_EditorClassIdentifier: 
+  id: "ruth"
+  script: "? f:duel_ruth -> after\n? ms:quick_list -> list\nRuth: Shoulders down. What do you want to work on?\n:menu\n* A lesson. Wax bullets. -> wax\n* The real thing. | !f:duel_ruth rating>1000 -> real\n* How do duels work? -> how\n* Nothing. -> end\n:list\nRuth: There's three people in this county I'd call quick. Tully's quick to talk. I'm the second.\nRook: Who's the third?\nRuth: He's asleep in the saloon, under a blanket. Beat us in that order, or don't bother.\n!start quick_list\n-> menu\n:wax\n!duel ruth_friendly\n-> end\n:how\nRuth: Two things have to happen together: the bell, and the word DRAW. A bell alone is somebody being clever.\nRuth: Press once to draw. The barrel comes up through him. Press again when it's on his chest. Gun hand, if you're feeling kind.\nRuth: Go early and your hand shakes for the next one. Go early twice and you've lost.\n-> menu\n:real\nRuth: Best of three. Not wax.\n!duel ruth\n-> end\n:after\nRuth: You don't lean any more. I liked beating you better when you leaned.\n-> menu"

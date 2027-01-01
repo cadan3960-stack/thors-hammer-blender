@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76286d0519297c9b70dc24483bd3c45, type: 3}
+  m_Name: quill
+  m_EditorClassIdentifier: 
+  id: "quill"
+  targetName: "Amon Quill"
+  alias: "Nine Feathers"
+  sprite: "hunter"
+  enemy: "hunter"
+  level: "blackwater"
+  x: 2350
+  reward: 150
+  difficulty: 3
+  lastSeen: "Blackwater Ridge"
+  crimes: "Killing lawmen for pay"
+  description: "A tracker who got tired of bringing them in alive. Watch the tree line."
+  requires: "md:dead_man"
+  escapeLine: "Not today, law dog!"
+  gang: 0
+  gangEnemy: "outlaw"
+  hpScale: 1.4
+  investigate: 0
+  canFlee: 0
+  nightOnly: 0
+  clue: ""

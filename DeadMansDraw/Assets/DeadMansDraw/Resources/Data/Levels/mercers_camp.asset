@@ -1,0 +1,448 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: mercers_camp
+  m_EditorClassIdentifier: 
+  id: "mercers_camp"
+  displayName: "Mercer's Camp"
+  region: "Deadman's Canyon"
+  sky: "warm"
+  ground: "canyon"
+  music: "mus_canyon"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 2300
+  darkness: 0
+  layers:
+  - "bg_canyon_far:.06:66"
+  - "bg_canyon_mid:.18:56"
+  - "bg_canyon_near:.38:40"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 2300, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "deadmans_canyon|east"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "mercers_camp"
+    x: 500
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "Mercer's Camp"
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 340
+    y: 0
+    w: 60
+    h: 32
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 470
+    y: 0
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_camp story"
+    cond: "m:cards"
+  - type: "cover"
+    id: "crate"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 590
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent"
+    x: 650
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw2"
+    x: 700
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_camp story"
+    cond: "m:cards"
+  - type: "platform"
+    id: "plat_wood_144"
+    x: 820
+    y: 86
+    w: 144
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "ladder"
+    id: ""
+    x: 888
+    y: 0
+    w: 0
+    h: 88
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 810
+    y: 86
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_camp story"
+    cond: "m:cards"
+  - type: "cover"
+    id: "tntcrate"
+    x: 860
+    y: 0
+    w: 22
+    h: 34
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "wagon"
+    x: 980
+    y: 0
+    w: 110
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "gunslinger"
+    x: 1060
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_camp story"
+    cond: "m:cards"
+  - type: "prop"
+    id: "tent_red"
+    x: 1180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fire_0"
+    x: 1120
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 5
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cell"
+    x: 1290
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -55
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "doctor"
+    x: 1290
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: "doctor_camp"
+    cond: "m:cards"
+  - type: "enemy"
+    id: "black_jack"
+    x: 1760
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "story"
+    cond: "mo:cards:4 !f:beat_black_jack"
+  - type: "trigger"
+    id: ""
+    x: 1560
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "boss black_jack"
+    cond: "mo:cards:4 !f:beat_black_jack"
+  - type: "prop"
+    id: "table"
+    x: 1780
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chair"
+    x: 1740
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -42
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chair"
+    x: 1830
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -42
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent_red"
+    x: 1960
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "chest"
+    id: ""
+    x: 2080
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "marsh_page:1,photo:1,money:120,ammo_rev:12"
+    cond: "f:beat_black_jack"
+  - type: "inspect"
+    id: "camp_book"
+    x: 1180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Mercer's betting book|ODDS ON ROOK STAYING DEAD: 9 TO 1 ON.~One taker the other way, for five dollars. J.M. He bet on you."
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 86.4
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 146.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus0"
+    x: 216.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 296.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 417.1
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 494.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus0"
+    x: 693
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 770.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 1208.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 1354
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 1471.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 1634.3
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 2026.9
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus1"
+    x: 2148.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
+    data: ""
+    cond: ""

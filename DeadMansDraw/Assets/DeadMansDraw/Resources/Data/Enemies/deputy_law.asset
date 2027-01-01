@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: deputy_law
+  m_EditorClassIdentifier: 
+  id: "deputy_law"
+  displayName: "Deputy"
+  sprite: "sheriffman"
+  weapon: "ranger"
+  team: 2
+  hp: 90
+  walkSpeed: 46
+  runSpeed: 118
+  spread: 5
+  reaction: 0.55
+  aimTime: 0.55
+  burstGap: 1.1
+  detectRange: 330
+  minRange: 90
+  maxRange: 270
+  damageScale: 0.34
+  burst: 1
+  xp: 0
+  moneyMin: 0
+  moneyMax: 0
+  usesCover: 1
+  charges: 0
+  sniper: 0
+  flanks: 0
+  callsHelp: 1
+  throwsDynamite: 0
+  fearless: 0
+  retreatAt: 0.3
+  dodgeChance: 0
+  surrenderChance: 0
+  meleeDamage: 8
+  lootItem: ""
+  lootChance: 0
+  alertLines:
+  - "Hold it right there!"
+  - "Drop the iron!"
+  hurtLines:
+  - "Officer hit!"
+  searchLines:
+  - "He went this way."

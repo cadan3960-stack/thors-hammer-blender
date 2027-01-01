@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: doctor
+  m_EditorClassIdentifier: 
+  id: "doctor"
+  script: "? mo:doc_orders:1 -> delivered\n? md:cards -> late\n? f:met_doc -> menu0\n!flag met_doc\nDoc Webb: Sit down before you... oh. Oh, no.\nRook: You signed my certificate.\nDoc Webb: There were two men standing behind me. I signed it. You had a pulse when I signed it. I've thought about that pulse a good deal.\nRook: They dug shallow.\nDoc Webb: I paid them to.\n-> menu\n:menu0\nDoc Webb: You again. Good. I keep checking.\n-> menu\n:late\nDoc Webb: I testified. Nine pages. My hand didn't shake once. What do you need?\n:menu\n* Patch me up. ($5) | money>4 -> heal\n* Sell me something. -> shop\n* Anything I can do? | ms:doc_orders -> job\n* I'm fine. -> end\n:heal\n!money -5\n!heal\nDoc Webb: There. Try to keep the rest of it on the inside.\n-> end\n:shop\n!shop doctor\n-> end\n:job\nDoc Webb: Old Pell, up on Blackwater Ridge. His chest is full of gravel and he won't come down. Take him this. Tell him it's whiskey.\n!start doc_orders\n-> end\n:delivered\nRook: Pell got his parcel. He says it's terrible whiskey.\nDoc Webb: Then he drank it. Good. That's the best news I've had since you."

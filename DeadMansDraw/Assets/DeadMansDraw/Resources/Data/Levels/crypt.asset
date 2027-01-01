@@ -1,0 +1,375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: crypt
+  m_EditorClassIdentifier: 
+  id: "crypt"
+  displayName: "The Crypt"
+  region: "Ghost Town"
+  sky: "none"
+  ground: "stone"
+  music: "mus_ghost"
+  ambience: "amb_cave"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 2000
+  darkness: 0.9
+  layers:
+  - "bg_cave:.5:0"
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 520, y: 0}
+  - {x: 600, y: -50}
+  - {x: 860, y: -50}
+  - {x: 870, y: -4}
+  - {x: 1060, y: -4}
+  - {x: 1070, y: -400}
+  - {x: 1150, y: -400}
+  - {x: 1160, y: -4}
+  - {x: 1420, y: -4}
+  - {x: 1500, y: 30}
+  - {x: 2000, y: 30}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "ghost_town|d_crypt"
+    cond: ""
+  - type: "spawn"
+    id: "door"
+    x: 80
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "light"
+    id: "cold"
+    x: 30
+    y: 60
+    w: 140
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 240
+    y: 100
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 700
+    y: 60
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 960
+    y: 100
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 1300
+    y: 100
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "light"
+    id: "green"
+    x: 1700
+    y: 90
+    w: 200
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin"
+    x: 180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin"
+    x: 330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin_open"
+    x: 410
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin"
+    x: 640
+    y: -50
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin"
+    x: 780
+    y: -50
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin"
+    x: 1240
+    y: -4
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "coffin"
+    x: 1560
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 420
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 760
+    y: -50
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "coffin"
+    x: 560
+    y: -25
+    w: 30
+    h: 36
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "ledgerman"
+    x: 960
+    y: -4
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_stone_64"
+    x: 1110
+    y: -4
+    w: 64
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 1280
+    y: -4
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "ledgerman"
+    x: 1540
+    y: 30
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 1480
+    y: 21.5
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 1620
+    y: 30
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "desk"
+    x: 1740
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "chest"
+    id: ""
+    x: 1780
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "ledger:1,money:80,bigtonic:1"
+    cond: ""
+  - type: "inspect"
+    id: "moss_desk"
+    x: 1740
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Moss's desk|Two hundred pens, all the same. A cup of ink as wide as a hat.~And a fresh card, waiting: ROOK, N. SECOND INTERMENT. NO CHARGE."
+    cond: ""
+  - type: "landmark"
+    id: "moss_office"
+    x: 1740
+    y: 0
+    w: 120
+    h: 0
+    flip: 0
+    order: 0
+    data: "The Undertaker's Office"
+    cond: ""
+  - type: "inspect"
+    id: "crypt_nineteen"
+    x: 330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Shelf nineteen|Empty, swept, labelled. He keeps a spare for you."
+    cond: ""
+  - type: "prop"
+    id: "ladder"
+    x: 1940
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 1940
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "ghost_town|Up the stairs|d_crypt|Not yet."
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 1418.7
+    y: -4
+    w: 0
+    h: 0
+    flip: 1
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 1707.2
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: -91
+    data: ""
+    cond: ""

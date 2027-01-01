@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: ghost_saloon
+  m_EditorClassIdentifier: 
+  id: "ghost_saloon"
+  displayName: "The Old Saloon"
+  region: "Ghost Town"
+  sky: "none"
+  ground: "dirt"
+  music: "mus_ghost"
+  ambience: "amb_ghost"
+  room: "room_ghost"
+  interior: 1
+  safe: 0
+  left: 0
+  right: 760
+  darkness: 0.45
+  layers: []
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 760, y: 0}
+  objects:
+  - type: "spawn"
+    id: "door"
+    x: 64
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "ghost_town|d_ghost_saloon"
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 14
+    y: 40
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bar"
+    x: 300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "barshelf"
+    x: 300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "table"
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chair"
+    x: 440
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -22
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "piano"
+    x: 640
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "light"
+    id: "green"
+    x: 300
+    y: 60
+    w: 120
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "light"
+    id: "cold"
+    x: 640
+    y: 70
+    w: 120
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 420
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "hollow"
+    x: 560
+    y: 0
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "chest"
+    id: ""
+    x: 700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "crypt_key:1,money:18,whiskey:1"
+    cond: ""
+  - type: "inspect"
+    id: "last_hand"
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "An unfinished hand|Five chairs, five hands, dust on all of it. The dealer had a straight."
+    cond: ""

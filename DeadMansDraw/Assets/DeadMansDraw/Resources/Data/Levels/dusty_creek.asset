@@ -1,0 +1,890 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: dusty_creek
+  m_EditorClassIdentifier: 
+  id: "dusty_creek"
+  displayName: "Dusty Creek"
+  region: "Dusty Creek"
+  sky: "warm"
+  ground: "dirt"
+  music: "mus_town"
+  ambience: "amb_town"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 3560
+  darkness: 0
+  layers:
+  - "bg_desert_far:.06:72"
+  - "bg_town_mid:.26:62"
+  weather:
+  - "clear"
+  - "clear"
+  - "wind"
+  - "rain"
+  - "storm"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 3560, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_outskirts|east"
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 3542
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "red_rock|west"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "trailhead"
+    x: 170
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "title"
+    x: 1190
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "east"
+    x: 3460
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "canyon"
+    x: 3370
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "dusty_creek_sign"
+    x: 150
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "Dusty Creek"
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 60
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_house1"
+    x: 290
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_barber"
+    x: 480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_sheriff"
+    x: 690
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 658
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "sheriff|Sheriff|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_sheriff"
+    x: 658
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_doctor"
+    x: 900
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 923
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "doctor|Doctor|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_doctor"
+    x: 923
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_store"
+    x: 1130
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 1127
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "store|General store|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_store"
+    x: 1127
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_saloon"
+    x: 1500
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 1500
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "saloon|The Last Call|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_saloon"
+    x: 1500
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_hotel"
+    x: 1810
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 1807
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "hotel|Hotel|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_hotel"
+    x: 1807
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_bank"
+    x: 2070
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2068
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "bank|Land office|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_bank"
+    x: 2068
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_gunsmith"
+    x: 2310
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2331
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "gunsmith|Hollis & Son|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_gunsmith"
+    x: 2331
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_church"
+    x: 2560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_stable"
+    x: 2850
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2850
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "stable|Stable|door|Locked."
+    cond: ""
+  - type: "spawn"
+    id: "d_stable"
+    x: 2850
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_house3"
+    x: 3120
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "well"
+    x: 1300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "hitch"
+    x: 1390
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "hitch"
+    x: 1640
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "hitch"
+    x: 2170
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "trough"
+    x: 1700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -35
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "trough"
+    x: 2960
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -35
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 385
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 790
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1010
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1670
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1940
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 2185
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 2430
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 2680
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 3020
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "windmill"
+    x: 3260
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 2640
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 3210
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "watertower"
+    x: 590
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -310
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 398
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 1246
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 2405
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 3030
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 1268
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 2428
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 1000
+    y: 0
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "hay"
+    x: 2720
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "wagon"
+    x: 3320
+    y: 0
+    w: 110
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "poster"
+    x: 772
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -44
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "town_notice"
+    x: 772
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Read the notices|WANTED, in a dozen different hands. Somebody has drawn a moustache on Black Jack Mercer, which already had one.~At the bottom: DECEASED. N. ROOK. NO CLAIMANTS. Signed, E. Moss, Undertaker."
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 3390
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 3390
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "deadmans_canyon|Canyon road|trailhead|Not yet."
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2436
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "range_yard|Shooting yard|door|Not yet."
+    cond: ""
+  - type: "npc"
+    id: "townsman2"
+    x: 1180
+    y: 0
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "day"
+  - type: "npc"
+    id: "townswoman"
+    x: 1400
+    y: 0
+    w: 110
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "day"
+  - type: "npc"
+    id: "kid"
+    x: 1330
+    y: 0
+    w: 120
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "day md:missing_boy"
+  - type: "npc"
+    id: "kid"
+    x: 1330
+    y: 0
+    w: 120
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "day !m:missing_boy !md:missing_boy !f:toby_gone"
+  - type: "npc"
+    id: "preacher"
+    x: 2560
+    y: 0
+    w: 70
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "day"
+  - type: "npc"
+    id: "tully"
+    x: 1620
+    y: 0
+    w: 70
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "!f:duel_tully"
+  - type: "npc"
+    id: "townsman"
+    x: 2120
+    y: 0
+    w: 140
+    h: 0
+    flip: 0
+    order: 0
+    data: "townsman"
+    cond: "night !m:raid"
+  - type: "npc"
+    id: "sheriff"
+    x: 860
+    y: 0
+    w: 40
+    h: 0
+    flip: 0
+    order: 0
+    data: "sheriff"
+    cond: "m:raid"
+  - type: "cover"
+    id: "wagon_broken"
+    x: 1420
+    y: 0
+    w: 100
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: "m:raid"
+  - type: "cover"
+    id: "crate_big"
+    x: 1560
+    y: 0
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: "m:raid"
+  - type: "cover"
+    id: "barrel"
+    x: 1100
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "m:raid"
+  - type: "inspect"
+    id: "lonely_2"
+    x: 2660
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "A child's stone|It says only ROSE. The moss has been scraped off with a thumbnail, more than once.|grave3"
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 164.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "d_range"
+    x: 2436
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""

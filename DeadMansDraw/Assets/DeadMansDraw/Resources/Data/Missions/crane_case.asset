@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: crane_case
+  m_EditorClassIdentifier: 
+  id: "crane_case"
+  title: "Who Shot Billy Crane"
+  giver: "silas"
+  giverLevel: "saloon"
+  description: "Silas Crane's grandson was found on the Outskirts with his gun still strapped down. The town calls it a fair fight."
+  type: 5
+  requires: "md:dead_man"
+  objectives:
+  - kind: 4
+    target: "cc_body"
+    text: "Look at the ground where Billy died"
+    level: "dusty_outskirts"
+    count: 1
+    optional: 0
+    x: 1840
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 4
+    target: "cc_ticket"
+    text: "Search the hotel. He had company that week"
+    level: "hotel"
+    count: 1
+    optional: 0
+    x: 560
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 4
+    target: "cc_gun"
+    text: "Check the gunsmith's repair book"
+    level: "gunsmith"
+    count: 1
+    optional: 0
+    x: 520
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 5
+    target: "calloway"
+    text: "Call out Beau Calloway"
+    level: "saloon"
+    count: 1
+    optional: 0
+    x: 380
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "silas"
+    text: "Tell Silas"
+    level: "saloon"
+    count: 1
+    optional: 0
+    x: 580
+    bonusMoney: 0
+    onBegin: ""
+  money: 60
+  xp: 320
+  reputation: 10
+  rewardItem: "watch"
+  rewardCount: 1
+  onStart: ""
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

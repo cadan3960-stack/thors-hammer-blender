@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: brute
+  m_EditorClassIdentifier: 
+  id: "brute"
+  displayName: "Bruiser"
+  sprite: "brute"
+  weapon: "double"
+  team: 1
+  hp: 155
+  walkSpeed: 46
+  runSpeed: 104
+  spread: 10
+  reaction: 0.55
+  aimTime: 0.6
+  burstGap: 1.5
+  detectRange: 330
+  minRange: 30
+  maxRange: 150
+  damageScale: 0.34
+  burst: 1
+  xp: 48
+  moneyMin: 4
+  moneyMax: 12
+  usesCover: 0
+  charges: 1
+  sniper: 0
+  flanks: 0
+  callsHelp: 0
+  throwsDynamite: 0
+  fearless: 1
+  retreatAt: 0
+  dodgeChance: 0
+  surrenderChance: 0
+  meleeDamage: 20
+  lootItem: "tonic"
+  lootChance: 0.3
+  alertLines:
+  - "I'll fold you in half!"
+  - "COME HERE!"
+  hurtLines:
+  - "That tickles!"
+  - "RAAH!"
+  searchLines:
+  - "I smell him."

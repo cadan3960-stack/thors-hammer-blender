@@ -1,0 +1,468 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: salt_flats
+  m_EditorClassIdentifier: 
+  id: "salt_flats"
+  displayName: "Salt Flats"
+  region: "Red Rock Desert"
+  sky: "warm"
+  ground: "sand"
+  music: "mus_desert"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 4800
+  darkness: 0
+  layers:
+  - "bg_red_far:.06:72"
+  - "bg_red_mid:.17:64"
+  - "bg_red_near:.36:50"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 4800, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "red_rock|flats"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "salt_flats"
+    x: 600
+    y: 0
+    w: 300
+    h: 0
+    flip: 0
+    order: 0
+    data: "Salt Flats"
+    cond: ""
+  - type: "npc"
+    id: "townswoman2"
+    x: 170
+    y: 0
+    w: 20
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent_red"
+    x: 230
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "poster"
+    x: 140
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 880
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 1400
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 1880
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 2440
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 2880
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 3480
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "solid"
+    id: "hay"
+    x: 3940
+    y: 0
+    w: 40
+    h: 25
+    flip: 0
+    order: 0
+    data: "wood"
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 4480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 4460
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 4500
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 1680
+    y: 0
+    w: 90
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: "!m:flats"
+  - type: "cover"
+    id: "rock1"
+    x: 2200
+    y: 0
+    w: 46
+    h: 24
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 2390
+    y: 0
+    w: 60
+    h: 32
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "chest"
+    id: ""
+    x: 4700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "money:40,bandage:2,ammo_rifle:12"
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 3200
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "big_skull"
+    x: 3200
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Enormous bones|Older than the salt. Older than the sea that left the salt."
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 499.3
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 596.3
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 751
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 845
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 1126.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 1344.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 1492.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 1700.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 2118.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 2531.4
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 2659.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 3029.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 3304.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 3443.3
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 3623.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 3808.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 4131.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 4237.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -91
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 4366.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 4644.1
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""

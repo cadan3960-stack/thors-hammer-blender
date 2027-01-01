@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: townswoman2
+  m_EditorClassIdentifier: 
+  id: "townswoman2"
+  script: "? mo:flats:1 -> result\n? ms:flats -> offer\nLupe: Twenty to ride. Ninety if you win. I lend the horse, I don't lend the nerve.\n-> menu\n:offer\nLupe: Dead man! Everybody's been betting on whether you'd show. Ride for me. Twenty to enter, ninety to the winner.\n!start flats\n:menu\n* I'll ride. | money>19 -> ride\n* How does it go? -> how\n* Not today. -> end\n:how\nLupe: Straight across the flats. {Jump} over the bales, {Dodge} to push him hard, but watch his wind.\n-> menu\n:ride\n!race\n-> end\n:result\n? f:race_won -> won\nLupe: You ate a great deal of dust out there. Here's something for the trouble. Come again, I like how you lose.\n-> end\n:won\nLupe: I lost money on you. I've never been so happy about it."

@@ -1,0 +1,703 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: red_rock
+  m_EditorClassIdentifier: 
+  id: "red_rock"
+  displayName: "Red Rock Desert"
+  region: "Red Rock Desert"
+  sky: "warm"
+  ground: "red"
+  music: "mus_desert"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 3400
+  darkness: 0
+  layers:
+  - "bg_red_far:.06:72"
+  - "bg_red_mid:.17:64"
+  - "bg_red_near:.36:50"
+  weather:
+  - "clear"
+  - "wind"
+  - "wind"
+  - "sandstorm"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 520, y: 0}
+  - {x: 640, y: 30}
+  - {x: 820, y: 30}
+  - {x: 900, y: 0}
+  - {x: 1180, y: 0}
+  - {x: 1230, y: -46}
+  - {x: 1480, y: -46}
+  - {x: 1530, y: 0}
+  - {x: 1750, y: 0}
+  - {x: 1830, y: 52}
+  - {x: 1990, y: 52}
+  - {x: 2160, y: 52}
+  - {x: 2240, y: 0}
+  - {x: 3400, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|east"
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 3382
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "pikes_claim|west"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "trailhead"
+    x: 170
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "east"
+    x: 3300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "flats"
+    x: 2700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "dry_wash"
+    x: 1350
+    y: 0
+    w: 240
+    h: 0
+    flip: 0
+    order: 0
+    data: "The Dry Wash"
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 130
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "miner"
+    x: 420
+    y: 0
+    w: 20
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "!f:beat_iron_deputy"
+  - type: "prop"
+    id: "tent"
+    x: 360
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fire_0"
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 5
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "wagon_broken"
+    x: 560
+    y: 10
+    w: 100
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "pike_sign"
+    x: 980
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "A freshly painted sign|PIKE~The rest of the board is blank. He ran out of things to say.|signpost"
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 760
+    y: 30
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw2"
+    x: 1340
+    y: -46
+    w: 90
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 1290
+    y: -46
+    w: 60
+    h: 30
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 1420
+    y: -46
+    w: 60
+    h: 30
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_red_96"
+    x: 1355
+    y: 6
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "pickup"
+    id: "ammo_rev"
+    x: 1355
+    y: 8
+    w: 8
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock1"
+    x: 1860
+    y: 52
+    w: 46
+    h: 24
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 2130
+    y: 52
+    w: 60
+    h: 32
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_red_144"
+    x: 1960
+    y: 106
+    w: 144
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_red_96"
+    x: 2090
+    y: 158
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "chest"
+    id: ""
+    x: 2090
+    y: 158
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "money:35,tonic:1,silver_ore:2"
+    cond: ""
+  - type: "inspect"
+    id: "lonely_3"
+    x: 2420
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "A cairn by the road|Flat stones, carefully stacked. A wedding ring is pressed into the clay.~You put it back where it was.|grave3"
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 2540
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 2900
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 2560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 2860
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 2960
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 2690
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2690
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "salt_flats|Salt Flats|west|Not yet."
+    cond: ""
+  - type: "prop"
+    id: "windmill"
+    x: 3080
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "wagon_broken"
+    x: 3180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "dead_coach"
+    x: 3180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "The wrecked coach|Three holes in the door, close together. The strongbox is gone. The passengers, mercifully, are too."
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 201
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 293.5
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 388.1
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 438.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 514.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 645.7
+    y: 28
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 739.2
+    y: 30
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 798.3
+    y: 28
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 897.1
+    y: 1.1
+    w: 0
+    h: 0
+    flip: 0
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 1024.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 1110.3
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1615.1
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1662.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 1758.1
+    y: 5.2
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus1"
+    x: 1828.8
+    y: 51.2
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 1927.5
+    y: 52
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 2008.1
+    y: 50
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 2086.2
+    y: 52
+    w: 0
+    h: 0
+    flip: 0
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 2244.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 2288.9
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 2339.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 2448.1
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 2498.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 2653.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 2728.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 2792.4
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 2982.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 3029.4
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 3258.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus1"
+    x: 3316.3
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""

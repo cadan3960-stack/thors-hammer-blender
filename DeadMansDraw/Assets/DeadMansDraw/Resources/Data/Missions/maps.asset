@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: maps
+  m_EditorClassIdentifier: 
+  id: "maps"
+  title: "The Edges of the Map"
+  giver: "hotelier"
+  giverLevel: "hotel"
+  description: "Agnes Thorne is finishing her late husband's map. He left out the parts that frightened him."
+  type: 7
+  requires: "md:dead_man"
+  objectives:
+  - kind: 8
+    target: "disc_*"
+    text: "Find places worth putting on a map"
+    level: ""
+    count: 10
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "hotelier"
+    text: "Describe them to Agnes"
+    level: "hotel"
+    count: 1
+    optional: 0
+    x: 180
+    bonusMoney: 0
+    onBegin: ""
+  money: 110
+  xp: 300
+  reputation: 5
+  rewardItem: ""
+  rewardCount: 0
+  onStart: ""
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

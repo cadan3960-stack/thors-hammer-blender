@@ -1,0 +1,583 @@
+=== intro
+Rook: ...Dirt. I can taste dirt.
+Rook: They gave me a box, at least. Cheap pine. One good kick.
+Rook: No hat. No boots... no, they left the boots. They took the hat.
+Rook: And then they gave it back. Somebody has a sense of occasion.
+=== diggers
+Rook: Evening, boys.
+Rook: I believe you have something of mine in that strongbox.
+!tip {Draw} to draw. Aim with the mouse or stick, {Fire} to shoot, {Reload} to reload. {Crouch} behind a crate for cover.
+!fight q_diggers
+=== odalys
+? mo:dead_man:0 -> first
+? mo:whiskey:1 -> crate
+? f:beat_undertaker -> after
+? md:cards -> late
+? f:beat_iron_deputy -> mid
+Odalys: Dead man. What'll it be?
+-> menu
+:mid
+Odalys: They say Pike fell like a stove down a staircase. Drink?
+-> menu
+:late
+Odalys: Mercer owed this house four hundred dollars. I'm choosing to call it even.
+-> menu
+:after
+Odalys: To the living. There's more of them than there were.
+:menu
+* What are you pouring? -> shop
+* Any work going? | ms:whiskey -> work
+* What do you hear? -> rumour
+* Nothing. -> end
+:shop
+!shop bar
+-> end
+:rumour
+? night -> rumour2
+Odalys: Ruth Ames teaches in the yard by the gunsmith. Wax bullets. Losing to her costs less than losing to anybody else.
+-> end
+:rumour2
+Odalys: Silas in the corner? Don't let the blanket fool you. I've seen men apologise to that chair after he's gone home.
+-> end
+:work
+Odalys: Twelve bottles of Kentucky came in on the canyon road, and then they didn't. My mark's burned in the lid.
+Odalys: There's a cave, past the rope bridge. Men go in with barrels and come out singing.
+* I'll fetch it. -> take
+* Not today. -> end
+:take
+!start whiskey
+Odalys: Unopened, Rook. I know what the lid weighs.
+-> end
+:crate
+Rook: One crate. Unopened.
+Odalys: There's a nail missing.
+Rook: It was like that.
+!take whiskey_crate 1
+Odalys: ...It was like that. Here. And three for the road, since you were so honest.
+-> end
+:first
+Odalys: We're clos- ...well. Look what the worms gave back.
+Rook: Odalys.
+Odalys: I sang at your funeral. Two verses. I want them back.
+Rook: I've a page here with my name on it. Signed E. Moss.
+Odalys: Put that away. Away, Rook. Now pour yourself something and listen.
+Odalys: Ezekiel Moss keeps a book. If your name goes in, you're dead. Doesn't matter if you're standing up at the time.
+Odalys: Then somebody else owns your water, or your silver. It's very legal. It's the legalest thing in the territory.
+Rook: I never owned a thing.
+Odalys: No. But you can read, and you read something. Show Amos Bell that page. He's honest. It's made him terribly lonely.
+=== sheriff
+? mo:dead_man:1 -> first
+? mo:raid:0 -> raid
+? mo:raid:1 -> again
+? f:beat_undertaker -> after
+? mo:cards:0 -> cards
+Sheriff Bell: Rook. Still breathing, I see. I'll amend the file.
+:menu
+* I want to see the board. -> board
+* Any work? | ms:paper -> paper
+* About this fine. ($ {fine}) | wanted -> fine
+* What about Pike? | m:pike -> pike
+* Just passing. -> end
+:board
+!bounty
+-> end
+:fine
+Sheriff Bell: Pay it and the paper comes down. I don't enjoy this either.
+* Pay. -> pay
+* Later. -> end
+:pay
+!payfine
+-> end
+:paper
+Sheriff Bell: County pays for the men on that board. Dead, it's the number printed. Alive, it's that and a quarter.
+Sheriff Bell: Hurt a man badly enough and he often sees reason. Then tie him, and bring him in.
+!start paper
+-> end
+:pike
+Sheriff Bell: East, through Red Rock. Look for Gus Harker first. Pike threw him off his own claim, for being deceased.
+Sheriff Bell: And don't shoot at the front of him. I've seen it tried.
+-> end
+:after
+Sheriff Bell: I took the board down this morning. Left the one of Mercer. It's the moustache.
+-> menu
+:first
+Sheriff Bell: I signed for your coffin.
+Rook: It was a poor coffin.
+Sheriff Bell: County rate. Let me see that page... Lord. That's Moss's hand. And that's how he does it. Right there in ink.
+Sheriff Bell: I had a deputy, Harlan Pike. Good man, I thought. Then he came into a silver mine, from a dead fellow who still writes me letters.
+Rook: So start with Pike.
+Sheriff Bell: He wears boiler plate now. Front and back of him, and a helmet with a door. I've four rounds and a bad knee.
+Rook: I've a gun that misses to the left.
+Sheriff Bell: Then see Hollis, next to the church. He'll know what stops a man made of iron. The board's open to you, too. It pays.
+-> end
+:raid
+Sheriff Bell: There you are. Dust on both roads. Mercer's riders, and they're not coming for the whiskey.
+Sheriff Bell: They want the street. If they hold it a minute, they hold it for good.
+Rook: Then they don't get a minute.
+:again
+Sheriff Bell: Stay near the wagon. They'll come from both ends. Say when.
+* When. -> go
+* Let me load up first. -> end
+:go
+!waves raid 60 2 9 outlaw,outlaw2,gunslinger 420,1960
+-> end
+:cards
+Sheriff Bell: They took Webb, Rook. Straight out of his surgery. Left a playing card in the desk.
+Sheriff Bell: Canyon road, past the stable. Mercer's camp is on the far side, if the bridge still likes people.
+=== gunsmith
+? mo:dead_man:2 -> first
+? ms:proper_tool -> tool
+Hollis: There he is. What does she need?
+:menu
+* Work on my guns. -> bench
+* Show me the rack. -> shop
+* How do I beat a man in armour? | m:pike -> armour
+* Nothing today. -> end
+:bench
+!gunsmith
+-> end
+:shop
+!shop guns
+-> end
+:armour
+Hollis: Get behind him, or make him run into something. Iron doesn't stop quickly. And he can't see to load with the visor down.
+-> menu
+:first
+Hollis: Mind the floor, it's... you're dead. I made the plate for the box.
+Rook: The plate said PAID IN FULL.
+Hollis: I charged by the letter.
+Rook: Pike. The armour. How do I get through it?
+Hollis: You don't. I rolled that steel, God forgive me. Front of it would turn a cannon. Well. A small cannon.
+Hollis: But it weighs ninety pounds and he loves to charge. Let him meet a wall. Then shoot what falls open. Or dynamite. Dynamite is not particular.
+Hollis: Take these. And come back when you've money, I can do something about that gun. It hurts me to look at it.
+-> end
+:tool
+Hollis: That gun of yours. It fits everybody. You know what fits everybody? A barrel.
+!start proper_tool
+Hollis: Come to the bench. New grip, a bit of blue on the steel. You'll shoot better for it, and I'll sleep.
+-> menu
+=== storekeep
+Pruitt: Mister Rook! For you, the living rate.
+* Let's trade. -> shop
+* What's the dead rate? -> dead
+* Another time. -> end
+:dead
+Pruitt: The same, but you can't argue.
+:shop
+!shop store
+=== doctor
+? mo:doc_orders:1 -> delivered
+? md:cards -> late
+? f:met_doc -> menu0
+!flag met_doc
+Doc Webb: Sit down before you... oh. Oh, no.
+Rook: You signed my certificate.
+Doc Webb: There were two men standing behind me. I signed it. You had a pulse when I signed it. I've thought about that pulse a good deal.
+Rook: They dug shallow.
+Doc Webb: I paid them to.
+-> menu
+:menu0
+Doc Webb: You again. Good. I keep checking.
+-> menu
+:late
+Doc Webb: I testified. Nine pages. My hand didn't shake once. What do you need?
+:menu
+* Patch me up. ($5) | money>4 -> heal
+* Sell me something. -> shop
+* Anything I can do? | ms:doc_orders -> job
+* I'm fine. -> end
+:heal
+!money -5
+!heal
+Doc Webb: There. Try to keep the rest of it on the inside.
+-> end
+:shop
+!shop doctor
+-> end
+:job
+Doc Webb: Old Pell, up on Blackwater Ridge. His chest is full of gravel and he won't come down. Take him this. Tell him it's whiskey.
+!start doc_orders
+-> end
+:delivered
+Rook: Pell got his parcel. He says it's terrible whiskey.
+Doc Webb: Then he drank it. Good. That's the best news I've had since you.
+=== doctor_camp
+? mo:cards:3 -> talk
+Doc Webb: Rook! Quietly. There are more of them than that.
+-> end
+:talk
+Doc Webb: You came. I wouldn't have.
+Rook: You still owe me an explanation.
+Doc Webb: You were guarding a man. Thomas Marsh, the recorder. He wouldn't sign the Mercy deeds over. Mercer killed him and you carried him up to the pass and buried him.
+Doc Webb: Then you read what was in his satchel. That's what you died of, Rook. Reading.
+Rook: And Marsh's wife?
+Doc Webb: Moss wrote to her. Told her it was you. She's been buying rifle shells ever since.
+Doc Webb: Mercer keeps the page in his strongbox. He's up ahead, he's been expecting you. He had money on it.
+=== stablehand
+? ms:legs -> legs
+Wren: He's had his oats. Have you?
+:menu
+* Show me the horses. -> shop
+* How do I keep one happy? -> tip
+* Just looking. -> end
+:shop
+!stable
+-> end
+:tip
+Wren: Apples. Brush him. Don't gallop him blind. A horse that likes you runs longer. People are the same but less use.
+-> end
+:legs
+Wren: You walked here. On purpose?
+Rook: I was short of options.
+Wren: You were short of a horse. Hundred and twenty for the bay, and he won't flinch at gunfire. Got no money, Lupe lends one out for the flats race.
+!start legs
+-> menu
+=== hotelier
+? mo:maps:1 -> mapdone
+Agnes: Mister Rook. I had you down as checked out.
+:menu
+* A room. ($2) | money>1 -> sleep
+* You're drawing a map. | ms:maps -> map
+* Is Calloway staying here? | mo:crane_case:1 -> call
+* Good day. -> end
+:sleep
+!money -2
+Agnes: Number four. The window sticks, and so do the guests.
+!sleep 9
+-> end
+:call
+Agnes: Number two. He tips. I don't trust it. The cabinet up the stairs is his, and I am about to be very busy with my back turned.
+-> end
+:map
+Agnes: My late husband's. He left out anywhere that frightened him. It is mostly margins.
+Agnes: Ten places, Mister Rook. Go and stand in them, and tell me what is there.
+!start maps
+-> end
+:mapdone
+Rook: Ten places. Most of them tried to kill me.
+Agnes: Describe them slowly. ...The bridge. The pass. Yes. He always said there was nothing up there.
+Agnes: There. No margins. He'd be furious. Thank you.
+=== register
+Rook: Perfect handwriting. Room two, B. Calloway. Room five...
+? f:read_voss -> old
+!flag read_voss
+Rook: P. VOSS, CLERK. Left without paying. Forwarding address: Salt Flats, care of the race. Underlined three times.
+!event clue_voss
+-> end
+:old
+Rook: Voss still hasn't paid.
+=== preacher
+Reverend Cole: I read your service, son. I said you were at peace.
+Rook: I was getting there.
+Reverend Cole: I have buried nineteen people for Mister Moss this year, and seen inside two of the boxes. I did not ask. I will be asked about that.
+* Say one for the others. -> bless
+* You could still ask. -> ask
+:bless
+!honor 1
+Reverend Cole: Every night. By name.
+-> end
+:ask
+Reverend Cole: Mercy. The church there. I rang that bell for eleven years. Somebody else rings it now.
+=== townsman
+? f:beat_undertaker -> after
+Virgil: My north pasture belonged to my brother. Then there was a paper that said he'd died, and it belonged to a bank in St. Louis.
+Virgil: He's at home. He's got a cold. Far as the county's concerned, he's a ghost with a cold.
+-> end
+:after
+Virgil: Got the pasture back. My brother's alive again. He's insufferable about it.
+=== townsman2
+Dutch: Table's open. Two dollars to sit. Five cards, one draw, no crying.
+Dutch: Watch Mrs. Vane. She sighs when she's got nothing. She also sighs when she's got everything.
+=== townswoman
+? mo:missing_boy:3 -> back
+? ms:missing_boy -> lost
+? m:missing_boy -> wait
+Mrs. Vane: Mister Rook. Toby's told the whole school he saw you climb out. He didn't. Please don't correct him.
+-> end
+:wait
+Mrs. Vane: The mine. He'll have gone to the mine. Please.
+-> end
+:lost
+Mrs. Vane: Have you seen Toby? He's nine. He heard them say the Red Rock mine was open again and now his lantern's gone.
+* I'll find him. -> go
+* I can't, just now. -> end
+:go
+!start missing_boy
+Mrs. Vane: It's past Pike's Claim. He'll say he isn't frightened. He's lying.
+-> end
+:back
+Rook: He's on his way home. He has a lump of silver and a great many opinions.
+Mrs. Vane: Oh, thank God. ...Was he frightened?
+Rook: Not a bit.
+Mrs. Vane: You're a poor liar, Mister Rook. Take this. It was his father's. It never worked for him, either.
+=== kid
+? md:missing_boy -> brave
+Toby: Did it hurt? Being dead?
+Rook: Mostly it was boring.
+Toby: I'm going to be a gunfighter. Or a wolf.
+-> end
+:brave
+Toby: I told them about the mine. I said there were ten of them.
+Rook: I counted twelve.
+=== kid_mine
+Toby: I wasn't scared.
+Rook: I can see that.
+Toby: I was sitting down because I wanted to.
+Rook: There's three men between here and the daylight. I'll go first. You count to a hundred, then walk.
+Toby: I can only count to eighty.
+Rook: Then count slowly.
+!flag toby_safe
+=== miner
+? mo:pike:1 -> first
+? mo:hold_mine:2 -> held
+? ms:hold_mine -> night
+? f:beat_iron_deputy -> home
+Gus: East. Past the sign. You can't miss it, it's got his name on and nothing else.
+-> end
+:home
+Gus: Mine again. Every rotten foot of it. Need anything?
+* Show me. -> shop
+* No. -> end
+:shop
+!shop camp
+-> end
+:first
+Gus: Keep walking. I'm dead, I don't talk to people.
+Rook: So am I. Nathaniel Rook.
+Gus: ...Gus Harker. Died in April, apparently. Nobody sent flowers. I read about it on a deed.
+Gus: Pike's got five men and that damn suit. He keeps his papers in the house by the rails. If there's a deed with Moss's name on it, that's where.
+Rook: And Pike?
+Gus: Past the house. He likes to stand where folk can see him. Get him running and he can't stop. Seen him go through a fence, and then another fence.
+-> end
+:night
+Gus: You did it. You knocked him out of his own boots. Only, he had a payroll, and they've just noticed it's stopped.
+Gus: They'll come for the silver. I've a pick and a bad back.
+* I'll stand with you. -> stand
+* Show me your stock first. -> shop
+* Lock the door, Gus. -> end
+:stand
+!start hold_mine
+Gus: By the rails, then. Tell me when.
+-> end
+:held
+Gus: Forty years I've been digging, and that's the most noise I ever heard come out of this hill.
+Gus: Take a share. It's only rock till somebody wants it.
+=== night_shift_go
+Rook: Quiet. Too quiet, and here come the horses.
+* Ready. -> go
+* Not yet. -> end
+:go
+!waves mine 50 2 9 outlaw,deputy,brute 1200,2330
+=== trapper
+? item:pell_medicine -> parcel
+? mo:widow_trail:1 -> widow
+? mo:winter_meat:2 -> meat
+? ms:winter_meat -> hunt
+Old Pell: You walk loud, for a dead fella.
+:menu
+* What have you got to trade? -> shop
+* Anyone else up here? -> who
+* Be seeing you. -> end
+:shop
+!shop pell
+-> end
+:who
+Old Pell: Deer. Wolves, after dark. And a man called Quill who used to be good company.
+-> end
+:parcel
+Rook: Doc Webb sent this. He says it's whiskey.
+Old Pell: It says LUNGS on it.
+Rook: It's medicinal whiskey.
+!take pell_medicine 1
+!deliver pell_medicine
+Old Pell: ...That's horrible. Tell him I'll finish it. Bed's yours if you're ever caught up here at night.
+? mo:widow_trail:1 -> widow
+-> end
+:hunt
+Old Pell: Chest's better. Legs aren't. Winter's coming and there's nothing hanging in the shed.
+Old Pell: Three deer. And a couple of those wolves, they're getting ideas. No buckshot, I can't sell holes.
+* I'll see to it. -> go
+* Not now. -> end
+:go
+!start winter_meat
+-> end
+:meat
+Old Pell: That'll do us. That'll do us to March. Here. My eyes are no good for it now, and she hates to sit idle.
+-> end
+:widow
+Old Pell: Woman in black. Nine days now. Sets her table for two and talks to the other chair.
+Rook: Did she say who she was after?
+Old Pell: Didn't have to. She's been walking in your boot prints, son. Right in them. I watched her do it.
+Old Pell: East of here, past the rocks. Look for where she's been, and you'll see where she's going. That'll be the High Pass. Nothing up there but a grave.
+Rook: I know. I dug it.
+=== after_iron_deputy
+Rook: Ninety pounds of iron. And there was just a man in there.
+Rook: He had my page. Same hand, same ink. And a letter from Jack Mercer, asking if I'd stayed put.
+=== after_black_jack
+Rook: You should have taken the five dollars, Jack.
+Rook: There's a strongbox past the red tent. The doctor said there'd be a page in it.
+=== after_widow
+The Widow: ...Finish it, then. You did for him. Do for me.
+Rook: I didn't kill your husband, Mrs. Marsh.
+* Show her the page. | item:marsh_page -> truth
+* Put the gun away. -> spare
+* Finish it. -> kill
+:truth
+Rook: That's Moss's hand. Read the last line.
+The Widow: "Tell the wife it was Rook."
+The Widow: ...He wrote me such a kind letter. He said Thomas didn't suffer.
+Rook: He didn't. And he wasn't alone. I was holding his hand.
+The Widow: Nine days I've set a place for the wrong ghost. Mercy, Mister Rook. Under the church. That's where he writes his letters.
+!flag truth_told
+!flag widow_spared
+!take marsh_page 1
+!honor 12
+-> end
+:spare
+Rook: Go home.
+The Widow: You don't get to forgive me. It isn't yours to do.
+Rook: No. Go home anyway.
+!flag widow_spared
+!honor 6
+-> end
+:kill
+The Widow: Thank you.
+Rook: ...
+Rook: There's a page in her glove. An address. The church at Mercy.
+!flag widow_dead
+!honor -15
+=== after_undertaker
+Rook: Plot nineteen's free, Mister Moss. I never did care for the view.
+=== marshal
+? mo:mercy:0 -> mercy
+Marshal Vale: Ines Vale, federal marshal. I've a warrant for a book I can't find, kept by a man nobody will name.
+Rook: Moss.
+Marshal Vale: See? That's the first time anybody's said it out loud. Nine months.
+Marshal Vale: Bring me the Ledger and I can hang the lot of them. Without it, I'm a woman with a badge and a theory.
+-> end
+:mercy
+Marshal Vale: Mercy. Of course. I rode through it in June. There was a lamp lit in the church, and I told myself it was the moon.
+=== marshal_burn
+Marshal Vale: I heard the bell stop. I thought I'd better come and see why.
+Marshal Vale: Is that it?
+Rook: Two hundred and eleven names.
+Marshal Vale: With that in court, I can give forty people their lives back.
+Rook: And the ones who come after? It's a good idea, this book. Somebody will want it.
+Marshal Vale: ...I could copy out the names tonight. The living ones. I don't need the rest of it.
+Rook: Then copy fast, Marshal. I've got a match.
+!take ledger 1
+!flag ledger_burned
+!end
+=== tully
+? f:lost_tully -> again
+Tully: You! You're the dead fella! I bet I'm faster than a dead fella!
+* Let's find out. -> duel
+* You'd win. -> win
+:win
+Tully: HA! Did everybody hear that?
+-> end
+:again
+Tully: Back for more? I've been telling everyone. I've been telling them twice.
+* Once more. -> duel
+* No. -> end
+:duel
+Rook: Wait for the bell, and the word. Not before.
+!duel tully
+=== ruth
+? f:duel_ruth -> after
+? ms:quick_list -> list
+Ruth: Shoulders down. What do you want to work on?
+:menu
+* A lesson. Wax bullets. -> wax
+* The real thing. | !f:duel_ruth rating>1000 -> real
+* How do duels work? -> how
+* Nothing. -> end
+:list
+Ruth: There's three people in this county I'd call quick. Tully's quick to talk. I'm the second.
+Rook: Who's the third?
+Ruth: He's asleep in the saloon, under a blanket. Beat us in that order, or don't bother.
+!start quick_list
+-> menu
+:wax
+!duel ruth_friendly
+-> end
+:how
+Ruth: Two things have to happen together: the bell, and the word DRAW. A bell alone is somebody being clever.
+Ruth: Press once to draw. The barrel comes up through him. Press again when it's on his chest. Gun hand, if you're feeling kind.
+Ruth: Go early and your hand shakes for the next one. Go early twice and you've lost.
+-> menu
+:real
+Ruth: Best of three. Not wax.
+!duel ruth
+-> end
+:after
+Ruth: You don't lean any more. I liked beating you better when you leaned.
+-> menu
+=== calloway
+? mo:crane_case:3 -> call
+Calloway: I don't believe we've been introduced. Calloway. Cards, mostly.
+Calloway: Terrible thing about that Crane boy. A fair fight, I understand.
+-> end
+:call
+Rook: Square heels. One glove. A ticket bought the day before. And his gun was still strapped down.
+Calloway: My. You have been reading. I heard that's what killed you.
+* Outside. -> duel
+* I'll be back. -> end
+:duel
+!duel calloway
+=== silas
+? mo:crane_case:4 -> told
+? ms:crane_case -> ask
+? f:duel_silas -> done
+Silas: You're standing in my light.
+:menu
+* Draw against me. | f:duel_ruth !f:duel_silas -> duel
+* How did you get so old? -> old
+* Sorry. -> end
+:old
+Silas: I let the other fella be in a hurry.
+-> end
+:done
+Silas: Go home to somebody. I meant that.
+-> end
+:ask
+Silas: They say my Billy drew on a man and lost. Billy couldn't draw water.
+Silas: I'm too old to go asking. Folk get polite. You ask.
+* I'll ask. -> go
+* I'm sorry, Silas. -> end
+:go
+!start crane_case
+Silas: Start where he fell. West, past the watertower. Ground doesn't get polite.
+-> end
+:told
+Rook: It was Calloway. From behind. It wasn't any kind of fight.
+Silas: No. I know. I just needed somebody else to have known it.
+Silas: He was going to be a teacher. Take this. It stopped when he did.
+-> end
+:duel
+Silas: Ruth sent you. She would. Help me up.
+!duel silas
+=== townswoman2
+? mo:flats:1 -> result
+? ms:flats -> offer
+Lupe: Twenty to ride. Ninety if you win. I lend the horse, I don't lend the nerve.
+-> menu
+:offer
+Lupe: Dead man! Everybody's been betting on whether you'd show. Ride for me. Twenty to enter, ninety to the winner.
+!start flats
+:menu
+* I'll ride. | money>19 -> ride
+* How does it go? -> how
+* Not today. -> end
+:how
+Lupe: Straight across the flats. {Jump} over the bales, {Dodge} to push him hard, but watch his wind.
+-> menu
+:ride
+!race
+-> end
+:result
+? f:race_won -> won
+Lupe: You ate a great deal of dust out there. Here's something for the trouble. Come again, I like how you lose.
+-> end
+:won
+Lupe: I lost money on you. I've never been so happy about it.

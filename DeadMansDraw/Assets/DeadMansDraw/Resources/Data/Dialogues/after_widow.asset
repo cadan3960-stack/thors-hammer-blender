@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: after_widow
+  m_EditorClassIdentifier: 
+  id: "after_widow"
+  script: "The Widow: ...Finish it, then. You did for him. Do for me.\nRook: I didn't kill your husband, Mrs. Marsh.\n* Show her the page. | item:marsh_page -> truth\n* Put the gun away. -> spare\n* Finish it. -> kill\n:truth\nRook: That's Moss's hand. Read the last line.\nThe Widow: \"Tell the wife it was Rook.\"\nThe Widow: ...He wrote me such a kind letter. He said Thomas didn't suffer.\nRook: He didn't. And he wasn't alone. I was holding his hand.\nThe Widow: Nine days I've set a place for the wrong ghost. Mercy, Mister Rook. Under the church. That's where he writes his letters.\n!flag truth_told\n!flag widow_spared\n!take marsh_page 1\n!honor 12\n-> end\n:spare\nRook: Go home.\nThe Widow: You don't get to forgive me. It isn't yours to do.\nRook: No. Go home anyway.\n!flag widow_spared\n!honor 6\n-> end\n:kill\nThe Widow: Thank you.\nRook: ...\nRook: There's a page in her glove. An address. The church at Mercy.\n!flag widow_dead\n!honor -15"

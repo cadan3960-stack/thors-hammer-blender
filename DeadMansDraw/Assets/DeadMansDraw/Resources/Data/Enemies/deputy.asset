@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: deputy
+  m_EditorClassIdentifier: 
+  id: "deputy"
+  displayName: "Pike's deputy"
+  sprite: "sheriffman"
+  weapon: "ranger"
+  team: 1
+  hp: 82
+  walkSpeed: 46
+  runSpeed: 118
+  spread: 5.2
+  reaction: 0.55
+  aimTime: 0.55
+  burstGap: 1.1
+  detectRange: 330
+  minRange: 90
+  maxRange: 270
+  damageScale: 0.36
+  burst: 1
+  xp: 34
+  moneyMin: 3
+  moneyMax: 9
+  usesCover: 1
+  charges: 0
+  sniper: 0
+  flanks: 0
+  callsHelp: 1
+  throwsDynamite: 0
+  fearless: 0
+  retreatAt: 0.3
+  dodgeChance: 0
+  surrenderChance: 0.35
+  meleeDamage: 8
+  lootItem: "bandage"
+  lootChance: 0.3
+  alertLines:
+  - "By order of Deputy Pike!"
+  - "No trespass on the Claim!"
+  hurtLines:
+  - "Man down! Me! I'm down!"
+  - "He don't pay enough!"
+  searchLines:
+  - "State your name!"

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: proper_tool
+  m_EditorClassIdentifier: 
+  id: "proper_tool"
+  title: "A Proper Tool"
+  giver: "gunsmith"
+  giverLevel: "gunsmith"
+  description: "Hollis cannot stand to see a man carry a gun that fits nobody in particular."
+  type: 9
+  requires: "md:dead_man"
+  objectives:
+  - kind: 8
+    target: "customized"
+    text: "Have Hollis fit a part to one of your guns"
+    level: "gunsmith"
+    count: 1
+    optional: 0
+    x: 230
+    bonusMoney: 0
+    onBegin: ""
+  money: 0
+  xp: 100
+  reputation: 0
+  rewardItem: "knife"
+  rewardCount: 4
+  onStart: ""
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

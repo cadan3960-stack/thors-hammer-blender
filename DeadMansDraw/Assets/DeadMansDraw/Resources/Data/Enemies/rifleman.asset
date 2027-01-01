@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: rifleman
+  m_EditorClassIdentifier: 
+  id: "rifleman"
+  displayName: "Rifleman"
+  sprite: "rifleman"
+  weapon: "lever"
+  team: 1
+  hp: 60
+  walkSpeed: 46
+  runSpeed: 118
+  spread: 1.9
+  reaction: 0.8
+  aimTime: 1.15
+  burstGap: 1.9
+  detectRange: 520
+  minRange: 170
+  maxRange: 560
+  damageScale: 0.56
+  burst: 1
+  xp: 40
+  moneyMin: 3
+  moneyMax: 10
+  usesCover: 0
+  charges: 0
+  sniper: 1
+  flanks: 0
+  callsHelp: 1
+  throwsDynamite: 0
+  fearless: 0
+  retreatAt: 0.3
+  dodgeChance: 0
+  surrenderChance: 0.2
+  meleeDamage: 6
+  lootItem: ""
+  lootChance: 0
+  alertLines:
+  - "I see him!"
+  - "Hold still, now."
+  hurtLines:
+  - "He's got the range!"
+  searchLines:
+  - "Something moved."

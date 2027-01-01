@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c837549277e3a559d40355117cb401, type: 3}
+  m_Name: engr_vine
+  m_EditorClassIdentifier: 
+  id: "engr_vine"
+  displayName: "Vinework"
+  description: "Rose and briar along the frame."
+  slot: 2
+  index: 1
+  variant: 1
+  price: 55
+  tint: {r: 0.941, g: 0.847, b: 0.627, a: 1}

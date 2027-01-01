@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76286d0519297c9b70dc24483bd3c45, type: 3}
+  m_Name: coyote
+  m_EditorClassIdentifier: 
+  id: "coyote"
+  targetName: "The Coyote Kid"
+  alias: "Nobody knows"
+  sprite: "outlaw2"
+  enemy: "outlaw2"
+  level: "ghost_town"
+  x: 1180
+  reward: 170
+  difficulty: 3
+  lastSeen: "Ghost Town, after dark"
+  crimes: "Grave robbing, dynamite, poor manners"
+  description: "Digs in Mercy by night. Nobody has got near enough to ask for a name."
+  requires: "md:dead_man"
+  escapeLine: "Not today, law dog!"
+  gang: 2
+  gangEnemy: "outlaw"
+  hpScale: 2.1
+  investigate: 0
+  canFlee: 0
+  nightOnly: 1
+  clue: ""

@@ -1,0 +1,532 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: pikes_claim
+  m_EditorClassIdentifier: 
+  id: "pikes_claim"
+  displayName: "Pike's Claim"
+  region: "Red Rock Desert"
+  sky: "warm"
+  ground: "red"
+  music: "mus_desert"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 2500
+  darkness: 0
+  layers:
+  - "bg_red_far:.06:72"
+  - "bg_red_mid:.17:64"
+  - "bg_red_near:.36:50"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 640, y: 0}
+  - {x: 700, y: 24}
+  - {x: 1000, y: 24}
+  - {x: 1060, y: 0}
+  - {x: 2500, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "red_rock|east"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "spawn"
+    id: "d_mine"
+    x: 2380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "pikes_claim"
+    x: 700
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "Pike's Claim"
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 120
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 400
+    y: 0
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 430
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "deputy"
+    x: 520
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_claim story"
+    cond: "m:pike"
+  - type: "enemy"
+    id: "deputy"
+    x: 820
+    y: 24
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_claim story"
+    cond: "m:pike"
+  - type: "platform"
+    id: "plat_wood_144"
+    x: 860
+    y: 86
+    w: 144
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "ladder"
+    id: ""
+    x: 930
+    y: 24
+    w: 0
+    h: 64
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 850
+    y: 86
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_claim story"
+    cond: "m:pike"
+  - type: "cover"
+    id: "crate"
+    x: 740
+    y: 24
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 960
+    y: 24
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "deputy"
+    x: 1140
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_claim story"
+    cond: "m:pike"
+  - type: "enemy"
+    id: "brute"
+    x: 1260
+    y: 0
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: "q_claim story"
+    cond: "m:pike"
+  - type: "cover"
+    id: "tntcrate"
+    x: 1195
+    y: 0
+    w: 22
+    h: 34
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "wagon"
+    x: 1080
+    y: 0
+    w: 110
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "building"
+    id: "b_house1"
+    x: 1420
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "minecart"
+    x: 1560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rail"
+    x: 1620
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -65
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rail"
+    x: 1880
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -65
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rail"
+    x: 2140
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -65
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1340
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1540
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1960
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "claim_book"
+    x: 1420
+    y: 0
+    w: 40
+    h: 0
+    flip: 0
+    order: 0
+    data: "Pike's receipts|Names, tolls, fines. WATER, 4 BITS. SHADE, 2 BITS.~And tucked in the back, a deed: HARKER, AUGUST. DECEASED. TRANSFERRED TO H. PIKE. Witness, E. Moss.~Same hand as your page. Same ink."
+    cond: "mg:pike:3"
+  - type: "enemy"
+    id: "iron_deputy"
+    x: 1940
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "story"
+    cond: "mo:pike:4 !f:beat_iron_deputy"
+  - type: "trigger"
+    id: ""
+    x: 1720
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "boss iron_deputy"
+    cond: "mo:pike:4 !f:beat_iron_deputy"
+  - type: "npc"
+    id: "miner"
+    x: 1620
+    y: 0
+    w: 30
+    h: 0
+    flip: 0
+    order: 0
+    data: "miner"
+    cond: "f:beat_iron_deputy"
+  - type: "building"
+    id: "mine"
+    x: 2380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "silver_mine|Silver mine|door|Boarded up. PIKE'S ORDERS."
+    cond: "mg:pike:4"
+  - type: "spawn"
+    id: "d_mine2"
+    x: 2380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "trigger"
+    id: ""
+    x: 1690
+    y: 0
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: "dialogue night_shift_go"
+    cond: "mo:hold_mine:1"
+  - type: "cover"
+    id: "crate"
+    x: 1780
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "m:hold_mine"
+  - type: "cover"
+    id: "crate"
+    x: 2060
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: "m:hold_mine"
+  - type: "chest"
+    id: ""
+    x: 980
+    y: 24
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "money:22,ammo_shell:6,dynamite:1"
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 286.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 546.4
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 691
+    y: 20.4
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 821.3
+    y: 24
+    w: 0
+    h: 0
+    flip: 1
+    order: -88
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 1117
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 1260.2
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -88
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 1667.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 1811.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bush"
+    x: 1929.6
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 2025.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 2104.4
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 2166.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -88
+    data: ""
+    cond: ""

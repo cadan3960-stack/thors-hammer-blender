@@ -1,0 +1,164 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: hotel
+  m_EditorClassIdentifier: 
+  id: "hotel"
+  displayName: "Thorne's Hotel"
+  region: "Dusty Creek"
+  sky: "none"
+  ground: "dirt"
+  music: "mus_saloon"
+  ambience: ""
+  room: "room_hotel"
+  interior: 1
+  safe: 1
+  left: 0
+  right: 700
+  darkness: 0
+  layers: []
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 700, y: 0}
+  objects:
+  - type: "spawn"
+    id: "door"
+    x: 64
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|d_hotel"
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 14
+    y: 40
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "hotelier"
+    x: 180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 4
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "counter"
+    x: 180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 20
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 232
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Read the register|dialogue register"
+    cond: ""
+  - type: "prop"
+    id: "rug"
+    x: 330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chandelier"
+    x: 330
+    y: 168
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bed"
+    x: 500
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bed"
+    x: 620
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cabinet"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chair"
+    x: 400
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "cc_ticket"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Search the cabinet|A glove box, silk, initialled B.C. Inside, one glove. The right.~Folded under it: a stage ticket to Abilene, bought the day before Billy Crane was shot. He knew he would be leaving."
+    cond: "m:crane_case"

@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: miner
+  m_EditorClassIdentifier: 
+  id: "miner"
+  script: "? mo:pike:1 -> first\n? mo:hold_mine:2 -> held\n? ms:hold_mine -> night\n? f:beat_iron_deputy -> home\nGus: East. Past the sign. You can't miss it, it's got his name on and nothing else.\n-> end\n:home\nGus: Mine again. Every rotten foot of it. Need anything?\n* Show me. -> shop\n* No. -> end\n:shop\n!shop camp\n-> end\n:first\nGus: Keep walking. I'm dead, I don't talk to people.\nRook: So am I. Nathaniel Rook.\nGus: ...Gus Harker. Died in April, apparently. Nobody sent flowers. I read about it on a deed.\nGus: Pike's got five men and that damn suit. He keeps his papers in the house by the rails. If there's a deed with Moss's name on it, that's where.\nRook: And Pike?\nGus: Past the house. He likes to stand where folk can see him. Get him running and he can't stop. Seen him go through a fence, and then another fence.\n-> end\n:night\nGus: You did it. You knocked him out of his own boots. Only, he had a payroll, and they've just noticed it's stopped.\nGus: They'll come for the silver. I've a pick and a bad back.\n* I'll stand with you. -> stand\n* Show me your stock first. -> shop\n* Lock the door, Gus. -> end\n:stand\n!start hold_mine\nGus: By the rails, then. Tell me when.\n-> end\n:held\nGus: Forty years I've been digging, and that's the most noise I ever heard come out of this hill.\nGus: Take a share. It's only rock till somebody wants it."

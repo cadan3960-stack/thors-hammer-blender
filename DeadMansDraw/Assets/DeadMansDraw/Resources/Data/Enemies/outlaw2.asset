@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: outlaw2
+  m_EditorClassIdentifier: 
+  id: "outlaw2"
+  displayName: "Rustler"
+  sprite: "outlaw2"
+  weapon: "outlaw"
+  team: 1
+  hp: 62
+  walkSpeed: 46
+  runSpeed: 118
+  spread: 7.5
+  reaction: 0.55
+  aimTime: 0.55
+  burstGap: 1.3
+  detectRange: 330
+  minRange: 90
+  maxRange: 270
+  damageScale: 0.4
+  burst: 2
+  xp: 28
+  moneyMin: 1
+  moneyMax: 7
+  usesCover: 0
+  charges: 0
+  sniper: 0
+  flanks: 1
+  callsHelp: 0
+  throwsDynamite: 1
+  fearless: 0
+  retreatAt: 0.3
+  dodgeChance: 0
+  surrenderChance: 0.2
+  meleeDamage: 8
+  lootItem: "dynamite"
+  lootChance: 0.25
+  alertLines:
+  - "Light him up!"
+  - "Around the side!"
+  hurtLines:
+  - "Lucky!"
+  - "That one counted."
+  searchLines:
+  - "Quiet. Too quiet."
+  - "Who's sneaking?"

@@ -53,7 +53,8 @@ namespace DeadMansDraw
         public EnemyActor SpawnEnemy(string id, Vector2 p, string tag = "", bool alert = true) { var e = EnemySpawner.Spawn(root, id, p, 60, tag, player.body.pos.x > p.x ? 1 : -1); actors.Add(e); if (alert) e.Alert(player.body.pos, true); return e; }
         public NPCController FindNpc(string id) { foreach (var a in actors) if (a is NPCController n && n.id == id) return n; return null; }
         public int CountEnemies(string tag = null) { int n = 0; foreach (var a in actors) if (a is EnemyActor e && !e.dead && !e.surrendered && (tag == null || e.HasTag(tag))) n++; return n; }
-        void OnNoise(Vector2 p, float r) { r *= weather.Hush; foreach (var a in actors) if (!a.dead && Vector2.Distance(a.body.pos, p) < r) a.HearNoise(p); }
+        /// <summary>Footsteps and hooves alert enemies and game; only gunfire and explosions frighten townsfolk.</summary>
+        void OnNoise(Vector2 p, float r) { bool loud = r > 200; r *= weather.Hush; foreach (var a in actors) if (!a.dead && (loud || !(a is NPCController)) && Vector2.Distance(a.body.pos, p) < r) a.HearNoise(p); }
 
         // ------------------------------------------------------------ items
         public void DropItem(string item, int amount, Vector2 p, string key = null)
@@ -75,8 +76,10 @@ namespace DeadMansDraw
         // ------------------------------------------------------------ tick
         public Interactable Nearest()
         {
-            if (player == null || player.dead) return null; Interactable best = null; float bs = float.MaxValue; var p = player.body.pos; foreach (var i in interact) { if (i.used || Mathf.Abs(i.pos.x - p.x) > i.radius || Mathf.Abs(i.pos.y - p.y) > i.height) continue; if (i.enabled != null && !i.enabled()) continue; if (!string.IsNullOrEmpty(i.cond) && !ScriptRunner.Check(i.cond)) continue; float s = Mathf.Abs(i.pos.x - p.x) - i.priority * 12; if (s < bs) { bs = s; best = i; } } return best;
+            if (player == null || player.dead) return null; Interactable best = null; float bs = float.MaxValue; var p = player.body.pos; foreach (var i in interact) { if (i.used || Mathf.Abs(i.pos.x - p.x) > i.radius || Mathf.Abs(i.pos.y - p.y) > i.height) continue; if (i.enabled != null && !i.enabled()) continue; if (!string.IsNullOrEmpty(i.cond) && !ScriptRunner.Check(i.cond)) continue; float s = Mathf.Abs(i.pos.x - p.x) - i.priority * 2.5f; if (s < bs) { bs = s; best = i; } } return best;
         }
+        /// <summary>True when somebody standing at x would be in the way of a door.</summary>
+        public bool DoorAt(float x) { foreach (var i in interact) if (i.priority == 1 && Mathf.Abs(i.pos.x - x) < 34) return true; return false; }
         public bool InCombat { get { return combatT > 0; } }
         public void Tick(float dt)
         {

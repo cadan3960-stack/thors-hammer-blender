@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: hunter
+  m_EditorClassIdentifier: 
+  id: "hunter"
+  displayName: "Manhunter"
+  sprite: "hunter"
+  weapon: "hunting"
+  team: 1
+  hp: 125
+  walkSpeed: 46
+  runSpeed: 118
+  spread: 2.2
+  reaction: 0.7
+  aimTime: 1.1
+  burstGap: 2.1
+  detectRange: 460
+  minRange: 150
+  maxRange: 520
+  damageScale: 0.36
+  burst: 1
+  xp: 70
+  moneyMin: 8
+  moneyMax: 20
+  usesCover: 0
+  charges: 0
+  sniper: 1
+  flanks: 0
+  callsHelp: 0
+  throwsDynamite: 0
+  fearless: 1
+  retreatAt: 0.3
+  dodgeChance: 0.25
+  surrenderChance: 0.2
+  meleeDamage: 8
+  lootItem: "medicine"
+  lootChance: 0.35
+  alertLines:
+  - "Found your sign a mile back."
+  hurtLines:
+  - "Hm."
+  searchLines:
+  - "Broken twig. Fresh."

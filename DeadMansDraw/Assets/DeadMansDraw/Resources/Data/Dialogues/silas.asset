@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: silas
+  m_EditorClassIdentifier: 
+  id: "silas"
+  script: "? mo:crane_case:4 -> told\n? ms:crane_case -> ask\n? f:duel_silas -> done\nSilas: You're standing in my light.\n:menu\n* Draw against me. | f:duel_ruth !f:duel_silas -> duel\n* How did you get so old? -> old\n* Sorry. -> end\n:old\nSilas: I let the other fella be in a hurry.\n-> end\n:done\nSilas: Go home to somebody. I meant that.\n-> end\n:ask\nSilas: They say my Billy drew on a man and lost. Billy couldn't draw water.\nSilas: I'm too old to go asking. Folk get polite. You ask.\n* I'll ask. -> go\n* I'm sorry, Silas. -> end\n:go\n!start crane_case\nSilas: Start where he fell. West, past the watertower. Ground doesn't get polite.\n-> end\n:told\nRook: It was Calloway. From behind. It wasn't any kind of fight.\nSilas: No. I know. I just needed somebody else to have known it.\nSilas: He was going to be a teacher. Take this. It stopped when he did.\n-> end\n:duel\nSilas: Ruth sent you. She would. Help me up.\n!duel silas"

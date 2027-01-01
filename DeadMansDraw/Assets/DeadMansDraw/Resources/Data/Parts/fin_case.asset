@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19c837549277e3a559d40355117cb401, type: 3}
+  m_Name: fin_case
+  m_EditorClassIdentifier: 
+  id: "fin_case"
+  displayName: "Case-hardened"
+  description: "Oil-slick colours and a tougher frame. Reload +5%."
+  slot: 3
+  index: 5
+  variant: 0
+  price: 140
+  tint: {r: 0.722, g: 0.549, b: 0.612, a: 1}
+  reload: 0.05

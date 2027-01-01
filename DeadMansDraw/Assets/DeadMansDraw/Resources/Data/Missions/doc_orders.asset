@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: doc_orders
+  m_EditorClassIdentifier: 
+  id: "doc_orders"
+  title: "Doctor's Orders"
+  giver: "doctor"
+  giverLevel: "doctor"
+  description: "Old Pell's lungs are bad and he is too proud to come down the ridge for it."
+  type: 3
+  requires: "md:dead_man !m:cards"
+  objectives:
+  - kind: 9
+    target: "pell_medicine"
+    text: "Take the parcel to Old Pell on Blackwater Ridge"
+    level: "trapper_cabin"
+    count: 1
+    optional: 0
+    x: 280
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "doctor"
+    text: "Tell Doc Webb it got there"
+    level: "doctor"
+    count: 1
+    optional: 0
+    x: 240
+    bonusMoney: 0
+    onBegin: ""
+  money: 45
+  xp: 160
+  reputation: 5
+  rewardItem: "medicine"
+  rewardCount: 2
+  onStart: "give pell_medicine"
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

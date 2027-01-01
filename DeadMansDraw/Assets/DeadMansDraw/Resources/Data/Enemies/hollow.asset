@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b581e43de3150c55e9c3f6243e5e50, type: 3}
+  m_Name: hollow
+  m_EditorClassIdentifier: 
+  id: "hollow"
+  displayName: "Hollow man"
+  sprite: "dead"
+  weapon: "frontier"
+  team: 1
+  hp: 74
+  walkSpeed: 34
+  runSpeed: 78
+  spread: 8
+  reaction: 0.8
+  aimTime: 0.7
+  burstGap: 1.1
+  detectRange: 330
+  minRange: 40
+  maxRange: 230
+  damageScale: 0.42
+  burst: 1
+  xp: 34
+  moneyMin: 1
+  moneyMax: 2
+  usesCover: 0
+  charges: 0
+  sniper: 0
+  flanks: 0
+  callsHelp: 0
+  throwsDynamite: 0
+  fearless: 1
+  retreatAt: 0
+  dodgeChance: 0
+  surrenderChance: 0
+  meleeDamage: 12
+  lootItem: "gold_tooth"
+  lootChance: 0.15
+  alertLines:
+  - "Owing..."
+  - "Still owing..."
+  hurtLines:
+  - "..."
+  searchLines:
+  - "...cold..."

@@ -1,0 +1,264 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: saloon
+  m_EditorClassIdentifier: 
+  id: "saloon"
+  displayName: "The Last Call"
+  region: "Dusty Creek"
+  sky: "none"
+  ground: "dirt"
+  music: "mus_saloon"
+  ambience: "amb_saloon"
+  room: "room_saloon"
+  interior: 1
+  safe: 1
+  left: 0
+  right: 960
+  darkness: 0
+  layers: []
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 960, y: 0}
+  objects:
+  - type: "spawn"
+    id: "door"
+    x: 64
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|d_saloon"
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 14
+    y: 40
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "barshelf"
+    x: 250
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "odalys"
+    x: 250
+    y: 0
+    w: 60
+    h: 0
+    flip: 0
+    order: 4
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bar"
+    x: 250
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chandelier"
+    x: 440
+    y: 168
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chandelier"
+    x: 760
+    y: 168
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rug"
+    x: 520
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "table"
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "table"
+    x: 660
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chair"
+    x: 430
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -22
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "chair"
+    x: 512
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -22
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "piano"
+    x: 800
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "stove"
+    x: 905
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "silas"
+    x: 580
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "silas"
+    cond: ""
+  - type: "npc"
+    id: "townsman2"
+    x: 640
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "townsman2"
+    cond: "night"
+  - type: "npc"
+    id: "townswoman"
+    x: 700
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: "night"
+  - type: "npc"
+    id: "trapper"
+    x: 745
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "trapper"
+    cond: "night !m:widow_trail"
+  - type: "npc"
+    id: "calloway"
+    x: 380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "calloway"
+    cond: "!f:duel_calloway m:crane_case"
+  - type: "use"
+    id: ""
+    x: 660
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Sit in ($2 table)|poker 2"
+    cond: "night"
+  - type: "use"
+    id: ""
+    x: 660
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Sit in ($2 table)|poker 2"
+    cond: "day"
+  - type: "use"
+    id: ""
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "High table ($10)|poker 10"
+    cond: "money>150"

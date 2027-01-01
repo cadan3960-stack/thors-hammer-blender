@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d76286d0519297c9b70dc24483bd3c45, type: 3}
+  m_Name: voss
+  m_EditorClassIdentifier: 
+  id: "voss"
+  targetName: "Percival Voss"
+  alias: "The Clerk"
+  sprite: "ledgerman"
+  enemy: "ledgerman"
+  level: "salt_flats"
+  x: 2300
+  reward: 110
+  difficulty: 2
+  lastSeen: "Unknown. Ask at the hotel"
+  crimes: "Forgery of forty-one death certificates"
+  description: "Signs for Moss. Left town in a hurry and left his hotel bill behind him. The register may say where to."
+  requires: "md:dead_man"
+  escapeLine: "I have an appointment!"
+  gang: 1
+  gangEnemy: "gunslinger"
+  hpScale: 1.9
+  investigate: 1
+  canFlee: 1
+  nightOnly: 0
+  clue: "clue_voss"

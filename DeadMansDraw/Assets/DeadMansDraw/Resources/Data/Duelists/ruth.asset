@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362a9da6d970769f36edbbef14080db9, type: 3}
+  m_Name: ruth
+  m_EditorClassIdentifier: 
+  id: "ruth"
+  displayName: "Ruth Ames"
+  title: "Quick as Weather"
+  sprite: "ruth"
+  weapon: "ranger"
+  rating: 1180
+  reaction: 0.44
+  reactionJitter: 0.05
+  accuracy: 0.74
+  hesitation: 0.08
+  intro: "Ruth: Best of three. I don't trust luck, mine or yours."
+  winLine: "You lean before you draw. Work on it."
+  loseLine: "Well. There it is. That's what it looks like from this side."
+  rounds: 3
+  purse: 60
+  xp: 160
+  honor: 2
+  feints: 2
+  distance: 220
+  dirty: 0
+  fakeBells: 0
+  winCommands: ""
+  loseCommands: ""

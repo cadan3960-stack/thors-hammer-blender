@@ -45,7 +45,7 @@ namespace DeadMansDraw
         }
         protected override void OnPhase(int p)
         {
-            if (p == 2) { Say("DEPUTIES! On me!", 3); foreach (int s in new[] { -1, 1 }) W.SpawnEnemy("deputy", new Vector2(s < 0 ? arenaRect.xMin + 26 : arenaRect.xMax - 26, body.pos.y + 4), "adds"); } else { visor = false; puppet.SetCharacter("deputy2"); AudioManager.I.PlayAt("hit_metal", body.pos, 1); Particles.I.SpriteFx("casing", Center + Vector2.up * 30, new Vector2(-facing * 90, 200), 2, 500, 400, 3); Say("You... look at me. LOOK AT ME!", 3); gun = new WeaponInstance { id = "iron" }; ws = WeaponStats.Of(gun, null); gun.loaded = ws.capacity; puppet.SetWeapon(gun); } Next("idle"); reloadT = 0;
+            if (p == 2) { Say("DEPUTIES! On me!", 3); foreach (int s in new[] { -1, 1 }) { var d = W.SpawnEnemy("deputy", new Vector2(s < 0 ? arenaRect.xMin + 26 : arenaRect.xMax - 26, body.pos.y + 4), "adds"); d.hp = d.maxHp = 46; } } else { visor = false; puppet.SetCharacter("deputy2"); AudioManager.I.PlayAt("hit_metal", body.pos, 1); Particles.I.SpriteFx("casing", Center + Vector2.up * 30, new Vector2(-facing * 90, 200), 2, 500, 400, 3); Say("You... look at me. LOOK AT ME!", 3); gun = new WeaponInstance { id = "iron" }; ws = WeaponStats.Of(gun, null); gun.loaded = ws.capacity; puppet.SetWeapon(gun); } Next("idle"); reloadT = 0;
         }
         public override void TakeHit(Hit h)
         {

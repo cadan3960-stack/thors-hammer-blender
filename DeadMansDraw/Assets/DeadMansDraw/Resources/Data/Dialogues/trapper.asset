@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: trapper
+  m_EditorClassIdentifier: 
+  id: "trapper"
+  script: "? item:pell_medicine -> parcel\n? mo:widow_trail:1 -> widow\n? mo:winter_meat:2 -> meat\n? ms:winter_meat -> hunt\nOld Pell: You walk loud, for a dead fella.\n:menu\n* What have you got to trade? -> shop\n* Anyone else up here? -> who\n* Be seeing you. -> end\n:shop\n!shop pell\n-> end\n:who\nOld Pell: Deer. Wolves, after dark. And a man called Quill who used to be good company.\n-> end\n:parcel\nRook: Doc Webb sent this. He says it's whiskey.\nOld Pell: It says LUNGS on it.\nRook: It's medicinal whiskey.\n!take pell_medicine 1\n!deliver pell_medicine\nOld Pell: ...That's horrible. Tell him I'll finish it. Bed's yours if you're ever caught up here at night.\n? mo:widow_trail:1 -> widow\n-> end\n:hunt\nOld Pell: Chest's better. Legs aren't. Winter's coming and there's nothing hanging in the shed.\nOld Pell: Three deer. And a couple of those wolves, they're getting ideas. No buckshot, I can't sell holes.\n* I'll see to it. -> go\n* Not now. -> end\n:go\n!start winter_meat\n-> end\n:meat\nOld Pell: That'll do us. That'll do us to March. Here. My eyes are no good for it now, and she hates to sit idle.\n-> end\n:widow\nOld Pell: Woman in black. Nine days now. Sets her table for two and talks to the other chair.\nRook: Did she say who she was after?\nOld Pell: Didn't have to. She's been walking in your boot prints, son. Right in them. I watched her do it.\nOld Pell: East of here, past the rocks. Look for where she's been, and you'll see where she's going. That'll be the High Pass. Nothing up there but a grave.\nRook: I know. I dug it."

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd19634a5da84aedfa8fc7fd95fa4376, type: 3}
+  m_Name: hotelier
+  m_EditorClassIdentifier: 
+  id: "hotelier"
+  displayName: "Agnes Thorne"
+  role: "Hotelier"
+  voice: 2
+  dialogue: "hotelier"
+  barks:
+  - "Rooms are two dollars. Silence is free."
+  - "Shoes off on the stairs."
+  nightBarks:
+  - "Some of us sleep, sir."
+  fearBarks:
+  - "Don't shoot!"
+  - "Lord, not again!"
+  respectBarks: []
+  personality: "Keeps a perfect register and reads it aloud to nobody."
+  sprite: "hotelier"

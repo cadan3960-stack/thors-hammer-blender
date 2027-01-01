@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: store
+  m_EditorClassIdentifier: 
+  id: "store"
+  displayName: "General Store"
+  region: "Dusty Creek"
+  sky: "none"
+  ground: "dirt"
+  music: ""
+  ambience: ""
+  room: "room_store"
+  interior: 1
+  safe: 1
+  left: 0
+  right: 700
+  darkness: 0
+  layers: []
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 700, y: 0}
+  objects:
+  - type: "spawn"
+    id: "door"
+    x: 64
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|d_store"
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 14
+    y: 40
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "storekeep"
+    x: 260
+    y: 0
+    w: 40
+    h: 0
+    flip: 0
+    order: 4
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "shelf"
+    x: 180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "shelf"
+    x: 350
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "counter"
+    x: 260
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 20
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 450
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "crate"
+    x: 490
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "crate_big"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cabinet"
+    x: 640
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -30
+    data: ""
+    cond: ""

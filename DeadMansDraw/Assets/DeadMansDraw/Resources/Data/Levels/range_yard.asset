@@ -1,0 +1,268 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: range_yard
+  m_EditorClassIdentifier: 
+  id: "range_yard"
+  displayName: "The Shooting Yard"
+  region: "Dusty Creek"
+  sky: "warm"
+  ground: "dirt"
+  music: "mus_town"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 980
+  darkness: 0
+  layers:
+  - "bg_desert_far:.06:70"
+  - "bg_desert_mid:.16:62"
+  - "bg_desert_near:.34:50"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 980, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|d_range"
+    cond: ""
+  - type: "spawn"
+    id: "door"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 420
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 250
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "npc"
+    id: "ruth"
+    x: 170
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "ruth"
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Shoot the gallery (40 seconds)|target 1|ammobox"
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 345
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Shoot it harder|target 3"
+    cond: "f:range_gold"
+  - type: "platform"
+    id: "plat_wood_96"
+    x: 620
+    y: 60
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_wood_96"
+    x: 760
+    y: 92
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "hay"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 820
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "hay"
+    x: 900
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 950
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "range_board"
+    x: 230
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Chalk board|BEST OF THE DAY: R. AMES. BEST OF THE WEEK: R. AMES.~Underneath, smaller: T. BRIGGS (would have won, sun in eyes)"
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 80.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -82
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 118.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -83
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 358.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 456.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 628.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -86
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 727.5
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 769.3
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -86
+    data: ""
+    cond: ""

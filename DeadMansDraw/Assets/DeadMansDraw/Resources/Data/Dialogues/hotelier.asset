@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: hotelier
+  m_EditorClassIdentifier: 
+  id: "hotelier"
+  script: "? mo:maps:1 -> mapdone\nAgnes: Mister Rook. I had you down as checked out.\n:menu\n* A room. ($2) | money>1 -> sleep\n* You're drawing a map. | ms:maps -> map\n* Is Calloway staying here? | mo:crane_case:1 -> call\n* Good day. -> end\n:sleep\n!money -2\nAgnes: Number four. The window sticks, and so do the guests.\n!sleep 9\n-> end\n:call\nAgnes: Number two. He tips. I don't trust it. The cabinet up the stairs is his, and I am about to be very busy with my back turned.\n-> end\n:map\nAgnes: My late husband's. He left out anywhere that frightened him. It is mostly margins.\nAgnes: Ten places, Mister Rook. Go and stand in them, and tell me what is there.\n!start maps\n-> end\n:mapdone\nRook: Ten places. Most of them tried to kill me.\nAgnes: Describe them slowly. ...The bridge. The pass. Yes. He always said there was nothing up there.\nAgnes: There. No margins. He'd be furious. Thank you."

@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: doctor_camp
+  m_EditorClassIdentifier: 
+  id: "doctor_camp"
+  script: "? mo:cards:3 -> talk\nDoc Webb: Rook! Quietly. There are more of them than that.\n-> end\n:talk\nDoc Webb: You came. I wouldn't have.\nRook: You still owe me an explanation.\nDoc Webb: You were guarding a man. Thomas Marsh, the recorder. He wouldn't sign the Mercy deeds over. Mercer killed him and you carried him up to the pass and buried him.\nDoc Webb: Then you read what was in his satchel. That's what you died of, Rook. Reading.\nRook: And Marsh's wife?\nDoc Webb: Moss wrote to her. Told her it was you. She's been buying rifle shells ever since.\nDoc Webb: Mercer keeps the page in his strongbox. He's up ahead, he's been expecting you. He had money on it."

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: widow_trail
+  m_EditorClassIdentifier: 
+  id: "widow_trail"
+  title: "Nine Days"
+  giver: ""
+  giverLevel: "blackwater"
+  description: "Somebody has been following you since the grave. She has a rifle with your name on it, and a page in Moss's handwriting that says why."
+  type: 0
+  requires: "md:cards"
+  objectives:
+  - kind: 1
+    target: "blackwater"
+    text: "Take the ridge trail from the Outskirts"
+    level: "blackwater"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "trapper"
+    text: "Ask Old Pell who has been on the ridge"
+    level: "trapper_cabin"
+    count: 1
+    optional: 0
+    x: 280
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 4
+    target: "wt_*"
+    text: "Read her trail"
+    level: "blackwater"
+    count: 3
+    optional: 0
+    x: 2200
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 1
+    target: "high_pass"
+    text: "Go up to the High Pass"
+    level: "high_pass"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 6
+    target: "widow"
+    text: "Meet the Widow"
+    level: "high_pass"
+    count: 1
+    optional: 0
+    x: 900
+    bonusMoney: 0
+    onBegin: ""
+  money: 60
+  xp: 420
+  reputation: 0
+  rewardItem: ""
+  rewardCount: 0
+  onStart: ""
+  onComplete: "start mercy"
+  completeText: "The wind dropped after. It had been blowing for nine days."
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

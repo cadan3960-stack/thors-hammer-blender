@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77beb3d2b43622b31ff559270d402285, type: 3}
+  m_Name: store
+  m_EditorClassIdentifier: 
+  id: "store"
+  title: "GENERAL STORE"
+  keeper: "Pruitt"
+  greeting: "If it exists, I have it. If I do not have it, you do not need it."
+  region: "Dusty Creek"
+  items:
+  - "ammo_rev"
+  - "ammo_shell"
+  - "ammo_rifle"
+  - "bandage"
+  - "jerky"
+  - "tonic"
+  - "apple"
+  - "knife"
+  - "dynamite"
+  - "coat_lined"
+  weapons: []
+  buysGoods: 1
