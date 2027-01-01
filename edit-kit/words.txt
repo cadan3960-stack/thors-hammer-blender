@@ -1,0 +1,24 @@
+// One line per text moment, top to bottom.
+// "# WORD" = giant glowing letters (first 4 are the intro, next 5 are between lines)
+// plain line = words that pop in one at a time. *star* a word to make it big and red.
+
+# THIS
+# STARTED
+# WITH A
+# SEED
+
+you said *nothing* ever grows
+in the dark behind the garden wall
+# GROWS
+but I *waited* all winter
+counting every single drop of rain
+# WAIT
+one *root* then another
+quiet things are never standing still
+# STILL
+now the whole *sky* is red
+and every lantern knows my name
+# OPEN
+so tell me to *stop*
+before the last petal hits the water
+# BLOOM

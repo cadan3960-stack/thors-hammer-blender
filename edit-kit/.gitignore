@@ -1,0 +1,6 @@
+my_clips/*
+!my_clips/.gitkeep
+*.mp4
+*.wav
+*.mp3
+__pycache__/
