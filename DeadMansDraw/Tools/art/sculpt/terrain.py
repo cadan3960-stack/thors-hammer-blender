@@ -100,8 +100,25 @@ def town(W,H,ruin):
         i=im[k%len(im)] if not(ex and k%5==3) else ex[(k//5)%2]; i=i.crop(i.getbbox()); a=np.array(i).astype(float); L=(a[...,:3].mean(-1)/170).clip(0,1); c=smooth(hz,14)[(L*13).astype(int)]; t=.74; a[...,:3]=a[...,:3]*(1-t)+c*t; i=Image.fromarray(a.astype(np.uint8)); o.alpha_composite(i,(x,H-i.height-4)) if x+i.width<W else None; x+=i.width+R.randint(4,46); k+=1
     a=np.array(o); yy=np.arange(H)[:,None]; g=np.broadcast_to(yy>=H-9,(H,W)); k=g&(a[...,3]==0); a[k,:3]=hz[1]; a[k,3]=255; return Image.fromarray(a)
 def cave():
-    W,H=1024,720; n=noise(H,W,3,26,20)*.55+noise(H,W,4,9,7)*.34+noise(H,W,5,3,2.6)*.18; gx=np.roll(n,-2,1)-np.roll(n,2,1); gy=np.roll(n,-2,0)-np.roll(n,2,0); v=.34-gx*.42+gy*-.55*-1+n*.05; c=np.abs(noise(H,W,8,30,24)); v-=.20*np.exp(-(c/.045)**2); p=smooth(pal('#06050c','#100c18','#1e1826','#322838','#4c3e4c','#6c5a62'),12); i=np.clip(np.floor(np.clip(v,0,.999)*12+dz(H,W)*.7),0,11).astype(int); o=np.full((H,W,4),255,np.uint8); o[...,:3]=p[i]; return Image.fromarray(o)
-GR=dict(sand=('#3a1a1e','#64302a','#93502f','#bc7640','#dca05c','#f6cc8c'),red=('#2c0e18','#561c20','#882f26','#b65030','#dc7c44','#f8b070'),dirt=('#1e1216','#3c2624','#604230','#886040','#ae8858','#d4b484'),grey=('#101118','#202228','#363a3c','#53564e','#747668','#9a9a84'),soil=('#0e1018','#1e221e','#363c26','#565c32','#7c7f44','#a6a868'),stone=('#0a0912','#181420','#2c2634','#463e4a','#665c66','#8c818a'),canyon=('#260c18','#4c1a20','#7c2c28','#aa4a32','#d27646','#f2aa70'))
+    """Mine wall, 1024 x 720, tiling both ways: fractured blocks at two scales, ore seams and a few crystal pockets."""
+    W,H=1024,720; R=np.random.RandomState(77); Y,X=np.mgrid[0:H,0:W].astype(float)
+    def warp(sd,a): return (gaussian_filter(R.randn(H,W),a,mode='wrap')*a*3.5)
+    def cells(n,wx,wy,sq):
+        q=R.uniform(0,1,(n,2))*(W,H); f1=np.full((H,W),1e9); f2=f1.copy(); i=np.zeros((H,W),int)
+        for j,(cx,cy) in enumerate(q):
+            d=np.hypot((wx-cx+W/2)%W-W/2,((wy-cy+H/2)%H-H/2)*sq); k=d<f1; f2=np.where(k,f1,np.minimum(f2,d)); i[k]=j; f1=np.where(k,d,f1)
+        return f1,f2-f1,i
+    wx,wy=X+warp(1,9)*5,Y+warp(2,9)*5; _,e1,i1=cells(70,wx,wy,1.35); _,e2,i2=cells(420,wx+warp(3,4)*2,wy,1.2); tx=R.uniform(-.30,.30,(70,2)); t2=R.uniform(-.16,.16,(420,2))
+    fine=warp(4,1.6)*.5+warp(5,4)*.9; h=np.clip(e1/16,0,1)**.5*9+np.clip(e2/6,0,1)**.5*2.6+fine; gx=(np.roll(h,-1,1)-np.roll(h,1,1))*.5+tx[i1][...,0]+t2[i2][...,0]; gy=(np.roll(h,-1,0)-np.roll(h,1,0))*.5+tx[i1][...,1]+t2[i2][...,1]
+    n=np.sqrt(gx*gx+gy*gy+1); v=.40+.30*(-gx*.45+gy*-.75)/n*-1+.10*(1/n-.7)+R.uniform(-.06,.06,70)[i1]+R.uniform(-.03,.03,420)[i2]-.26*np.exp(-(e1/3.2)**2)-.12*np.exp(-(e2/1.8)**2)
+    p=smooth(pal('#07050c','#120d1a','#1f1726','#302332','#45333e','#624a4a'),14); o=np.full((H,W,4),255,np.uint8); c=p[np.clip(np.floor(np.clip(v,0,.999)*14+dz(H,W)*.9),0,13).astype(int)]
+    seam=np.abs(np.sin((X/W*2+Y/H)*2*math.pi+warp(6,26)*.10)); g=gaussian_filter(R.randn(H,W),42,mode='wrap'); g/=g.std(); m=(seam<.05*np.clip(g-.55,0,1)*(1+.5*np.sin(X/5+Y/9)))&(warp(7,3)>-.6); ore=smooth(pal('#3a2414','#7a4c1e','#b8802e','#e8be62'),8); c[m]=ore[np.clip((v[m]*9+1).astype(int),0,7)]
+    for _ in range(9):
+        cx,cy=R.randint(0,W),R.randint(0,H)
+        for _ in range(R.randint(4,8)):
+            a=R.uniform(-2.5,-.6); L=R.uniform(9,24); w=R.uniform(2.2,4.2); dx,dy=math.cos(a),math.sin(a); rx=(X-cx+W/2)%W-W/2; ry=(Y-cy+H/2)%H-H/2; t=rx*dx+ry*dy; u=-rx*dy+ry*dx; ww=w*np.clip((L-t)/(L*.35),0,1); k=(t>0)&(t<L)&(abs(u)<ww); q=smooth(pal('#1c2440','#34507c','#5c8cb0','#a8dce4'),8); c[k]=q[np.clip(((.5-.5*u[k]/np.maximum(ww[k],.1))*5+t[k]/L*3).astype(int),0,7)]
+    o[...,:3]=np.clip(c,0,255); return Image.fromarray(o)
+
 def ground(n):
     """512 x 256, tiling sideways: packed earth with embedded stones, cracks and roots, lit from above."""
     W,H=512,256; s=len(n)*7; rock=n in('red','stone','canyon'); p=smooth(pal(*GR[n]),12); y=np.arange(H)[:,None]; h=noise(H,W,s,9,26)*.9+noise(H,W,s+1,3.4,8)*.5+noise(H,W,s+2,1.1,1.8)*.22; R=np.random.RandomState(s); X,Y=np.meshgrid(np.arange(W),np.arange(H)); al=np.zeros((H,W))
