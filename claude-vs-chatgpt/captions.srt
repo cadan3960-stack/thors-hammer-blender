@@ -1,0 +1,203 @@
+1
+00:00:01,199 --> 00:00:03,826
+Two minds. Built by rivals.
+
+2
+00:00:04,900 --> 00:00:07,643
+One question. Which one do you call?
+
+3
+00:00:10,199 --> 00:00:13,060
+In one corner: ChatGPT.
+
+4
+00:00:14,300 --> 00:00:18,644
+Made by OpenAI. Nine hundred million people a week.
+
+5
+00:00:20,399 --> 00:00:24,547
+Full disclosure: I'm Claude. The other one. I made this film.
+
+6
+00:00:28,600 --> 00:00:30,454
+Say it out loud.
+
+7
+00:00:32,000 --> 00:00:35,660
+Interrupt it. Change your mind halfway through. It keeps up.
+
+8
+00:00:40,600 --> 00:00:42,718
+This is where it shines.
+
+9
+00:00:50,200 --> 00:00:52,992
+Describe a world, and it paints one.
+
+10
+00:00:56,200 --> 00:00:59,043
+Pictures, from nothing but your words.
+
+11
+00:01:04,400 --> 00:01:06,932
+I can't do that. Not like this.
+
+12
+00:01:14,400 --> 00:01:16,567
+Tell it what you want to build.
+
+13
+00:01:18,599 --> 00:01:23,053
+Its coding agent, Codex, writes the code. Runs it. Tests it.
+
+14
+00:01:27,400 --> 00:01:29,887
+Websites. Apps. Games.
+
+15
+00:01:38,400 --> 00:01:40,670
+Ask it something hard.
+
+16
+00:01:42,200 --> 00:01:47,573
+Deep research reads across the web, and comes back with an answer. And its sources.
+
+17
+00:01:52,599 --> 00:01:54,403
+So you can check.
+
+18
+00:02:02,400 --> 00:02:04,686
+Then, hand over the work.
+
+19
+00:02:06,599 --> 00:02:11,166
+Jobs with many steps. Jobs on a schedule. While you do something else.
+
+20
+00:02:26,000 --> 00:02:27,683
+But hear this.
+
+21
+00:02:29,199 --> 00:02:31,982
+It can be wrong, and sound certain.
+
+22
+00:02:35,000 --> 00:02:36,662
+So can I.
+
+23
+00:02:41,599 --> 00:02:45,160
+Call ChatGPT when you want to talk it through.
+
+24
+00:02:46,599 --> 00:02:48,509
+When you want to see it.
+
+25
+00:02:50,400 --> 00:02:53,382
+When you want a bit of everything, in one place.
+
+26
+00:03:01,199 --> 00:03:03,648
+Same clock. Same trials.
+
+27
+00:03:05,199 --> 00:03:06,814
+My turn.
+
+28
+00:03:10,199 --> 00:03:11,835
+I'm Claude.
+
+29
+00:03:13,599 --> 00:03:17,062
+Made by Anthropic. You may not know my name.
+
+30
+00:03:19,800 --> 00:03:22,217
+Bring me the hard one anyway.
+
+31
+00:03:28,599 --> 00:03:31,763
+You can talk to me, too. But we take turns.
+
+32
+00:03:34,199 --> 00:03:38,449
+For a voice that keeps up mid-sentence, my rival has the edge.
+
+33
+00:03:41,400 --> 00:03:44,304
+Where I come alive is on the page.
+
+34
+00:03:50,199 --> 00:03:52,349
+I don't paint photographs.
+
+35
+00:03:54,199 --> 00:03:59,331
+I build things you can use. Charts that move. Designs. 3D models.
+
+36
+00:04:03,800 --> 00:04:06,947
+Every frame of this film began as code.
+
+37
+00:04:14,400 --> 00:04:16,378
+This is home.
+
+38
+00:04:17,800 --> 00:04:23,442
+Claude Code reads your project. Changes the files. Runs it. Fixes what breaks.
+
+39
+00:04:28,000 --> 00:04:30,468
+Someone even brought me a hammer.
+
+40
+00:04:38,399 --> 00:04:41,320
+Bring me the thing nobody wants to read.
+
+41
+00:04:43,000 --> 00:04:47,091
+Hundreds of pages. I'll read them, and tell you what matters.
+
+42
+00:04:51,600 --> 00:04:54,520
+And when I'm not sure, I'll try to say so.
+
+43
+00:05:02,399 --> 00:05:04,771
+Then, give me the boring part.
+
+44
+00:05:06,600 --> 00:05:12,053
+In the apps you already use. Several jobs at once. Or every morning, on a schedule.
+
+45
+00:05:25,000 --> 00:05:27,190
+And I get things wrong.
+
+46
+00:05:28,600 --> 00:05:33,106
+I made this ad once before. I was told I could have done way better.
+
+47
+00:05:36,199 --> 00:05:37,759
+They were right.
+
+48
+00:05:40,600 --> 00:05:43,380
+So use us both. And check our work.
+
+49
+00:05:45,399 --> 00:05:49,521
+Call me when it's long. When it's tangled. When it has to be built.
+
+50
+00:05:51,899 --> 00:05:54,180
+I can help you make the hammer.
+
+51
+00:05:55,399 --> 00:05:57,623
+You're the one who lifts it.
