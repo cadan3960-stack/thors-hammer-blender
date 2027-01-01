@@ -50,6 +50,26 @@
       dr: [{ k: 'x.......x.......', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' }, { k: 'x.....x.x.......', r: '....x.......x...', a: 'xoxoxoxoxoxoxoxo', b: '....x.......x...' }] },
     gospel: { name: 'Gospel soul', bpm: [70, 96], kit: 'k_room', sc: ['major', 'mixolydian'], sw: .35, prog: [[0, 3, 4, 0], [0, 5, 1, 4], [3, 2, 1, 4]], ch: { i: ['piano', 'organ'], st: ['pulse', 'lazy'], sev: 1 }, bs: { i: ['finger'], st: 'walk' }, ml: { i: ['organ', 'alto', 'choir', 'trumpet'], den: .45 }, pad: ['choir', 'organ'],
       dr: [{ k: 'x.....x.x.......', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.', b: '....x.......x...' }, { k: 'x..x......x.....', s: '....x..o.o..x...', d: 'x.x.x.x.x.x.x.x.' }] },
+    amapiano: { name: 'Amapiano', bpm: [110, 115], kit: 's_house', sc: ['minor', 'dorian'], sw: .25, prog: [[0, 3, 4, 0], [5, 4, 0, 0], [0, 5, 3, 4]], ch: { i: ['rhodes', 'piano', 'organ'], st: ['off', 'lazy'], sev: 1 }, bs: { i: ['y_sub', 'y_reese'], st: 'sync' }, ml: { i: ['vibes', 'flute', 'kalimba', 'oohs'], den: .45 }, pad: ['y_pad', 'oohs'], duck: .3,
+      dr: [{ k: 'x...x...x...x...', a: 'xoxxxoxxxoxxxoxx', r: '...x..x...x..x..', c: '............x...' }, { k: 'x...x...x...x...', a: 'xoxxxoxxxoxxxoxx', j: '..x..x.x..x..x.x', g: '......x.......x.', o: '..x...x...x...x.' }] },
+    plugg: { name: 'Plugg', bpm: [140, 156], kit: 's_808', sc: ['major', 'dorian', 'minor'], sw: .1, prog: [[3, 4, 2, 5], [0, 2, 3, 3], [1, 4, 0, 5]], ch: { i: ['bells', 'y_glass', 'fmep'], st: ['lazy', 'hold'], sev: 1 }, bs: { i: ['y_808'], st: '808' }, ml: { i: ['y_glass', 'musicbox', 'y_square'], den: .5 }, pad: ['y_pad', 'oohs'],
+      dr: [{ k: 'x.....x..x......', c: '........x.......', h: 'x.x.x.x.x.x.x.3.' }, { k: 'x..x.......x..x.', c: '........x.......', h: 'x.x.x.x.x.3.x.x.', w: '...x......x.....', o: '......x.........' }], roll: .6 },
+    hyper: { name: 'Hyperpop', bpm: [150, 170], kit: 's_phonk', sc: ['major', 'minor'], sw: 0, prog: [[3, 4, 5, 2], [0, 4, 5, 3], [5, 3, 0, 4]], ch: { i: ['y_super'], st: ['off', 'pulse'] }, bs: { i: ['y_808', 'y_square'], st: 'eighth' }, ml: { i: ['y_lead', 'y_square', 'bells'], den: .7 }, pad: ['y_super', 'choir'], duck: .7,
+      dr: [{ k: 'x...x...x...x...', c: '....x.......x...', h: 'x.xxx.xxx.xxx.xx', x: 'x...............' }, { k: 'x..x..x...x..x..', s: '....x.......x...', c: '....x.......x..2', h: 'xxxxxxxxxxxxxx4.' }], roll: .5 },
+    synthwave: { name: 'Synthwave', bpm: [84, 112], kit: 'k_electro', sc: ['minor', 'dorian'], sw: 0, prog: [[0, 5, 2, 6], [0, 3, 5, 6], [5, 6, 0, 0]], ch: { i: ['y_super', 'y_pad'], st: ['hold', 'pulse'] }, bs: { i: ['y_reese', 'y_acid', 'y_square'], st: 'eighth' }, ml: { i: ['y_lead', 'y_square', 'bells'], den: .45 }, pad: ['y_pad', 'strings'], duck: .45,
+      dr: [{ k: 'x...x...x...x...', s: '....x.......x...', h: 'x.x.x.x.x.x.x.x.' }, { k: 'x.......x.x.....', s: '....x.......x...', h: 'xxxxxxxxxxxxxxxx', l: '..............xx' }] },
+    techno: { name: 'Techno', bpm: [128, 138], kit: 's_house', sc: ['phrygian', 'minor'], sw: 0, prog: [[0, 0, 0, 0], [0, 0, 1, 0]], ch: { i: ['y_pluck', 'y_super'], st: ['stab', 'off'] }, bs: { i: ['y_acid', 'y_reese'], st: 'off' }, ml: { i: ['y_acid', 'y_pluck', 'y_glass'], den: .6, riff: 1 }, pad: ['y_pad'], duck: .8,
+      dr: [{ k: 'x...x...x...x...', o: '..x...x...x...x.', h: 'xxxxxxxxxxxxxxxx', r: '...x......x.....' }, { k: 'x...x...x...x...', c: '....x.......x...', d: 'x.x.x.x.x.x.x.x.', l: '......x..x....x.' }] },
+    ukg: { name: 'UK garage', bpm: [130, 136], kit: 's_house', sc: ['minor', 'dorian'], sw: .55, prog: [[0, 5, 3, 4], [0, 3, 5, 6]], ch: { i: ['organ', 'rhodes', 'y_pluck'], st: ['off', 'chop'], sev: 1 }, bs: { i: ['y_reese', 'y_sub'], st: 'sync' }, ml: { i: ['oohs', 'y_pluck', 'vibes'], den: .5 }, pad: ['y_pad', 'strings'], duck: .4,
+      dr: [{ k: 'x.........x.....', c: '....x.......x...', h: '..x..xx...x..xx.', o: '......x.......x.', r: '...x.....x......' }, { k: 'x......x..x.....', s: '....x.......x...', h: 'x.xx.xx.x.xx.xx.', a: 'o.o.o.o.o.o.o.o.' }] },
+    disco: { name: 'Disco', bpm: [112, 124], kit: 'k_studio', sc: ['minor', 'dorian', 'major'], sw: .05, prog: [[0, 3, 6, 2], [0, 5, 3, 4], [1, 4, 0, 5]], ch: { i: ['clav', 'muted', 'piano'], st: ['off', 'house'], sev: 1 }, bs: { i: ['finger', 'slap'], st: 'octave' }, ml: { i: ['strings', 'brass', 'flute'], den: .5 }, pad: ['strings', 'y_super'],
+      dr: [{ k: 'x...x...x...x...', s: '....x.......x...', o: '..x...x...x...x.', b: 'x.xxx.xxx.xxx.xx' }, { k: 'x...x...x...x...', s: '....x.......x..o', h: 'x.x.x.x.x.x.x.x.', o: '..x...x...x...x.', g: '..x..x....x..x.x' }] },
+    funk: { name: 'Funk', bpm: [96, 112], kit: 'k_room', sc: ['dorian', 'mixolydian'], sw: .2, prog: [[0, 0, 3, 0], [0, 0, 0, 4], [1, 4, 0, 0]], ch: { i: ['clav', 'muted', 'organ'], st: ['chop', 'house'], sev: 1 }, bs: { i: ['slap', 'finger'], st: 'octave' }, ml: { i: ['brass', 'alto', 'trumpet'], den: .5 }, pad: ['organ', 'strings'],
+      dr: [{ k: 'x.x.......x..x..', s: '....x..o.o..x..o', h: 'x.xxx.x.x.x.x.x.' }, { k: 'x..x..x...x.....', s: '....x..o.o..x...', h: 'xxxxxxxxxxxxxxxx', o: '......x.........', w: 'x...x...x...x...' }] },
+    reggae: { name: 'Reggae', bpm: [72, 88], kit: 'k_room', sc: ['minor', 'major'], sw: .3, prog: [[0, 3, 0, 3], [0, 4, 3, 0], [0, 6, 5, 4]], ch: { i: ['organ', 'clean', 'muted'], st: ['skank'] }, bs: { i: ['finger', 'y_sub'], st: 'dub' }, ml: { i: ['trombone', 'harmonica', 'organ', 'trumpet'], den: .4 }, pad: ['organ'],
+      dr: [{ k: '........x.......', s: '........x.......', r: '........x.......', h: 'x.x.x.x.x.x.x.x.' }, { k: 'x.......x.......', r: '........x....o..', h: 'x.xxx.xxx.xxx.xx', o: '..............x.' }] },
+    jazz: { name: 'Jazz', bpm: [92, 148], kit: 'k_jazz', sc: ['dorian', 'major'], sw: .7, prog: [[1, 4, 0, 0], [0, 5, 1, 4], [2, 5, 1, 4]], ch: { i: ['piano', 'jazzgtr', 'rhodes'], st: ['chop', 'stab'], sev: 1 }, bs: { i: ['upright'], st: 'stroll' }, ml: { i: ['mutetpt', 'tenor', 'clarinet', 'vibes'], den: .55 }, pad: ['strings'],
+      dr: [{ d: 'x...x..xx...x..x', h: '....x.......x...', k: 'o.......o.......' }, { d: 'x...x..xx...x..x', h: '....x.......x...', s: '.......o......o.', k: 'x.........o.....' }] },
     cinematic: { name: 'Cinematic', bpm: [78, 110], kit: 'k_orch', sc: ['minor', 'harmonic'], sw: 0, prog: [[0, 5, 2, 6], [0, 3, 5, 4], [0, 5, 3, 4]], ch: { i: ['strings', 'horn'], st: ['hold', 'pulse'] }, bs: { i: ['cello', 'tuba'], st: 'root' }, ml: { i: ['violin', 'horn', 'harp', 'oboe', 'piano'], den: .4 }, pad: ['choir', 'brass'],
       dr: [{ k: 'x.......x.......', l: '......x...x...x.' }, { k: 'x..x..x.x..x..x.', m: '....x.......x...', t: '..............xx' }] }
   };
@@ -97,6 +117,9 @@
       else if (st === 'off') for (let i = 0; i < 4; i++) { p(R, i + .5, .4, .9); if (alt && i % 2) p(R + 12, i + .75, .2, .6); }
       else if (st === 'sync') { p(R, 0, .6, .95); p(R, .75, .6, .8); p(R, 1.5, .4, .8); p(Q, 2.5, .6, .8); p(R, 3.25, .5, .75); }
       else if (st === 'dembow') { p(R, 0, .65, .95); p(R, .75, .7, .8); p(R, 1.5, .4, .85); p(R, 2, .65, .95); p(Q, 2.75, .6, .8); p(R, 3.5, .4, .85); }
+      else if (st === 'octave') for (let i = 0; i < 8; i++) p(i % 2 ? R + 12 : R, i / 2, i % 2 ? .3 : .4, i % 2 ? .7 : .88);
+      else if (st === 'dub') { p(R, 0, 1.3, .95); p(Q, 1.5, .45, .8); p(R, 2, .9, .9); if (b % 2) { p(Q, 3, .4, .7); p(W - 1, 3.5, .4, .65); } }
+      else if (st === 'stroll') { const s7 = cx.s7, t3 = R + (deg(0, s7, d + 2, 0) - deg(0, s7, d, 0)); [R, t3, Q, W > R ? W - 1 : W + 1].forEach((n, i) => p(n, i, .92, i % 2 ? .72 : .84)); }
       else if (st === 'rootfive') { p(R, 0, .9); p(Q, 2, .9, .78); if (b % 4 === 3) { p(W - 2, 3, .45, .65); p(W - 1, 3.5, .45, .65); } }
     }
     return out;
@@ -113,6 +136,7 @@
       else if (st === 'lazy') { hit(0, 1.8, .6, .03); hit(2.5, 1.3, .48, .03); }
       else if (st === 'pulse') for (let i = 0; i < 4; i++) hit(i, .85, i % 2 ? .52 : .66);
       else if (st === 'off') for (let i = 0; i < 4; i++) hit(i + .5, .3, i % 2 ? .6 : .52);
+      else if (st === 'skank') for (const s of [1, 3]) { hit(s, .22, .7); hit(s + .5, .18, .42); }
       else if (st === 'house') for (const s of [0, .75, 1.5, 2.5, 3.25]) hit(s, .35, s ? .6 : .72);
       else if (st === 'strum') { const G2 = [V[0] - 12].concat(V, V[0] + 12), S = [[0, .9, .7, 1], [1, .45, .5, 1], [1.5, .45, .45, 0], [2.5, .45, .48, 0], [3, .45, .62, 1], [3.5, .45, .45, 0]]; for (const [s, l, v, down] of S) (down ? G2 : [...G2].reverse().slice(0, 4)).forEach((p, i) => out.push(N(p, at + s + i * .018, l, v - i * .02))); }
       else if (st === 'power') { let R = deg(cx.key, cx.s7, d, 36); while (R > 47) R -= 12; while (R < 36) R += 12; for (const [s, l, v] of [[0, 1.4, .8], [1.5, .45, .62], [2, .45, .7], [2.5, .45, .6], [3, .9, .72]]) for (const k of [0, 7, 12]) out.push(N(R + k, at + s, l, v)); }
@@ -178,16 +202,17 @@
     return { genre: o.genre, bpm: cx.bpm, key: cx.key, scale: cx.scale, swing: cx.sw, beats: at, sections: sections.map(({ name, start, len }) => ({ name, start, len })), tracks, duck: cx.g.duck || 0 };
   }
   /* one four-bar loop for the loop browser */
-  function loop(genre, part, seed, key, scale) {
-    const s = generate({ genre, seed, key, scale, length: 'every', seeds: { [part]: seed % 97 } }), t = s.tracks.find(t => t.part === part);
+  function loop(genre, part, seed, key, scale, prog) {
+    const s = generate({ genre, seed, key, scale, prog, length: 'every', seeds: { [part]: seed % 97 } }), t = s.tracks.find(t => t.part === part);
     const notes = t.clips[t.clips.length - 1].notes.filter(n => n.s < 16); return { inst: t.inst, kind: t.kind, part, notes, src: 16 };
   }
 
   /* Turn "dark drill beat at 142 in F minor with violin" into settings, without any AI. */
   function readPrompt(txt, instNames) {
     const s = ' ' + txt.toLowerCase().replace(/[^a-z0-9#&.\- ]/g, ' ') + ' ', o = {};
-    const W = { trap: 'trap|travis|metro|808', drill: 'drill|pop smoke', boombap: 'boom ?bap|old school|90s|east coast', lofi: 'lo-?fi|study|chill', rnb: 'r ?& ?b|rnb|soulful|slow jam|sza', pop: 'pop', house: 'house|edm|dance|club|techno', afro: 'afro|amapiano|burna', reggaeton: 'reggaeton|dembow|latin|bad bunny', phonk: 'phonk|drift', jersey: 'jersey', dnb: 'drum ?(and|&|n) ?bass|dnb|jungle', rock: 'rock|metal|punk|guitar', country: 'country|folk|western', gospel: 'gospel|church|soul ', cinematic: 'cinematic|epic|movie|orchestr|score' };
-    for (const g of ['drill', 'phonk', 'jersey', 'dnb', 'lofi', 'boombap', 'reggaeton', 'afro', 'gospel', 'country', 'cinematic', 'rnb', 'house', 'trap', 'rock', 'pop']) if (new RegExp('[ ](' + W[g] + ')').test(s)) { o.genre = g; break; }
+    const W = { trap: 'trap|travis|metro|808', drill: 'drill|pop smoke', boombap: 'boom ?bap|old school|90s|east coast', lofi: 'lo-?fi|study|chill', rnb: 'r ?& ?b|rnb|soulful|slow jam|sza', pop: 'pop', house: 'house|edm|dance|club', afro: 'afro|burna', reggaeton: 'reggaeton|dembow|latin|bad bunny', phonk: 'phonk|drift', jersey: 'jersey', dnb: 'drum ?(and|&|n) ?bass|dnb|jungle', rock: 'rock|metal|punk|guitar', country: 'country|folk|western', gospel: 'gospel|church|soul ', cinematic: 'cinematic|epic|movie|orchestr|score' };
+    Object.assign(W, { amapiano: 'amapiano|log drum', plugg: 'plugg|pluggnb', hyper: 'hyper|glitch', synthwave: 'synth ?wave|retro|80s|outrun', techno: 'techno|rave', ukg: 'garage|ukg|2-?step', disco: 'disco|groovy', funk: 'funk|motown', reggae: 'reggae|dub |ska', jazz: 'jazz|swing|bebop' });
+    for (const g of ['amapiano', 'plugg', 'hyper', 'synthwave', 'techno', 'ukg', 'disco', 'funk', 'jazz', 'drill', 'phonk', 'jersey', 'dnb', 'lofi', 'boombap', 'reggaeton', 'reggae', 'afro', 'gospel', 'country', 'cinematic', 'rnb', 'house', 'trap', 'rock', 'pop']) if (new RegExp('[ ](' + W[g] + ')').test(s)) { o.genre = g; break; }
     let m = s.match(/(\d{2,3})\s*(bpm)?/); if (m && +m[1] >= 50 && +m[1] <= 220) o.bpm = +m[1];
     m = s.match(/ ([a-g])(#| ?sharp| ?flat|b)? ?(major|minor|maj|min|m) /); if (m) { let k = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 }[m[1]]; if (m[2]) k += /#|sharp/.test(m[2]) ? 1 : -1; o.key = (k + 12) % 12; o.scale = /^maj/.test(m[3]) ? 'major' : 'minor'; }
     if (!o.scale) { if (/dark|sad|evil|moody|angry|night|cold|hard/.test(s)) o.scale = /evil|dark/.test(s) ? 'harmonic' : 'minor'; else if (/happy|bright|uplift|sunny|summer|love/.test(s)) o.scale = 'major'; }
@@ -197,6 +222,10 @@
     return o;
   }
 
-  const Music = { NAMES, SCALES, SCALE_NAMES, pcs, noteName, rng, pick, seven, deg, DRUMS, GENRES: G, SECT, COL, generate, loop, voice, readPrompt };
+  /* a chord progression in a chosen rhythm, with a bass line to match */
+  const STYLES = { hold: 'Long', lazy: 'Lazy', pulse: 'Pulse', stab: 'Stabs', strum: 'Strum', arp: 'Arpeggio', off: 'Off-beat', house: 'House', skank: 'Skank' };
+  const comp = (key, scale, prog, style, sev) => chords({ key, s7: seven(scale), prog, cb: 1, cst: style, g: { ch: { sev, st: [style] } } }, rng(1), prog.length);
+  const under = (key, scale, prog, style) => bass({ key, s7: seven(scale), prog, cb: 1, g: { bs: { st: style } } }, rng(3), prog.length);
+  const Music = { STYLES, comp, under, NAMES, SCALES, SCALE_NAMES, pcs, noteName, rng, pick, seven, deg, DRUMS, GENRES: G, SECT, COL, generate, loop, voice, readPrompt };
   root.Music = Music; if (typeof module !== 'undefined') module.exports = Music;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

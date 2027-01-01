@@ -6,7 +6,7 @@ const srv = http.createServer((q, s) => { const f = path.join(R, q.url === '/' ?
   await new Promise(r => srv.listen(0, r)); const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }), cx = await br.newContext({ viewport: { width: 1440, height: 900 } }), errs = [];
   const open = async claude => { const pg = await cx.newPage(); pg.on('pageerror', e => errs.push(e.stack)); pg.on('console', m => ['error', 'warning'].includes(m.type()) && !/ERR_|Failed to load/.test(m.text()) && errs.push(m.text())); await pg.route(/googleapis|gstatic/, r => r.abort());
     if (claude) await pg.addInitScript(() => { window.asked = []; const s = async () => ({ text: '' }); s.json = async q => { window.asked.push(q); if (window.fail) throw { code: window.fail }; return window.answer; }; window.claude = { use: async n => n === 'sample' ? s : null }; });
-    await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForFunction(() => window.App && App.p && App.p.tracks.length); return pg; };
+    await pg.addInitScript(() => { try { localStorage.bh_home = '0'; } catch { } }); await pg.goto(`http://localhost:${srv.address().port}/`); await pg.waitForFunction(() => window.App && App.p && App.p.tracks.length); return pg; };
   const pg = await open(true); await pg.addScriptTag({ url: '/js/fft.js' }); const shot = n => pg.screenshot({ path: `${out}/${n}.png` });
   // a song whose "recordings" are made from its own notes, so where everything should be is known (1235 samples: the 10 ms lead-in and 18 ms limiter delay of a render)
   await pg.evaluate(async () => {

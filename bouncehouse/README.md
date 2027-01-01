@@ -15,13 +15,23 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 - Split a song: put in a finished track and get vocals, drums, bass, guitar, piano and the rest as separate, editable tracks, with the notes, drum hits, tempo, key and sections filled in. It runs on your own device
 - Upload audio files, or a video from your phone's gallery: only its sound is used
 - Edit with AI: say what should change ("slow it down and swap the guitar for piano") and the tracks change, as one undo step. Free typing needs the page to be open on claude.ai; the quick buttons and simple phrases work anywhere
-- Beat maker: 16 styles, three lengths, re-roll one part at a time, or describe the beat in words
+- Home screen: every song with its own cover, and a button for each way to start
+- Beat maker: 26 styles, three lengths, re-roll one part at a time, or describe the beat in words
 - 88 sounds: piano, guitars, basses, strings, brass, winds, mallets, world, voices, synths, 12 drum kits
+- Jam: a wall of loops that start and stop on the bar, a pad to sweep the sound, and a button that turns the take into a song
+- Hum or beatbox: the recording comes back as notes or drum hits
+- Make an instrument: any sound, played on the keys or chopped over 16 pads
+- Chord builder: chords that fit the key, nine rhythms, a bass line to match
+- Moves: draw volume, filter, pan, reverb and echo over time, or tap Fade in, Build up, Drop out
+- Lyrics: rhymes and syllable counts while you write, then sing along line by line
+- Earlier versions: a copy every few minutes, and going back is undoable
+- Guitar and ukulele tuner
 - Editors: drum grid with rolls and triplets, piano roll with velocity and chords, vocal pitch editor
 - Playable keys, chord pads, a fretboard with a strum pad, and 16 drum pads (mouse, touch or computer keyboard)
 - Auto-Tune: live while you sing, or afterwards on a recording. Presets, harmonies, voice size, note-by-note edits
-- Mixer, nine effects per track, five mastering styles
-- Export to MP3, 24-bit WAV, stems, MIDI, or a project file
+- Arpeggio and hold-to-roll while you play
+- Mixer with one-tap balance and a loudness readout, 14 effects per track, mastering styles
+- Export to MP3, 24-bit WAV, stems, MIDI, a project file, or a video with moving cover and lyrics
 
 Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up.
 
@@ -39,6 +49,13 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 | `js/warp.js`, `js/fft.js` | Time stretching and pitch shifting (pure functions) |
 | `js/gallery.js` | Takes the sound out of a video without loading the whole file |
 | `js/remix.js` | Edit with AI: describes the song, checks and applies the edits that come back |
+| `js/home.js` | Home screen, song list and covers, earlier versions, song settings, clip menu |
+| `js/live.js` | The jam wall |
+| `js/make.js` | Humming, beatboxing, made instruments, chord builder, tuner |
+| `js/mix.js` | Moves and mix balance |
+| `js/words.js` | Lyrics, rhymes, sing along |
+| `js/video.js` | Share a video |
+| `data/rhymes.txt`, `tools/rhymes.mjs` | Rhyme list and the script that builds it |
 | `tools/slim_demucs.py`, `tools/slim_umx.py` | Rebuild `models/split.*.bin` and `models/lite.*.bin` |
 | `tools/render_sounds.py` | Rebuilds `sounds/` from the soundfont |
 
@@ -49,7 +66,8 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
     node tests/split.test.js
     node tests/warp.test.js
     node tests/gallery.test.js                                      # needs ffmpeg
-    node tests/ui.shot.js <outdir> <sound|edit|files|phone|claude>   # needs Playwright
+    node tests/ui.shot.js <outdir> <sound1|sound2|sound3|instruments|edit|files|phone|claude>   # needs Playwright
+    node tests/more.ui.js <outdir> <sound|make|jam|song|video>       # everything from Home to the share video
     node tests/ask.ui.js <outdir>                                   # Edit with AI, with a stand-in for Claude
     node tests/split.ui.js <outdir> [song.wav]                      # splits a song for real, about a minute
     node tests/small.ui.js <outdir> <song>                          # the phone route: light splitter, memory, recovery after a crash
@@ -59,6 +77,8 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 
 - Sampled instruments are rendered from FluidR3 GM by Frank Wen, MIT licence (`sounds/LICENSE.txt`)
 - MP3 encoding is LAME (lame.sourceforge.net) through lamejs 1.2.1, LGPL
+
+- Rhymes come from the CMU Pronouncing Dictionary and the SCOWL word lists (`data/LICENSES.txt`)
 
 ## Splitting: what to expect
 

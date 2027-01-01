@@ -67,8 +67,10 @@
   const toBuf = (a, sr) => { const b = new AudioBuffer({ length: Math.max(1, a.length), numberOfChannels: 1, sampleRate: sr }); b.copyToChannel(a, 0); return b; };
   /* a kit cut from a split song; make() returns {pad: AudioBuffer} */
   const OWN = {}, stock = CATS.Drums; function setKits(list) { for (const id in OWN) { delete OWN[id]; delete cache[id]; delete state[id]; delete NAME[id]; delete CAT[id]; } for (const [id, name, make] of list) { OWN[id] = make; NAME[id] = name; CAT[id] = 'Drums'; GAIN[id] = 1; } CATS.Drums = [...list.map(k => [k[0], k[1]]), ...stock]; }
+  /* instruments made from the song's own recordings; make() returns { p, buf, ls, le } */
+  const MINE = {}; function setOwn(list) { for (const id in MINE) { delete MINE[id]; delete cache[id]; delete state[id]; delete NAME[id]; delete CAT[id]; } for (const [id, name, make] of list) { MINE[id] = make; NAME[id] = name; CAT[id] = 'Mine'; GAIN[id] = .9; } delete CATS.Mine; if (list.length) CATS.Mine = list.map(k => [k[0], k[1]]); }
   function load(id, ctx) {
-    if (cache[id]) return cache[id];
+    if (cache[id]) return cache[id]; if (MINE[id]) { const z = MINE[id](); state[id] = { zones: [z], sus: !!z.le }; return cache[id] = Promise.resolve(state[id]); }
     if (OWN[id]) { state[id] = { drum: OWN[id]() }; return cache[id] = Promise.resolve(state[id]); }
     if (id.startsWith('y_')) { state[id] = { synth: true }; return cache[id] = Promise.resolve(state[id]); }
     if (id.startsWith('s_')) { const z = {}; for (const [p] of root.Music.DRUMS) z[p] = toBuf(drumHit(id, p), SR); state[id] = { drum: z }; return cache[id] = Promise.resolve(state[id]); }
@@ -137,5 +139,5 @@
     const off = a => { a = Math.max(a, t + A * .6 + .01); if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(a); g.gain.setTargetAtTime(0, a, Re / 2.5); src.forEach(o => o.stop(a + Re * 2.5 + .05)); };
     src[0].onended = () => g.disconnect(); if (dur != null) off(t + dur); return { off: a => off(a ?? ctx.currentTime), kill() { src.forEach(o => { try { o.stop(); } catch { } }); } };
   }
-  root.Inst = { setKits, CATS, NAME, CAT, isDrum, load, play, ready: id => !!state[id], drumHit, toBuf, GAIN: id => GAIN[id] || (isDrum(id) ? .85 : .7) };
+  root.Inst = { setKits, setOwn, CATS, NAME, CAT, isDrum, load, play, ready: id => !!state[id], drumHit, toBuf, GAIN: id => GAIN[id] || (isDrum(id) ? .85 : .7) };
 })(window);

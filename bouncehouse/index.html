@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Bouncehouse studio</title>
-<meta name="claude:search" content="Bouncehouse studio is a browser music studio (DAW) like BandLab or GarageBand. Upload a song, or a video from your phone gallery, and split it into stems (vocals, drums, bass, guitar, piano) as editable tracks with notes, then edit or remix it by asking AI in plain words. Generate a beat in 16 genres, edit it in a piano roll or drum grid, play piano, guitar, drums and 70+ instruments, record or import vocals, Auto-Tune them live or note by note, mix with effects, and export MP3, WAV, stems or MIDI. Dark wine-red layout with candy-coloured clips on a timeline.">
+<meta name="claude:search" content="Bouncehouse studio is a browser music studio (DAW) like BandLab or GarageBand. Upload a song, or a video from your phone gallery, and split it into stems (vocals, drums, bass, guitar, piano) as editable tracks with notes, then edit or remix it by asking AI in plain words. Generate a beat in 26 genres, edit it in a piano roll or drum grid, play piano, guitar, drums and 70+ instruments, hum or beatbox a part, jam with live loops, turn any sound into an instrument, build chords, write lyrics with rhymes and sing along, record or import vocals, Auto-Tune them live or note by note, automate and balance the mix, and export MP3, WAV, stems, MIDI or a video to share. Includes a guitar tuner. Dark wine-red layout with candy-coloured clips on a timeline.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;800&display=swap">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/more.css">
 </head>
 <body>
 <div id="app">
@@ -23,6 +24,7 @@
       <button class="ic" data-a="metro" aria-label="Metronome" title="Metronome (M)"></button>
       <output id="pos" aria-label="Position"><b>1.1</b><span>0:00</span></output>
     </div>
+    <button id="setb" title="Tempo, key, scale and swing"></button>
     <div class="grp" id="meta">
       <label class="num">Tempo<input id="bpm" type="number" min="40" max="240" step="any" inputmode="decimal"></label>
       <button data-a="tap" title="Tap the beat to set the tempo">Tap</button>
@@ -42,6 +44,7 @@
       <button class="ic" data-a="split" aria-label="Split" title="Split clip at playhead (S)"></button>
       <button class="ic" data-a="dup" aria-label="Duplicate" title="Duplicate clip (Ctrl+D)"></button>
       <button class="ic" data-a="del" aria-label="Delete" title="Delete clip (Del)"></button>
+      <button class="ic" data-a="clip" aria-label="More for this clip" title="Everything you can do to this clip"></button>
       <span class="sep"></span>
       <label>Snap <select id="snap"><option value="4">Bar</option><option value="1" selected>Beat</option><option value=".25">1/16</option><option value="0">Off</option></select></label>
       <button class="ic phone" data-a="metro" aria-label="Metronome"></button>
@@ -52,6 +55,9 @@
   </main>
   <section id="dock" aria-label="Editor"><div id="grip" title="Drag to resize"></div><div id="dtabs" role="tablist"></div><div id="dbody"></div></section>
 </div>
+<section id="home" hidden aria-label="Home"></section>
+<section id="jam" hidden aria-label="Jam"></section>
+<section id="sing" hidden aria-label="Sing along"></section>
 <dialog id="dlg"></dialog>
 <section id="job" hidden aria-label="Splitting a song"></section>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -69,6 +75,12 @@
 <script src="js/app.js"></script>
 <script src="js/editors.js"></script>
 <script src="js/panels.js"></script>
+<script src="js/words.js"></script>
+<script src="js/home.js"></script>
+<script src="js/live.js"></script>
+<script src="js/make.js"></script>
+<script src="js/mix.js"></script>
+<script src="js/video.js"></script>
 <script src="js/splitter.js"></script>
 <script src="js/remix.js"></script>
 </body>
