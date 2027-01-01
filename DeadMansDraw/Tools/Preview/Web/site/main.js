@@ -71,7 +71,7 @@ async function load() {
   initGl(); const list = await (await grab('assets.json')).json(), wasmShare = 9e6; want = list.reduce((s, a) => s + a.n, 0) + wasmShare;
   const jobs = list.slice(), worker = async () => { for (let a; a = jobs.shift();) { const r = await grab(a.f); if (a.k === 'img') images.set(a.p, await createImageBitmap(await r.blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); else raw.set(a.p, await r.arrayBuffer()); step(a.n); } };
   const code = (async () => {
-    const { dotnet } = await import('./_framework/dotnet.js'); const rt = await dotnet.withConfig({ disableIntegrityCheck: true }).create(); rt.setModuleImports('dmd', { log: (l, m) => l === 'error' ? console.error(m) : console.log(m), play, stop, volume, store, texture, draw }); const cfg = rt.getConfig(); await rt.runMain(cfg.mainAssemblyName, []); step(wasmShare); return (await rt.getAssemblyExports(cfg.mainAssemblyName)).Program;
+    const { dotnet } = await import('./engine/dotnet.js'); const rt = await dotnet.withConfig({ disableIntegrityCheck: true }).create(); rt.setModuleImports('dmd', { log: (l, m) => l === 'error' ? console.error(m) : console.log(m), play, stop, volume, store, texture, draw }); const cfg = rt.getConfig(); await rt.runMain(cfg.mainAssemblyName, []); step(wasmShare); return (await rt.getAssemblyExports(cfg.mainAssemblyName)).Program;
   })();
   const [g] = await Promise.all([code, ...Array.from({ length: 6 }, worker)]);
   try { for (const k of Object.keys(localStorage)) if (k.startsWith(KEY)) g.Restore(k.slice(KEY.length), localStorage.getItem(k)); } catch { }
