@@ -27,7 +27,7 @@ namespace DeadMansDraw
         /// <summary>Sprite in world space (y up), rotated about its pivot.</summary>
         public void Sprite(Sprite s, Vector2 p, float rotDeg, float sx, float sy, Color32 c)
         {
-            var r = s.rect; var pv = s.pivot; float x0 = -pv.x * sx, y0 = -pv.y * sy, x1 = (r.width - pv.x) * sx, y1 = (r.height - pv.y) * sy; var u = UV(s);
+            var r = s.rect; var pv = s.pivot; float k = 1f / s.pixelsPerUnit; sx *= k; sy *= k; float x0 = -pv.x * sx, y0 = -pv.y * sy, x1 = (r.width - pv.x) * sx, y1 = (r.height - pv.y) * sy; var u = UV(s);
             if (rotDeg == 0) { Free(new Vector2(p.x + x0, p.y + y0), new Vector2(p.x + x0, p.y + y1), new Vector2(p.x + x1, p.y + y1), new Vector2(p.x + x1, p.y + y0), u, c); return; }
             float a = rotDeg * Mathf.Deg2Rad, ca = Mathf.Cos(a), sa = Mathf.Sin(a);
             Vector2 R(float x, float y) { return new Vector2(p.x + x * ca - y * sa, p.y + x * sa + y * ca); }

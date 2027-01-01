@@ -18,7 +18,7 @@ namespace DeadMansDraw
             }
             int k = 0; foreach (var l in level.layers)
             {
-                var p = l.Split(':'); var t = Art.Tex(p[0]); var s = Art.Whole(p[0]); var q = new Layer { w = t.width, px = float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture), baseY = float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture), py = .9f - .5f * k / 3f, r = new SpriteRenderer[t.width > 800 ? 2 : 3] }; if (p[0] == "bg_cave") { q.py = q.px; q.r = new SpriteRenderer[6]; }
+                var p = l.Split(':'); var t = Art.Tex(p[0]); var s = Art.Whole(p[0]); float tw = t.width / Art.PPU; var q = new Layer { w = tw, px = float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture), baseY = float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture), py = .9f - .5f * k / 3f, r = new SpriteRenderer[tw > 800 ? 2 : 3] }; if (p[0] == "bg_cave") { q.py = q.px; q.r = new SpriteRenderer[6]; }
                 for (int i = 0; i < q.r.Length; i++) q.r[i] = R(p[0], s, -900 + k * 10); layers.Add(q); k++;
             }
         }

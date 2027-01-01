@@ -2,7 +2,7 @@ using UnityEngine;
 namespace DeadMansDraw
 {
     /// <summary>
-    /// Pixel-perfect 640x360 pipeline. World, light and glow are rendered to low-resolution buffers and combined by DMDComposite on
+    /// Pixel-perfect pipeline: a 640x360 unit view rendered at two pixels per unit (1280x720). World, light and glow are rendered to low-resolution buffers and combined by DMDComposite on
     /// a full-screen quad; UI is drawn on top. Also owns follow, framing, room bounds, zoom, letterbox and shake.
     /// </summary>
     public class CameraManager : MonoBehaviour
@@ -19,7 +19,7 @@ namespace DeadMansDraw
             var g = new GameObject(n); g.transform.SetParent(rig, false); g.transform.localPosition = new Vector3(0, 0, -100); var c = g.AddComponent<Camera>();
             c.orthographic = true; c.orthographicSize = H / 2f; c.nearClipPlane = .1f; c.farClipPlane = 1000; c.cullingMask = 1 << layer; c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = clear; c.targetTexture = rt; c.depth = depth; c.allowHDR = false; c.allowMSAA = false; return c;
         }
-        static RenderTexture RT() { var r = new RenderTexture(W, H, 16, RenderTextureFormat.ARGB32); r.filterMode = FilterMode.Point; r.Create(); return r; }
+        static RenderTexture RT() { var r = new RenderTexture(W * (int)Art.PPU, H * (int)Art.PPU, 16, RenderTextureFormat.ARGB32); r.filterMode = FilterMode.Point; r.Create(); return r; }
         public void Init()
         {
             I = this; rig = transform; rtWorld = RT(); rtLight = RT(); rtGlow = RT();
@@ -59,7 +59,7 @@ namespace DeadMansDraw
         public void Apply()
         {
             float s = trauma * trauma, t = Time.unscaledTime; var sh = new Vector2(Mathf.PerlinNoise(t * 31, 1) - .5f, Mathf.PerlinNoise(2, t * 33) - .5f) * s * 22;
-            float q = zoom; rig.position = new Vector3(Mathf.Round((center.x + sh.x) * q) / q, Mathf.Round((center.y + sh.y) * q) / q, 0); world.orthographicSize = light_.orthographicSize = glow.orthographicSize = ViewH / 2;
+            float q = zoom * Art.PPU; rig.position = new Vector3(Mathf.Round((center.x + sh.x) * q) / q, Mathf.Round((center.y + sh.y) * q) / q, 0); world.orthographicSize = light_.orthographicSize = glow.orthographicSize = ViewH / 2;
             Art.CompositeMat.SetVector("_Grade", new Vector4(vignette, saturation, SettingsManager.S.brightness, heat));
             float sw = Mathf.Max(1, Screen.width), shh = Mathf.Max(1, Screen.height), a = sw / shh, want = W / (float)H; screen.rect = a > want ? new Rect((1 - want / a) / 2, 0, want / a, 1) : new Rect(0, (1 - a / want) / 2, 1, a / want);
         }

@@ -123,7 +123,7 @@ def stable(ruin=False):
     m=Model(); wm=W('#8c4630',var=.25); tm=W('#c9b08a',light=1.5); rf=W('#5d4038',var=.3); dk=W(WD2); m.part(); m.box((0,44,-5),(116,42,1),W('#2a1a16')); wall(m,-120,-44,3,88,0,wm,7.6,3,vert=True); wall(m,44,120,3,88,0,wm,7.6,4,vert=True); wall(m,-60,60,80,142,0,wm,7.6,5,vert=True)
     m.part(); m.box((0,40,-26),(46,40,2),W('#241814')); [(m.part(),m.box((x,30,-20),(28,2,2),dk,VX),m.box((0,20,-20),(44,1.6,1.4),dk)) for x in(-20,20)]; m.part(); [m.ball((R_(k).uniform(-38,38),3,-12+k),(11,4.4,8),HAY) for k in range(7)]
     for x in(-120,-45,45,120): m.part(); m.box((x,45,1.6),(44,3.2,2.4),tm,VX,ro=.5)
-    m.part(); m.box((0,82,2),(48,3,2.6),tm,ro=.5)
+    m.part(); m.box((0,82,2),(48,3,2.6),tm,ro=.5); m.part(); m.box((0,150,-3.2),(13,10.5,.6),W('#3a2018'),ro=.2)
     # gambrel roof edges
     prof=[(-136,82),(-98,126),(-52,152),(0,164),(52,152),(98,126),(136,82)]
     for (a,b),(c,d) in zip(prof,prof[1:]):

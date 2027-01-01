@@ -2,7 +2,7 @@ using UnityEngine;
 namespace DeadMansDraw
 {
     /// <summary>
-    /// Draws one character: body clip plus separately rotated gun arms and a layered weapon, so customised guns are visible in hand.
+    /// Draws one character: body clip plus gun arms (baked every 7.5 degrees so their light never turns with them) and a layered weapon, so customised guns are visible in hand.
     /// Animation events (footsteps, whip of the draw) are reported through OnFrame.
     /// </summary>
     public class Puppet : MonoBehaviour
@@ -15,10 +15,14 @@ namespace DeadMansDraw
         {
             var g = new GameObject("Puppet " + character); g.transform.SetParent(parent, false); var p = g.AddComponent<Puppet>(); p.character = character;
             p.armF = p.R("Far arm", order); p.body = p.R("Body", order + 1); p.wG = p.R("Grip", order + 2); p.wM = p.R("Metal", order + 3); p.wE = p.R("Engraving", order + 4); p.wD = p.R("Wrap", order + 5); p.armN = p.R("Gun arm", order + 6);
-            p.armN.sprite = Art.Clip(character, "arm")?[0]; p.armF.sprite = Art.Clip(character, "armf")?[0]; p.Play("idle", 5); return p;
+            p.LoadArms(); p.Play("idle", 5); return p;
         }
         public void SetOrder(int order) { armF.sortingOrder = order; body.sortingOrder = order + 1; wG.sortingOrder = order + 2; wM.sortingOrder = order + 3; wE.sortingOrder = order + 4; wD.sortingOrder = order + 5; armN.sortingOrder = order + 6; }
-        public void SetCharacter(string c) { if (c == character) return; character = c; armN.sprite = Art.Clip(c, "arm")?[0]; armF.sprite = Art.Clip(c, "armf")?[0]; var a = anim; anim = ""; Play(a, fps, loop); }
+        public void SetCharacter(string c) { if (c == character) return; character = c; LoadArms(); var a = anim; anim = ""; Play(a, fps, loop); }
+        Sprite[] arm1, arm2, arm3; const float ArmStep = 7.5f;
+        void LoadArms() { arm1 = Art.Clip(character, "arm"); arm2 = Art.Clip(character, "arm2"); arm3 = Art.Clip(character, "armf"); }
+        /// <summary>Picks the baked arm closest to the angle and turns it by the few degrees that remain.</summary>
+        static void Pose(SpriteRenderer r, Sprite[] set, Vector2 at, float deg) { int i = Mathf.Clamp(Mathf.RoundToInt((deg + 90) / ArmStep), 0, set.Length - 1); r.sprite = set[i]; r.transform.localPosition = at; r.transform.localRotation = Quaternion.Euler(0, 0, deg - (i * ArmStep - 90)); }
         public void SetWeapon(WeaponInstance w)
         {
             gun = w; if (w == null) { gunData = null; return; }
@@ -41,20 +45,20 @@ namespace DeadMansDraw
             time += dt; if (clip == null) return; int n = clip.Length, f = (int)(time * fps); f = loop ? f % n : Mathf.Min(f, n - 1);
             if (f != frame) { frame = f; OnFrame?.Invoke(anim, f); }
             recoil = Mathf.MoveTowards(recoil, 0, dt * 9); flash = Mathf.MoveTowards(flash, 0, dt * 7);
-            var c = clip; bool arms = armed && gun != null && armN.sprite != null; if (arms) { var na = Art.Clip(character, anim + "_na"); if (na != null) c = na; else arms = false; }
-            transform.localScale = new Vector3(facing * scale, scale, 1); transform.localPosition = new Vector3(Mathf.Round(offset.x), Mathf.Round(offset.y), 0); transform.localRotation = Quaternion.Euler(0, 0, spin);
+            var c = clip; bool arms = armed && gun != null && arm1 != null && arm2 != null && arm3 != null; if (arms) { var na = Art.Clip(character, anim + "_na"); if (na != null) c = na; else arms = false; }
+            transform.localScale = new Vector3(facing * scale, scale, 1); transform.localPosition = new Vector3(Mathf.Round(offset.x * 2) * .5f, Mathf.Round(offset.y * 2) * .5f, 0); transform.localRotation = Quaternion.Euler(0, 0, spin);
             body.sprite = c[Mathf.Min(frame, c.Length - 1)]; var col = new Color(tint.r, tint.g, tint.b, tint.a * alpha); body.sharedMaterial = flash > .5f ? Art.FlashMat : Art.SpriteMat; body.color = flash > .5f ? Color.white : col;
             armN.enabled = arms; wG.enabled = wM.enabled = arms; armF.enabled = arms && twoHanded; wE.enabled = arms && wE.sprite != null; wD.enabled = arms && wD.sprite != null; if (!arms) return;
             var j = Art.JointAt(character, anim, frame); float ang = aimAngle + recoil * 24, tilt = 0; if (reloadT >= 0) { ang = Mathf.Lerp(aimAngle, -28, Mathf.Min(1, reloadT * 6)); tilt = twoHanded ? 24 : 52; ang += Mathf.Sin(reloadT * 26) * 4; }
             float a = ang * Mathf.Deg2Rad; var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a)); var hand = j.near + dir * ((twoHanded ? 13 : 19.5f) - recoil * 5);
-            var rot = Quaternion.Euler(0, 0, ang); armN.transform.localPosition = (Vector3)(j.near - dir * ((twoHanded ? 6.5f : 0) + recoil * 5)); armN.transform.localRotation = rot; armN.color = col;
+            Pose(armN, twoHanded ? arm2 : arm1, j.near - dir * (recoil * 5), ang); armN.color = col;
             float g = (ang + tilt) * Mathf.Deg2Rad; var gp = hand + new Vector2(3.3f * Mathf.Cos(g) - 2.3f * Mathf.Sin(g), 3.3f * Mathf.Sin(g) + 2.3f * Mathf.Cos(g)); var gr = Quaternion.Euler(0, 0, ang + tilt);
             foreach (var r in new[] { wG, wM, wE, wD }) { r.transform.localPosition = gp; r.transform.localRotation = gr; }
             wG.color = Mul(Tint(gun, PartSlot.Grip), col); wM.color = Mul(Tint(gun, PartSlot.Finish), col); if (wE.enabled) wE.color = Mul(Tint(gun, PartSlot.Engraving), col); if (wD.enabled) wD.color = Mul(Tint(gun, PartSlot.Stock), col);
-            if (twoHanded) { armF.transform.localPosition = (Vector3)(j.far + dir * 3); armF.transform.localRotation = Quaternion.Euler(0, 0, ang - 7); armF.color = Dark(col, .85f); }
+            if (twoHanded) { Pose(armF, arm3, j.far + dir * 3, ang - 7); armF.color = Dark(col, .85f); }
         }
         static Color Mul(Color a, Color b) { return new Color(a.r * b.r, a.g * b.g, a.b * b.b, b.a); }
-        public float MuzzleLength { get { if (gunData == null) return 20; float bl = gunData.kind == WeaponKind.Revolver ? 20 : 28; return bl; } }
+        public float MuzzleLength { get { if (gunData == null) return 20; var s = wM.sprite; return 3.3f + (s.rect.width - s.pivot.x) / s.pixelsPerUnit; } }
         /// <summary>World position of the muzzle for the current pose.</summary>
         public Vector2 Muzzle(float aim)
         {

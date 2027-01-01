@@ -90,6 +90,7 @@ def holster():
     for f in range(3):
         L=dict(LOOKS['rook']); L.update(coat='vestonly',shirt='#2e2638',vest='#3a3038',pants='#4a342c',glove='#7a4c32'); p=dict(holstered=False,fa=((-74,34),(-78,38),(-95,20))[f],hands=(('relax','open','grip')[f],'relax'),swing=(0,0),out=(A_((-.30,0,1.1)),A_((.42,0,-.9)))); m=figure(L,p,'idle'); fw,u,sd=frame(56); hp=A_((0,30.3,0))+fw*.3-u*1.3+sd*7.3
         attach(m,'ranger',hp+u*2.9+fw*.1-sd*2.2,-u*1.0-fw*.10+sd*.10,fw*.9+sd*.35,.60); c=hp+A_((3.6,1.4,0))
+        bx=nrm(-u*1.0-fw*.10+sd*.10); by=nrm(fw*.9+sd*.35-bx*np.dot(fw*.9+sd*.35,bx)); ax=hp+u*2.9+fw*.1-sd*2.2+by*.9+bx*2.3; HB=basis(-bx,by); g=leather('#6b3d22'); m.part(); m.tube(ax+bx*8.2,(1.5,1.15),(2.5,1.7),5.6,g,HB,ro=.6,sq=.5); m.part(); m.tube(ax+bx*4.0,(2.62,1.84),(2.66,1.88),.7,leather(LDARK),HB,ro=.3,sq=.5); m.tube(ax+bx*9.6,(2.1,1.52),(2.14,1.56),.6,leather(LDARK),HB,ro=.25,sq=.5); m.part(); m.ball(ax+bx*9.6+HB[2]*1.7,.6,SILVER); m.ball(ax+bx*4.0+HB[2]*2.0,.45,SILVER)
         for a in m.p: a[5]*=.8
         i=bake(m,20,20,-(c[0]-10),-(c[1]-10),ppu=11,ss=2,pitch=.02,l=(.30,.50,.81),amb=.24,key=.78,fill=.12,outline=2,rim=m.L['rim'],shadow=.45); bg=Image.new('RGBA',i.size,(22,13,20,255)); bg.alpha_composite(i); O[f'holster_{f}']=(bg,(0,0),2)
     return O

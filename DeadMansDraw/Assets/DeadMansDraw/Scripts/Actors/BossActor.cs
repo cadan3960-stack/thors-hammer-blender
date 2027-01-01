@@ -101,9 +101,18 @@ namespace DeadMansDraw
         protected override void OnPhase(int p) { decoys.Clear(); puppet.alpha = 1; untargetable = false; if (p == 2) { dark = .8f; AudioManager.I.Play("glass", .8f); Say("Let's see you without your light.", 3); } else Say("He held my hand when he died. Did you know that?", 4); Next("vanish"); }
         public override void Die(Hit h) { LightManager.I.overrideDark = -1; puppet.alpha = 1; base.Die(h); }
         protected override void Animate() { base.Animate(); if (state == "vanish" && step < 3) puppet.Play("stance", 5); }
+        // decoys live on the character atlas, so each gets its own renderer instead of a quad in the effects batch
+        readonly System.Collections.Generic.List<SpriteRenderer> ghosts = new System.Collections.Generic.List<SpriteRenderer>();
+        void Ghost(int i, Sprite s, Vector2 p, int f)
+        {
+            while (ghosts.Count <= i) { var o = new GameObject("Decoy"); o.transform.SetParent(transform.parent, false); var n = o.AddComponent<SpriteRenderer>(); n.sharedMaterial = Art.SpriteMat; n.sortingOrder = 100; ghosts.Add(n); }
+            var r = ghosts[i]; r.enabled = true; r.sprite = s; r.color = new Color(.62f, .56f, .78f, .92f); r.transform.position = p; r.transform.localScale = new Vector3(f, 1, 1);
+        }
+        void OnDestroy() { foreach (var r in ghosts) if (r != null) Destroy(r.gameObject); }
         public override void DrawFx(QuadBatch w, QuadBatch g, Sprite white)
         {
-            if (state == "vanish" && step == 2) { var c = Art.Clip("widow", "stance"); int fr = (int)(Time.time * 5); int i = 0; foreach (var q in decoys) { w.Sprite(c[(fr + i * 2) % c.Length], q.p, 0, q.f, 1, new Color(.62f, .56f, .78f, .92f)); if (q.real && Mathf.Sin(Time.time * 9) > .2f) g.Sprite(Art.Get("glint"), q.p + new Vector2(q.f * 18, 34), Time.time * 60, 1.2f, 1.2f, new Color(1, .9f, .7f, 1)); i++; } }
+            foreach (var r in ghosts) r.enabled = false;
+            if (state == "vanish" && step == 2) { var c = Art.Clip("widow", "stance"); int fr = (int)(Time.time * 5); int i = 0; foreach (var q in decoys) { Ghost(i, c[(fr + i * 2) % c.Length], q.p, q.f); if (q.real && Mathf.Sin(Time.time * 9) > .2f) g.Sprite(Art.Get("glint"), q.p + new Vector2(q.f * 18, 34), Time.time * 60, 1.2f, 1.2f, new Color(1, .9f, .7f, 1)); i++; } }
             if (state == "snipe" && step < 3 && !dead) { var m = puppet.Muzzle(puppet.aimAngle); float wa = facing > 0 ? puppet.aimAngle : 180 - puppet.aimAngle; var d = Gun.Dir(wa); w.Line(m, m + d * 700, .8f, white, new Color(.9f, .2f, .4f, .2f + .5f * Mathf.Min(1, st))); g.Line(m, m + d * 700, .8f, white, new Color(.9f, .2f, .4f, .3f)); }
         }
     }

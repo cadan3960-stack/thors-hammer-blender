@@ -18,7 +18,7 @@ Shader "DeadMansDraw/Composite"
             fixed4 frag (f i) : SV_Target
             {
                 float2 uv = i.uv;
-                if (_Grade.w > 0) uv.x += sin(floor(uv.y * 360) * 0.35 + _Time.y * 4) * _Grade.w * saturate(0.55 - abs(uv.y - 0.35)) / 640.0;
+                if (_Grade.w > 0) uv.x += sin(floor(uv.y * 720) * 0.175 + _Time.y * 4) * _Grade.w * saturate(0.55 - abs(uv.y - 0.35)) / 640.0;
                 float3 c = tex2D(_MainTex, uv).rgb * tex2D(_LightTex, uv).rgb * 2 + tex2D(_GlowTex, uv).rgb;
                 float l = dot(c, float3(0.3, 0.59, 0.11)); c = lerp(l.xxx, c, _Grade.y);
                 float2 d = i.uv - 0.5; c *= 1 - _Grade.x * smoothstep(0.18, 0.62, dot(d, d) * 1.7);
