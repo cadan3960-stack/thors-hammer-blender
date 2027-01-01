@@ -22,6 +22,7 @@ static partial class Program
     [JSExport] internal static void Boot() { Host.I = new WebHost(); Bootstrap.Boot(); /* Ctrl+W would close the browser tab */ if (GameInput.Key(DeadMansDraw.Act.Run) == KeyCode.LeftControl) GameInput.Rebind(DeadMansDraw.Act.Run, KeyCode.C); Sync(); }
     [JSExport] internal static void Key(int code, bool down) => Input.Set((KeyCode)code, down);
     [JSExport] internal static void Act(int act, bool down) => GameInput.Inject((Act)act, down);
+    [JSExport] internal static void Touch(bool on) => GameInput.UsingTouch = on;
     [JSExport] internal static void Mouse(float x, float y) => Input.mousePositionRaw = new Vector2(x, y);
     [JSExport] internal static void Wheel(float d) => Input.mouseScrollDelta = new Vector2(0, d);
     [JSExport] internal static void Axis(string n, float v) => Input.axes[n] = v;

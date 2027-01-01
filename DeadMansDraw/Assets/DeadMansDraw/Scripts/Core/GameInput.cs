@@ -69,7 +69,9 @@ namespace DeadMansDraw
         public static void Consume(Act a) { prev[(int)a] = true; }
         public static float MoveX { get { float s = Mathf.Abs(Stick.x) > .25f ? Stick.x : 0; return Mathf.Clamp(s + (Held(Act.Right) && s == 0 ? 1 : 0) - (Held(Act.Left) && s == 0 ? 1 : 0), -1, 1); } }
         static readonly string[] padNames = { "", "", "", "", "A", "Stick down", "B", "RT", "LT", "X", "Y", "RB", "", "LB", "D-pad up", "RS click", "LS click", "", "Back", "", "Start", "A", "B", "", "LB", "RB" };
-        public static string Label(Act a) { if (UsingPad && padNames[(int)a] != "") return padNames[(int)a]; return KeyName(keys[(int)a]); }
+        /// <summary>Set by a touch overlay, so hints name its buttons.</summary>
+        public static bool UsingTouch; static readonly string[] touchNames = { "Left", "Right", "Up", "Down", "Jump", "Down", "Roll", "Fire", "Fire", "Load", "Use", "Gun", "Gun", "Throw", "Heal", "Draw", "Horse", "Bag", "Map", "Journal", "Menu", "Tap", "Back", "Run", "<", ">" };
+        public static string Label(Act a) { if (UsingTouch) return touchNames[(int)a]; if (UsingPad && padNames[(int)a] != "") return padNames[(int)a]; return KeyName(keys[(int)a]); }
         public static string KeyName(KeyCode k)
         {
             switch (k)

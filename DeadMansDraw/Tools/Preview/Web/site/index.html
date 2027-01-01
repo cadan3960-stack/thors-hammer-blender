@@ -23,23 +23,23 @@ h1{font:400 24px/1.1 Rye,Georgia,serif;margin:0}
 main{max-width:1100px;margin:auto;padding:20px 16px 40px}h2{font:400 21px/1.2 Rye,Georgia,serif;margin:0 0 8px;color:var(--gold)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--dim)}p{max-width:68ch}
-.pad{display:none}.touch .pad{display:block}.touch canvas{cursor:auto}
+.pad{display:none}.touch.on .pad{display:block}.touch canvas{cursor:auto}
 .pad>*{position:absolute;z-index:2;touch-action:none}
 .st{width:112px;height:112px;border-radius:50%;border:2px solid #f3dfbd88;background:#0005;display:grid;place-items:center}.st i{width:48px;height:48px;border-radius:50%;background:#f3dfbd99;font:600 13px/48px 'Zilla Slab';text-align:center;color:#000}
 #move{left:12px;bottom:12px}#gun{right:12px;bottom:12px}#gun i{background:#c8402acc;color:#fff}
 .pad button{min-height:44px;min-width:52px;padding:2px 8px;font-size:14px;background:#0006;border:2px solid #f3dfbd77;border-radius:24px}.pad button.on{background:#e8a33daa}
 #menu{left:50%;top:6px;transform:translateX(-50%);display:flex;gap:8px}
 body:not([data-s="0"]):not([data-s="4"]) .pad .play{visibility:hidden}body[data-s="3"] .pad .play.duel{visibility:visible}
-@media (orientation:portrait){.touch #stage{padding-bottom:210px;place-items:start center}.touch #frame{position:static}.touch canvas{height:auto}.touch #stage:fullscreen{place-items:center}}
+@media (orientation:portrait){.touch #stage{padding-bottom:240px;place-items:start center}.touch #frame{position:static}.touch canvas{height:auto}.touch #stage:fullscreen{place-items:center}.pad [data-a=Heal],.pad [data-a=Use]{left:82px!important;bottom:132px!important}.pad [data-a=Horse]{left:142px!important;bottom:132px!important}#menu{top:auto;bottom:188px}}
 @media (max-height:420px){.st{width:96px;height:96px}}
 </style></head><body>
 <div id="stage"><div id="frame"><canvas id="game" width="1280" height="720" tabindex="0" aria-label="Dead Man's Draw, the game"></canvas>
 <div id="cover"><p id="note" role="status">Loading the game, about 32 MB</p><div id="bar"><div id="fill"></div></div><button id="start" hidden>Play</button></div></div>
 <div class="pad"><div id="move" class="st play"><i></i></div><div id="gun" class="st play duel"><i>Fire</i></div>
-<button class="play duel" data-a="Draw" style="right:132px;bottom:14px">Draw</button><button class="play" data-a="Jump" style="right:132px;bottom:70px">Jump</button><button class="play" data-a="Dodge" style="right:198px;bottom:14px">Roll</button><button class="play" data-a="Interact" style="right:198px;bottom:70px">Use</button><button class="play" data-a="Reload" style="right:14px;bottom:132px">Load</button><button class="play" data-a="NextWeapon" style="right:82px;bottom:132px">Gun</button><button class="play" data-a="Use" style="left:132px;bottom:14px">Heal</button><button class="play" data-a="Horse" style="left:132px;bottom:70px">Horse</button>
+<button class="play duel" data-a="Draw" style="right:132px;bottom:14px">Draw</button><button class="play" data-a="Jump" style="right:132px;bottom:70px">Jump</button><button class="play" data-a="Dodge" style="right:198px;bottom:14px">Roll</button><button class="play" data-a="Interact" style="right:198px;bottom:70px">Use</button><button class="play" data-a="Reload" style="right:14px;bottom:132px">Load</button><button class="play" data-a="NextWeapon" style="right:82px;bottom:132px">Gun</button><button class="play" data-a="Use" style="left:132px;bottom:14px">Heal</button><button class="play" data-a="Horse" style="left:132px;bottom:70px">Horse</button><button class="play" data-a="Throw" style="left:14px;bottom:132px">Throw</button>
 <div id="menu"><button class="play" data-a="Inventory">Bag</button><button data-a="Pause">Menu</button></div></div></div>
 <header><h1>Dead Man's Draw</h1><button id="full">Full screen</button></header>
 <main><div class="cols"><section><h2>Keyboard and mouse</h2><dl><dt>A D</dt><dd>walk</dd><dt>Space</dt><dd>jump</dd><dt>S</dt><dd>crouch behind cover</dd><dt>Shift</dt><dd>dodge roll</dd><dt>C</dt><dd>run</dd><dt>Mouse</dt><dd>aim, left button fires, right button steadies</dd><dt>R</dt><dd>reload</dd><dt>E</dt><dd>talk, open, enter</dd></dl></section>
 <section><h2>More keys</h2><dl><dt>X</dt><dd>draw or holster</dd><dt>Q Z</dt><dd>change weapon</dd><dt>F</dt><dd>use the quick item</dd><dt>G</dt><dd>throw</dd><dt>H</dt><dd>whistle for your horse</dd><dt>I J M</dt><dd>bag, journal, map</dd><dt>P</dt><dd>pause and settings</dd></dl></section>
-<section><h2>About this build</h2><p>This is the same game code as the Unity project, running in your browser for a quick look. An Xbox-style controller works too. On a phone, turn it sideways.</p></section></div></main>
+<section><h2>About this build</h2><p>This is the same game code as the Unity project, running in your browser for a quick look. An Xbox-style controller works too. On a phone it is best held sideways: the left stick moves, and dragging the red button aims as it fires.</p></section></div></main>
 <script type="module" src="main.js"></script></body></html>

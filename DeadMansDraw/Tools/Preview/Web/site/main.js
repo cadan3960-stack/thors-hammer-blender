@@ -117,10 +117,10 @@ stick($('move'), (x, y) => { touch.x = x; touch.y = y; });
 // The gun: hold to fire ahead, drag to aim.
 stick($('gun'), (x, y, up) => { const far = Math.hypot(x, y) > .35; touch.rx = far ? x : 0; touch.ry = far ? y : 0; if (playing) G.Act(acts.Fire, !up); });
 document.querySelectorAll('[data-a]').forEach(b => { const a = acts[b.dataset.a], set = d => e => { e.preventDefault(); if (!playing) return; audioOn(); b.classList.toggle('on', d); G.Act(a, d); }; b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); set(true)(e); }); b.addEventListener('pointerup', set(false)); b.addEventListener('pointercancel', set(false)); });
-addEventListener('pointerdown', e => { if (e.pointerType === 'touch') document.body.classList.add('touch'); }, true); if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
+addEventListener('pointerdown', e => { const t = e.pointerType === 'touch'; if (t) document.body.classList.add('touch'); G?.Touch(t); }, true); addEventListener('keydown', () => G?.Touch(false), true); if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
 
 // ---- start and full screen ----
-function start() { audioOn(); playing = true; $('cover').hidden = true; for (const v of voices.values()) if (!v.src) begin(v); canvas.focus({ preventScroll: true }); }
+function start() { audioOn(); playing = true; document.body.classList.add('on'); G.Touch(document.body.classList.contains('touch')); $('cover').hidden = true; for (const v of voices.values()) if (!v.src) begin(v); canvas.focus({ preventScroll: true }); }
 startBtn.addEventListener('click', start);
 const stage = $('stage'), full = $('full'); full.addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else { await stage.requestFullscreen(); await screen.orientation?.lock?.('landscape'); } } catch { if (!document.fullscreenElement) document.body.classList.toggle('wide'); } canvas.focus({ preventScroll: true }); });
 load();
