@@ -49,7 +49,6 @@ namespace DeadMansDraw
                     case Act.Crouch: p |= Stick.y < -.6f; break;
                     case Act.Fire: p |= rt > .4f; break;
                     case Act.Aim: p |= lt > .4f || RStick.sqrMagnitude > 0; break;
-                    case Act.Run: p |= Mathf.Abs(Stick.x) > .85f; break;
                     case Act.Use: p |= dpad.y > .5f; break;
                     case Act.Throw: p |= padOn && Input.GetKey(KeyCode.JoystickButton4); break;
                     case Act.NextWeapon: k |= Input.mouseScrollDelta.y < -.1f; break;

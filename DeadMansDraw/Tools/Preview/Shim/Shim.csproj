@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><LangVersion>9.0</LangVersion><AssemblyName>UnityShim</AssemblyName><RootNamespace>UnityEngine</RootNamespace><NoWarn>CS0660;CS0661;CS0649;CS1591</NoWarn></PropertyGroup>
+</Project>

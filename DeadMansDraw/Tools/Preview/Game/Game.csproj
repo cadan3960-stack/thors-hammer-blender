@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>netstandard2.1</TargetFramework><LangVersion>9.0</LangVersion><AssemblyName>DeadMansDraw</AssemblyName><EnableDefaultCompileItems>false</EnableDefaultCompileItems><NoWarn>CS0649;CS0414</NoWarn></PropertyGroup>
+  <ItemGroup><Compile Include="../../../Assets/DeadMansDraw/Scripts/**/*.cs" Exclude="../../../Assets/DeadMansDraw/Scripts/Editor/**" /><ProjectReference Include="../Shim/Shim.csproj" /></ItemGroup>
+</Project>

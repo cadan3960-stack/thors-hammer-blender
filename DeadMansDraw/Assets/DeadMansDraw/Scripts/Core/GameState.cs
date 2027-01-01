@@ -40,6 +40,7 @@ namespace DeadMansDraw
         public int honor, wanted; public float wantedHeat; public int bountyOnHead;
         public HorseState horse = new HorseState();
         public int duelRating = 1000, duelsWon, duelsLost, bestReactionMs = 9999;
+        public List<ItemStack> tally = new List<ItemStack>(); public int fines;
         public int kills, captures, shotsFired, shotsHit, deaths;
         public float playSeconds, clock = 16.6f; public int day = 1;
         public string weather = "clear"; public float weatherLeft = 90;

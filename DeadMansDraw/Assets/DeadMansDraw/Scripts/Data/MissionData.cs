@@ -12,6 +12,7 @@ namespace DeadMansDraw
         public bool optional;
         public float x;
         public int bonusMoney;
+        [TextArea] public string onBegin;
     }
     [CreateAssetMenu(menuName = "Dead Man's Draw/Mission")]
     public class MissionData : ScriptableObject

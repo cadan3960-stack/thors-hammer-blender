@@ -10,7 +10,7 @@ namespace DeadMansDraw
             var c = Database.Characters[p.id]; var g = new GameObject("NPC " + p.id); g.transform.SetParent(root, false); var n = g.AddComponent<NPCController>(); n.id = p.id; n.who = c; n.displayName = c.displayName; n.team = Team.Civilian; n.hp = n.maxHp = 60; n.home = new Vector2(p.x, p.y); n.range = p.w; n.dialogue = string.IsNullOrEmpty(p.data) ? c.dialogue : p.data; if (n.dialogue == "sit") { n.sitting = true; n.dialogue = c.dialogue; } n.puppet = Puppet.Create(c.sprite, g.transform, p.order != 0 ? p.order : 10); n.puppet.OnFrame = (a, f) => n.Footstep(a, f, .18f); n.Place(n.home, p.flip ? -1 : 1); n.wait = Rng.Range(1, 5f); n.barkCd = Rng.Range(0, 3f); if (c.sprite == "kid") n.body.height = 44;
             n.it = new Interactable { radius = 30, priority = 3, dynamicLabel = () => "Talk to " + n.displayName, enabled = () => !n.dead && n.scare <= 0 && !n.wounded && !string.IsNullOrEmpty(n.dialogue), use = n.Talk }; n.W.AddInteract(n.it); return n;
         }
-        public void Talk() { facing = W.player.body.pos.x > body.pos.x ? 1 : -1; Sync(); DialogueManager.I.Begin(dialogue, this); GameEvents.RaiseProgress("talk", id); }
+        public void Talk() { facing = W.player.body.pos.x > body.pos.x ? 1 : -1; Sync(); DialogueManager.I.Begin(dialogue, this); }
         public void SetTalking(bool on) { talking = on; }
         public override void Removed() { W.interact.Remove(it); }
         public override void HearNoise(Vector2 p) { if (Mathf.Abs(p.x - body.pos.x) < 420 && !dead && !W.level.interior) { scare = Rng.Range(4, 7f); dir = p.x > body.pos.x ? -1 : 1; if (Rng.Chance(.4f) && who.fearBarks != null && who.fearBarks.Length > 0) Say(Rng.Pick(who.fearBarks)); } }
