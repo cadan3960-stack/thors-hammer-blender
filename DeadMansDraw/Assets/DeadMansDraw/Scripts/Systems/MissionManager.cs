@@ -47,7 +47,7 @@ namespace DeadMansDraw
         public static void Refresh() { foreach (var p in S.missions.ToArray()) if (!p.done && !p.failed) Recount(Database.Missions[p.id], p); }
         static void On(string kind, string id, int n)
         {
-            if (S == null) return; if (kind == "kill" && id.StartsWith("q_")) { ItemStack t = null; foreach (var x in S.tally) if (x.id == id) t = x; if (t == null) S.tally.Add(t = new ItemStack { id = id }); t.count += n; }
+            if (S == null) return; if (kind == "event" && !S.Has("e:" + id)) S.flags.Add("e:" + id); if (kind == "kill" && id.StartsWith("q_")) { ItemStack t = null; foreach (var x in S.tally) if (x.id == id) t = x; if (t == null) S.tally.Add(t = new ItemStack { id = id }); t.count += n; }
             foreach (var d in Database.Missions.Values) if (d.hidden && d.giver == kind + ":" + id && Available(d.id)) Start_(d.id);
             foreach (var p in S.missions.ToArray())
             {

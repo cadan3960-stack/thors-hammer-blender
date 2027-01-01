@@ -24,8 +24,9 @@ class Bot
             if (S.deaths != deaths) { deaths = S.deaths; Say("DIED. " + F(G, "deathWhy") + " boss=" + (G.bosses.active == null ? "-" : G.bosses.active.title + " " + (int)G.bosses.active.hp + "/" + (int)G.bosses.active.maxHp) + " heals=" + Heals); nav = null; }
             foreach (var m in S.missions) if (m.done && doneSeen.Add(m.id)) Say("MISSION DONE " + m.id);
             var cur = MissionManager.Current; string st = (cur?.id ?? "-") + ":" + (cur?.stage ?? 0); if (st != stage) { stage = st; stuckT = 0; var o = MissionManager.CurrentObjective; Say("-> " + st + " " + (o?.text ?? "")); } else if (G.mode == GameMode.Playing) stuckT += Program.Dt;
-            if (stuckT > 240) { Say("STUCK on " + stage + " at x=" + (int)P.body.pos.x + " y=" + (int)P.body.pos.y + " goal=" + goalNote + " dlg=" + DialogueManager.I.Active + " busy=" + G.Busy + " combat=" + W.InCombat + " near=" + (W.Nearest()?.label ?? "-") + " path=" + (path == null ? "null" : pi + "/" + path.Count + (pi < path.Count ? " " + path[pi].k + path[pi].from + path[pi].to : "")) + " actors=" + string.Join(",", W.actors.Where(a => a != P).Select(a => a.displayName + "@" + (int)a.body.pos.x + (a.dead ? "x" : "") + (a is EnemyActor e ? e.mind.ToString()[..3] : "")))); break; }
+            if (stuckT > (mainOnly ? 240 : 600)) { Say("STUCK on " + stage + " at x=" + (int)P.body.pos.x + " y=" + (int)P.body.pos.y + " goal=" + goalNote + " dlg=" + DialogueManager.I.Active + " busy=" + G.Busy + " top=" + (UIManager.I.Top?.GetType().Name ?? "-") + " duel=" + G.duel.phase + " screenT=" + screenT + " combat=" + W.InCombat + " near=" + (W.Nearest()?.label ?? "-") + " path=" + (path == null ? "null" : pi + "/" + path.Count + (pi < path.Count ? " " + path[pi].k + path[pi].from + path[pi].to : "")) + " actors=" + string.Join(",", W.actors.Where(a => a != P).Select(a => a.displayName + "@" + (int)a.body.pos.x + (a.dead ? "x" : "") + (a is EnemyActor e ? e.mind.ToString()[..3] : "")))); break; }
             if (S.Has("ledger_burned") && G.mode == GameMode.Playing && doneSeen.Contains("balance")) { ended = true; if (mainOnly) break; }
+            if (S.wanted > wantedWas) Say("WANTED " + S.wanted + " flags: bounty $" + S.bountyOnHead + " foe=" + (foe?.displayName ?? "-") + " combat=" + W.InCombat + " wounded near=" + string.Join(",", W.actors.Where(a => a is NPCController && F(a, "wounded") is true).Select(a => a.displayName))); wantedWas = S.wanted;
             hold.Clear(); GameInput.UsingInjectedAim = false; Think(ref sideNow); Apply(); G.Step(Program.Dt); Host.Frame(Program.Dt); frame++;
             if (ended && sideNow == "finished") break; if (UnityEngine.Debug.Errors > 0 && errSeen != UnityEngine.Debug.Errors) { errSeen = UnityEngine.Debug.Errors; Say("ERROR " + UnityEngine.Debug.ErrorLog.Last()); }
         }
@@ -33,7 +34,7 @@ class Bot
         Console.WriteLine($"\n=== {(ended ? "STORY FINISHED" : "STORY NOT FINISHED")} in {T / 60:0.0} game minutes ({clock.Elapsed.TotalSeconds:0}s real), day {S.day}\nmissions {done.Count}/{Database.Missions.Count}; missing: {string.Join(" ", miss)}\ndeaths {S.deaths}, kills {S.kills}, captures {S.captures}, shots {S.shotsFired} hit {S.shotsHit}, duels {S.duelsWon}-{S.duelsLost} (rating {S.duelRating}, best {S.bestReactionMs} ms), level {S.xpLevel}, money {S.money}, honour {S.honor}\nflags {string.Join(" ", S.flags.Where(f => !f.StartsWith("i:") && !f.StartsWith("e:") && !f.StartsWith("done_")))}\nerrors {UnityEngine.Debug.Errors} script {ScriptRunner.Errors.Count} dialogue {DialogueManager.Errors.Count}\nassists: {(assists.Count == 0 ? "none" : string.Join("; ", assists.GroupBy(x => x).Select(g => g.Key + " x" + g.Count())))}");
         bool ok = ended && UnityEngine.Debug.Errors == 0 && ScriptRunner.Errors.Count == 0 && (mainOnly || miss.Count == 0); Console.WriteLine(ok ? "PLAYTHROUGH OK" : "PLAYTHROUGH INCOMPLETE"); return ok ? 0 : 1;
     }
-    readonly HashSet<string> doneSeen = new(); int errSeen;
+    readonly HashSet<string> doneSeen = new(); int errSeen, wantedWas;
     void Apply() { foreach (Act a in Enum.GetValues(typeof(Act))) GameInput.Inject(a, hold.Contains(a)); last.Clear(); foreach (var a in hold) last.Add(a); }
 
     // ------------------------------------------------------------ deciding
@@ -47,12 +48,12 @@ class Bot
     }
     void Pick(ref string side)
     {
-        if (job != null && frame % 30 != 0) return; want.Clear(); string m = S.missions.FirstOrDefault(x => !x.done && !x.failed && Database.Missions[x.id].type == MissionType.Story)?.id;
+        if (job != null && T - pickT < .4f) return; pickT = T; want.Clear(); string m = S.missions.FirstOrDefault(x => !x.done && !x.failed && Database.Missions[x.id].type == MissionType.Story)?.id;
         if (!mainOnly) foreach (var id in Side) { var p = S.Mission(id); if (p != null && p.done || skipped.Contains(id)) continue; if (p == null && !ScriptRunner.Check(Database.Missions[id].requires)) continue; if (id == "maps" && p != null && p.stage == 0 && S.Mission("mercy")?.done != true) continue; if (id == "proper_tool" && S.money < 90) continue; if (id == "legs" && S.money < 150 && !S.horse.owned) continue; if (id == "quick_list" && p != null && (S.money < 60 || S.Mission("cards")?.done != true)) continue; if (id == "flats" && S.money < 40) continue; if (id == "paper" && S.xpLevel < 3) continue; m = id; break; }
-        if (!mainOnly && side == null && S.Has("beat_undertaker") && Database.Missions["stones"] != null && S.Mission("stones")?.done != true) m = "stones"; if (m == null) { side = "finished"; return; } if (side != m) { side = m; Say("* working on " + m); giveT = T; }
+        if (!mainOnly && m == null && S.Mission("stones")?.done != true) m = "stones"; if (m == null) { side = "finished"; return; } if (side != m) { side = m; Say("* working on " + m); giveT = T; }
         var mp = S.Mission(m); if (mp != null && !mp.done && !Database.Missions[m].hidden) S.tracked = m; job = m; if (T - giveT > 1500) { Say("GAVE UP on " + m); skipped.Add(m); }
     }
-    string job, goalNote = ""; float giveT; readonly HashSet<string> skipped = new();
+    float pickT; string job, goalNote = ""; float giveT; readonly HashSet<string> skipped = new();
     void Work()
     {
         if (job == null) return;
@@ -170,14 +171,17 @@ class Bot
     void Talk()
     {
         var d = DialogueManager.I; if (d.choices.Count == 0) { if (frame % 6 == 0) Tap(Act.Accept); return; } if (frame % 10 != 0) return; if (d.Typing && d.text != "") { Tap(Act.Accept); return; } var tg = (List<string>)F(d, "targets"); var lines = (string[])F(d, "lines"); string id = (string)F(d, "id"); int best = 0; float bs = -1e9f;
-        for (int i = 0; i < tg.Count; i++) { float s = -3 * used.GetValueOrDefault(id + "|" + d.choices[i]) - i * .1f; int k = Array.IndexOf(lines, ":" + tg[i]); if (k >= 0) for (int j = k + 1; j < lines.Length && !lines[j].StartsWith(":"); j++) if (lines[j].StartsWith("!") && want.Any(w => lines[j].Substring(1).StartsWith(w))) s += 1000; if (tg[i] == "ride" && want.Contains("race")) s += 500; if (tg[i] == "end") s += 0.5f; if (id == "after_widow") s = tg[i] == (mainOnly ? "spare" : "truth") ? 5 : 0; if (s > bs) { bs = s; best = i; } }
-        string key = id + "|" + d.choices[best]; used[key] = used.GetValueOrDefault(key) + 1; d.Choose(best);
+        for (int i = 0; i < tg.Count; i++) { float s = -3 * used.GetValueOrDefault(id + "|" + d.choices[i]) - i * .1f; int far = Steps(lines, tg[i]); if (far < 9) s += 1000 - far * 100; if (tg[i] == "ride" && want.Contains("race")) s += 500; if (tg[i] == "end") s += 0.5f; if (id == "after_widow") s = tg[i] == (mainOnly ? "spare" : "truth") ? 5 : 0; if (s > bs) { bs = s; best = i; } }
+        if (Environment.GetEnvironmentVariable("TALK") != null) Say("talk " + id + " want=" + string.Join("/", want) + " -> " + d.choices[best] + "   of " + string.Join("|", d.choices) + " score " + bs);
+        string key = id + "|" + d.choices[best]; used[key] = used.GetValueOrDefault(key) + 1; if (bs >= 500 && Steps(lines, tg[best]) == 0) want.Clear(); d.Choose(best);
     }
     void Duel()
     {
         var d = G.duel; if (d.phase != DuelPhase.Draw) { sawSignal = false; if (d.phase == DuelPhase.End && frame % 30 == 0) Tap(Act.Fire); return; } if (!sawSignal) { sawSignal = true; duelPressAt = .19f + (float)R.NextDouble() * .09f; aimErr = ((float)R.NextDouble() - .5f) * .16f; } if (!d.playerDrawn) { if (d.clock >= duelPressAt) Tap(Act.Fire); } else if (!d.playerFired && d.Sight01 >= .5f + aimErr) Tap(Act.Fire); else if (d.playerFired && frame % 12 == 0) Tap(Act.Fire);
     }
     float aimErr;
+    /// <summary>How many labels away a wanted command is, following jumps and choices.</summary>
+    int Steps(string[] lines, string label) { var q = new Queue<(string, int)>(); var seen = new HashSet<string>(); q.Enqueue((label, 0)); while (q.Count > 0) { var (l, n) = q.Dequeue(); if (!seen.Add(l)) continue; int k = Array.IndexOf(lines, ":" + l); if (k < 0) continue; for (int j = k + 1; j < lines.Length; j++) { var x = lines[j]; if (x.StartsWith("!") && want.Any(w => x.Substring(1).StartsWith(w))) return n; if (x.StartsWith("->")) { q.Enqueue((x.Substring(2).Trim(), n + 1)); break; } if (x.StartsWith("*")) q.Enqueue((x.Substring(x.LastIndexOf("->") + 2).Trim(), n + 1)); } } return 9; }
     void Race() { if (!G.race.Running) return; Hold(Act.Right); var h = W.horse; if (h == null) return; if (!P.mounted) { UseAt(h.body.pos, "ride"); return; } foreach (var b in W.col.boxes) if (!b.cover && b.r.xMin > h.body.pos.x && b.r.xMin - h.body.pos.x < h.body.vel.x * .22f + 12) Tap(Act.Jump); if (h.Stamina > 35) Hold(Act.Dodge); }
     void Range() { var t = W.actors.OfType<TargetActor>().Where(x => !x.untargetable && !x.expired).OrderBy(x => Mathf.Abs(x.body.pos.x - P.body.pos.x)).FirstOrDefault(); if (P.combat.Gun_.loaded == 0) { if (frame % 10 == 0) Tap(Act.Reload); return; } if (t == null) return; if (foe != t) { foe = t; react = T + .2f; } if (T > react) Shoot(t); }
     void Screen()

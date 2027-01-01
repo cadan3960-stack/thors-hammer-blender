@@ -19,6 +19,7 @@ namespace DeadMansDraw
             Common(dt); t += dt; barkCd -= dt; scare -= dt; float want = 0; var pl = W.player.body.pos; float dx = pl.x - body.pos.x; if (wounded) { puppet.Play("cower", 1.5f); body.vel.x = 0; Physics(dt); puppet.Tick(dt); it.pos = body.pos; return; }
             if (talking) { facing = dx > 0 ? 1 : -1; puppet.Play("talk", 3.4f); } else if (scare > 0) { if (scare > 2.2f) { want = dir * 120; facing = dir; puppet.Play("run", 10); if (body.blocked) scare = 2; } else puppet.Play("cower", 2); } else if (sitting) puppet.Play("sit", 1.4f);
             else if (Mathf.Abs(dx) < 46 && Mathf.Abs(pl.y - body.pos.y) < 40 && !(range > 40 && W.DoorAt(body.pos.x))) { facing = dx > 0 ? 1 : -1; puppet.Play("idle", 5); if (barkCd <= 0) { barkCd = Rng.Range(14, 26f); Greet(); } }
+            else if (Mathf.Abs(home.x - body.pos.x) > range + 20) { dir = home.x > body.pos.x ? 1 : -1; facing = dir; want = dir * 52; puppet.Play("walk", 8); }
             else if (range > 10) { wait -= range > 40 && W.DoorAt(body.pos.x) ? dt * 5 : dt; if (wait > 0) puppet.Play("idle", 5); else { float tx = home.x + dir * range; if (Mathf.Abs(tx - body.pos.x) < 6 || body.blocked) { dir = -dir; wait = Rng.Range(2, 8f); } else { dir = tx > body.pos.x ? 1 : -1; facing = dir; want = dir * 34; puppet.Play("walk", 6.4f); if (Rng.Chance(dt * .06f)) wait = Rng.Range(1.5f, 5f); } } }
             else puppet.Play("idle", 5); body.vel.x = Mathf.MoveTowards(body.vel.x, want, 700 * dt); Physics(dt); puppet.Tick(dt); it.pos = body.pos;
         }

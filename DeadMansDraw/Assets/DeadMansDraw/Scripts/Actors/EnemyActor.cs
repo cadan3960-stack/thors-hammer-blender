@@ -89,7 +89,7 @@ namespace DeadMansDraw
         {
             base.Die(h); crouching = false; aimT = -1; burstLeft = 0; mind = Mind.Scripted; AudioManager.I.PlayAt("die", body.pos, .6f); body.vel += new Vector2(Mathf.Sign(h.dir.x) * 60, 60); W.MarkCleared(key, bountyId != null || isBoss || HasTag("story")); if (h.source == P || h.kind == "explosion" || h.kind == "fall")
             {
-                State.kills++; ProgressionManager.AddXp(data.xp); GameEvents.RaiseProgress("kill", data.id); CountTags(); if (team == Team.Law) ReputationManager.Crime("killing a lawman", 3, body.pos, true); int m = Rng.Range(data.moneyMin, data.moneyMax + 1); if (m > 0) W.DropItem("money", m, Center); if (Rng.Chance(.55f)) W.DropItem(Database.Weapons[gun.id].ammo, Rng.Range(2, 6), Center); if (!string.IsNullOrEmpty(data.lootItem) && Rng.Chance(data.lootChance)) W.DropItem(data.lootItem, 1, Center); if (bountyId != null) BountyManager.Killed(bountyId); if (h.head) GameEvents.RaiseProgress("event", "headshot");
+                State.kills++; ProgressionManager.AddXp(data.xp); GameEvents.RaiseProgress("kill", data.id); CountTags(); if (data.id == "deputy_law") ReputationManager.Crime("killing a lawman", 3, body.pos, true); int m = Rng.Range(data.moneyMin, data.moneyMax + 1); if (m > 0) W.DropItem("money", m, Center); if (Rng.Chance(.55f)) W.DropItem(Database.Weapons[gun.id].ammo, Rng.Range(2, 6), Center); if (!string.IsNullOrEmpty(data.lootItem) && Rng.Chance(data.lootChance)) W.DropItem(data.lootItem, 1, Center); if (bountyId != null) BountyManager.Killed(bountyId); if (h.head) GameEvents.RaiseProgress("event", "headshot");
             }
         }
         public override void DrawFx(QuadBatch w, QuadBatch g, Sprite white)
