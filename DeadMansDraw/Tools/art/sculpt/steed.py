@@ -6,8 +6,10 @@ def horse(coat,P,saddle=True):
     c0,c1,c2,mk=COATS[coat]; m=Model(); hd_=M(c0,'hide',.16,.20,light=1.75,contrast=1.25); dk=M(c2,'hide',.14,.1); mn=M(c1,'hair',.35,.3,light=2.0); hf=M('#2c242a','metal',.05,.35,light=2); wt=M('#ece2d0','hide',.1,light=1.15); nz=M('#4a3232' if mk!='none' else '#a87a6a','skin',.03)
     bob=P.get('bob',0); pt=D(P.get('pitch',0)); nk=D(P.get('neck',0)); t=P.get('tail',0); cb,sb=math.cos(pt),math.sin(pt); RB=rotb(pt); ZA=A_((0,0,1.))
     B=lambda x,y,z=0:A_((x*cb-(y-36)*sb,36+bob+x*sb+(y-36)*cb,z))
+    bg=[0]
     def leg(root,f,z,hind):
         h=B(*root); tg=(f[0]+root[0]-(2 if hind else 0),f[1]+3.4); kn,ft=_h.ik((h[0],h[1]),tg,17,16.4,-1 if hind else 1); K=A_((*kn,z*.95)); F_=A_((*ft,z*.95)); H=A_((h[0],h[1],z*.8)); m.part()
+        if z>0: m.grp=bg[0]
         if hind: m.ball(H+A_((-1,2,0)),(8.2,9.4,4.9),hd_,RB); m.limb(H+A_((0,-2,0)),K,6.4,2.9,hd_,blend=2.5); m.ball(K+A_((-.8,.3,0)),(2.7,3.2,2.3),hd_,blend=1)
         else: m.ball(H+A_((0,1.5,0)),(6.2,8.6,4.4),hd_,RB); m.limb(H+A_((0,-1,0)),K,4.9,2.7,hd_,blend=2); m.ball(K+A_((.5,0,0)),(2.6,3.0,2.4),hd_,blend=.8)
         d=nrm(F_-K); m.limb(K,F_-d*2,2.25,1.65,hd_ if mk in('paint','none') else dk,blend=1.2); m.limb(K-A_((1.1,0,0)),F_-d*2-A_((1.0,0,0)),.9,.7,dk,blend=.4); m.ball(F_-d*1.6,(2.2,2.0,2.1),dk if mk!='blaze' else wt,blend=.7); a=D(f[2] if len(f)>2 else 0); fx=A_((math.cos(a),math.sin(a),0)); e=F_+fx*2.0+A_((0,-1.7,0)); m.limb(F_-d*1,e,1.75,1.9,dk if mk!='blaze' else wt,blend=.5); m.part(); m.rod(e+A_((0,.6,0))-fx*.2,e+fx*.9+A_((0,-2.0,0)),2.3,3.0,hf,x=(1,0,0),ro=.4); m.cloth(F_-d*2.5-A_((1.4,0,0)),F_+A_((-2.6,-2.4,0)),mn,(1,0,0),(.8,1),(1.3,1.1),solid=1,amp=.3,n=5)
@@ -16,13 +18,13 @@ def horse(coat,P,saddle=True):
     m.part(); r0=B(-25,45); pts=[r0,r0+A_((-5-t*.3,-2,0)),r0+A_((-9-t*.9,-13+t*.5,0)),r0+A_((-9.5-t*1.5,-27+t*1.3,0))]
     for k in range(7): o=A_((math.sin(k*2.1)*1.5,math.cos(k*1.7)*1.2,(k-3)*.55)); m.part() if k%2 else None; [m.limb(p+o*(i*.45),q+o*((i+1)*.5)+A_((0,-(k%3)*(i==2)*2.2,0)),(1.6,2.0,2.2)[i],(2.0,2.2,.4)[i],mn,blend=.4) for i,(p,q) in enumerate(zip(pts,pts[1:]))]
     # body: barrel, ribs, croup, chest, withers, belly
-    m.part(); m.ball(B(-1,38.5),(21.5,10.6,8.8),hd_,RB); m.ball(B(-16,40),(11.5,10.8,8.2),hd_,RB,blend=3); m.ball(B(13.5,39),(10.5,11.6,7.9),hd_,RB,blend=3); m.ball(B(9,47),(8,4,4),hd_,RB,blend=3); m.ball(B(19.5,36),(5.2,7.5,6.4),hd_,RB,blend=2); m.ball(B(-2,31),(14,4.5,6.6),hd_,RB,blend=3); m.ball(B(-12,31,7.5),(5,4,3),hd_,RB,op=1,blend=3)
+    bg[0]=m.part(); m.ball(B(-1,38.5),(21.5,10.6,8.8),hd_,RB); m.ball(B(-16,40),(11.5,10.8,8.2),hd_,RB,blend=3); m.ball(B(13.5,39),(10.5,11.6,7.9),hd_,RB,blend=3); m.ball(B(9,47),(8,4,4),hd_,RB,blend=3); m.ball(B(19.5,36),(5.2,7.5,6.4),hd_,RB,blend=2); m.ball(B(-2,31),(14,4.5,6.6),hd_,RB,blend=3); m.ball(B(-12,31,7.5),(5,4,3),hd_,RB,op=1,blend=3)
     # neck and head
-    nb=B(15,43); A=.95+nk; ne=nb+A_((18*math.cos(A),22.5*math.sin(A),0)); nd=nrm(ne-nb); nn=A_((-nd[1],nd[0],0)); m.part()
+    nb=B(15,43); A=.95+nk; ne=nb+A_((18*math.cos(A),22.5*math.sin(A),0)); nd=nrm(ne-nb); nn=A_((-nd[1],nd[0],0))
     for q,(r,zr) in zip(np.linspace(0,1,6),((10.2,6.4),(9.2,5.6),(8.0,4.9),(6.9,4.3),(6.0,3.9),(5.4,3.6))): m.ball(nb+(ne-nb)*q-nn*(1-q)*2.6,(r,6.4,zr),hd_,(nn,-nd,ZA),blend=3.2)
-    h=-.62+nk*.6; hf_=A_((math.cos(h),math.sin(h),0)); hu=A_((-math.sin(h),math.cos(h),0)); HB=(hf_,hu,ZA); q=lambda a,b,c=0:ne+hf_*a+hu*b+ZA*c; m.part()
+    h=-.62+nk*.6; hf_=A_((math.cos(h),math.sin(h),0)); hu=A_((-math.sin(h),math.cos(h),0)); HB=(hf_,hu,ZA); q=lambda a,b,c=0:ne+(hf_*a+hu*b+ZA*c)*1.10
     m.ball(q(1.5,.2),(6.6,6.0,4.0),hd_,HB,blend=2); m.ball(q(2.4,-2.6,0),(5.0,4.6,4.0),hd_,HB,blend=1.5); m.limb(q(3,1),q(14.5,-.9),4.0,2.9,hd_,blend=1.6); m.ball(q(16.3,-1.5),(3.3,3.0,2.7),hd_,HB,blend=1.2); m.ball(q(15.4,-3.9),(2.5,1.4,1.9),hd_,HB,blend=.6); m.part(); m.ball(q(17.3,-1.7),(2.5,2.8,2.5),nz,HB,blend=.3); m.ball(q(18.0,-.5,1.9),(.9,.75,.6),INK,HB,op=2,on=nz); m.limb(q(14.6,-3.3,1.6),q(18.4,-3.1,1.3),.3,.3,INK,op=2)
-    for z in(-1,1): m.limb(q(5,2.3,z*3.0),q(3.0,2.2,z*3.5),1.0,.9,hd_,blend=.5); m.ball(q(4.3,1.6,z*3.35),(1.15,1.0,.7),INK,HB); m.ball(q(4.7,2.0,z*4.0),.3,WHITE); m.part(); eb=q(-2.6,4.6,z*2.1); m.limb(eb,eb+hu*5.4-hf_*1.2+ZA*z*.8,1.5,.35,hd_,blend=.6); m.limb(eb+hu*1.4+ZA*z*.9,eb+hu*3.8-hf_*.8+ZA*z*1.2,.55,.2,dk)
+    for z in(-1,1): m.limb(q(5,2.3,z*3.0),q(3.0,2.2,z*3.5),1.0,.9,hd_,blend=.5); m.ball(q(4.3,1.5,z*3.3),(1.65,1.35,1.2),INK,HB); m.limb(q(2.7,2.7,z*3.9),q(5.7,2.4,z*3.9),.45,.4,hd_,blend=.2); m.ball(q(4.9,1.9,z*4.25),(.32,.28,.3),WHITE); m.part(); eb=q(-2.6,4.6,z*2.1); m.limb(eb,eb+hu*6.4-hf_*1.2+ZA*z*.8,1.75,.4,hd_,blend=.6); m.limb(eb+hu*1.4+ZA*z*.9,eb+hu*3.8-hf_*.8+ZA*z*1.2,.55,.2,dk)
     if mk=='blaze': m.limb(q(3,4.6),q(15.5,1.6),1.5,1.0,wt,op=2,on=hd_)
     if mk=='star': m.ball(q(4,4.4),(1.5,1.4,1.6),wt,op=2,on=hd_)
     if mk=='paint': [m.ball(B(x,y,z),r,wt,op=2,on=hd_) for x,y,z,r in((-4,42,8,(7,5,5)),(14,34,7,(5,7,4)),(-20,36,7,(4,6,4)),(6,31,7,(6,3,4)))]; m.limb(q(3,4.6),q(15.5,1.6),1.9,1.5,wt,op=2,on=hd_)

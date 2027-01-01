@@ -64,11 +64,11 @@ def head(m,L,c,F,P):
     m.part()
     for z in(-1,1):
         if 'patch' in X and z>0: continue
-        e=q(2.95,.62,z*1.72); m.ball(e,1.26,GLOW if 'glow' in X else WHITE,B)
+        WH=M('#a8927e','none',0,0,0,dark=.6,light=1.1,contrast=.6) if P.get('small') else WHITE; e=q(2.95,.62,z*1.72); m.ball(e,1.26,GLOW if 'glow' in X else WH,B)
         if P['blink']: m.ball(e+f*.05,1.34,sk,B)
         else:
             ir=GLOW if 'glow' in X else M(L['eye'],'none',0,.2,0,dark=.5,contrast=.7); g=f*.98; lk=nrm(f+s*.10+u*-.02)
-            m.ball(e+lk*1.08,(.5,.68,.68),ir,(lk,u,np.cross(lk,u)),op=2,on=WHITE)
+            m.ball(e+lk*1.08,(.5,.68,.68),ir,(lk,u,np.cross(lk,u)),op=2,on=WH)
             if 'glow' not in X: m.ball(e+lk*1.22,(.34,.34,.34),INK,(lk,u,np.cross(lk,u)),op=2,on=ir)
             nar=.10+P['mood']*.25+(0 if fem else .18)
             m.ball(e+f*.02+u*.02,1.38,sk,B); m.box(e+f*.9+u*(.0-P['mood']*.05),(1.1,.78-nar*.5,1.5),sk,(nrm(f),u,s),op=1,ro=.1)  # lids: a shell with a slit
@@ -183,8 +183,8 @@ def hand(m,w,d,bend,F,mat,pose='relax',k=1.0):
         m.limb(p0,p1,.45*k,.42*k,mat,blend=.18); m.limb(p1,p2,.42*k,.34*k,mat,blend=.1)
     th=q(.9,.35,-1.25); m.limb(th,th+(d*.9+b*(.35+c*.4)-t*.35)*1.35*k,.5*k,.38*k,mat,blend=.25)
 def arm(m,L,sh,e,w,sl,F,gl,near,pose='relax',bend=None,B=1.0):
-    f,u,s=F; X=L['extra']; r=3.0*(.5+.5*B)*(.86 if L['fem'] else 1); m.part()
-    m.ball(sh,(r*1.12,r*1.08,r*1.06),sl,(f,u,s)); m.limb(sh,e,r*.98,r*.84,sl,blend=.9); m.limb(e,w-nrm(w-e)*.4,r*.86,r*.72,sl,blend=.5)
+    f,u,s=F; X=L['extra']; r=2.62*(.5+.5*B)*(.86 if L['fem'] else 1); m.part()
+    m.ball(sh,(r*1.12,r*1.08,r*1.06),sl,(f,u,s)); m.limb(sh,e,r*1.02,r*.86,sl,blend=.9); m.limb(e,w-nrm(w-e)*.4,r*.88,r*.70,sl,blend=.5)
     d=nrm(w-e); b0=basis(d,f)
     for k in range(3): c=e+d*(k*1.3-1.0); m.arc(c,r*.86,.2,1.3,sl,(np.cross(d,b0[2]),b0[2],d) if near else (b0[2],b0[0],d),blend=.3)    # sleeve creases at the elbow
     if L['coat'] in('duster','tail','jacket'):
@@ -211,7 +211,7 @@ def figure(look,pose,anim=''):
     L=dict(DEF);L.update(look);P=dict(P0);P.update(pose); m=Model(); B=L['bulk']; X=L['extra']; le=D(P['lean']); H=A_((P['hip'][0],P['hip'][1],0.)); lie=abs(P['lean'])>70
     F=frame(L['yaw'] if not lie else 20,le); f,u,s=F; fl=frame(30); sw1,sw2=P['swing']; fem=L['fem']; br=P['breath']; coat=L['coat']; G=(.5+.5*B)
     T=lambda x,y,z=0:H+f*x+u*(y+br*y/20)+s*z
-    shirt=M(L['shirt'],L['shirtx'],.2); vest=M(L['vest'],'cloth',.16,.05); cm=M(L['coatc'],'leather' if 'hide' in X else 'cloth',.42,.16 if 'hide' in X else .03,light=1.5,ck=.34); lin=cloth(L['lining'],contrast=.9); sw=8.3*(.9 if fem else 1)*G; cyc=anim in('walk','run','cwalk')
+    shirt=M(L['shirt'],L['shirtx'],.2); vest=M(L['vest'],'cloth',.16,.05); cm=M(L['coatc'],'leather' if 'hide' in X else 'cloth',.46,.16 if 'hide' in X else .03,light=1.32,ck=.34,wk=.16); lin=cloth(L['lining'],contrast=.9); sw=8.3*(.9 if fem else 1)*G; cyc=anim in('walk','run','cwalk')
     # ---- legs
     nf,ff_=(P['ff'],P['bf']) if (cyc or not P['swap']) else (P['bf'],P['ff']); na,fa_=(P['ffa'],P['bfa']) if (cyc or not P['swap']) else (P['bfa'],P['ffa'])
     if coat!='dress':
@@ -260,16 +260,18 @@ def figure(look,pose,anim=''):
         m.cloth(T(4.7*G,20.8),T(6.5*G,13.0),nk,s,(5.2,1.8),(.6,.5),mid=f*1.2,th=.4,amp=.6,n=7,ph=.7,solid=1,blend=1.0)
         m.limb(T(4.9,20.4,-3.2),T(6.5,17.0,0),.3,.2,nk,op=1,blend=.5); m.limb(T(4.9,20.4,3.2),T(6.5,17.4,0),.3,.2,nk,op=1,blend=.5)
         for j,z in enumerate((.9,-.5)):
-            k=T(-4.3*G,20.8,z); m.ball(k,1.1,nk,F,blend=.4); m.cloth(k,k-f*(3.3-sw2*.18)+A_((0,-4.2-j*1.3-sw2*.28,0))+s*z,nk,s,(.8,.5),(1.35,.35),th=.3,amp=.35,n=4,solid=1,blend=.3)
+            k=T(-4.3*G,20.8,z); m.ball(k,1.1,nk,F,blend=.4); m.cloth(k,(k-f*(3.3-sw2*.18)+A_((0,-4.2-j*1.3-sw2*.28,0)) if not lie else k+s*(3+j)+u*(2.5-j))+s*z,nk,s,(.8,.5),(1.35,.35),th=.3,amp=.35,n=4,solid=1,blend=.3)
     # ---- coat
     swing=lambda x,y,k:A_((H[0]+x+k,y,0.))
     if coat in('duster','tail','jacket'):
         m.part(); m.cloth(T(-.5,20.2),T(-.3,1.2),cm,f,(4.3*G,sw*.86),(5.6*G*belly,6.9*G*belly),mid=u*0,th=.55,amp=.38,n=9,ph=.5,open0=.50,open1=.62)
         m.ball(T(-1.1,18.6),(4.5*G,2.7,sw*.98),cm,F,blend=1.2); m.ball(T(5.2*G,20.2,0),(4.6*G,6.5,2.5),cm,F,op=1,blend=.4) if False else None
         if coat!='jacket':
-            hem=6.3 if coat=='duster' else 9.5; dr=-sw2; lift=max(0,-sw2)*.34; bot=swing(-1.6+sw2*.62,hem+lift+br*.3,0); rag=2.2 if 'rag' in X else .9
-            m.part(); m.cloth(T(-.3,2.6),bot,cm,frame(L['yaw'])[0],(5.5*G,6.8*G),(7.4*G,11.0*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.5,amp=1.25,n=11,ph=.8+sw1*.10,open0=.50,open1=1.02,hem=rag,back=3.4+max(0,-sw2)*.42)
-            m.part(); m.cloth(T(-.3,2.9),bot+A_((0,.6,0)),lin,frame(L['yaw'])[0],(4.8*G,6.1*G),(6.7*G,10.3*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.3,amp=1.25,n=11,ph=.8+sw1*.10,open0=.56,open1=1.06,back=3.3+max(0,-sw2)*.42)
+            hem=6.3 if coat=='duster' else 9.5; dr=-sw2; lift=max(0,-sw2)*.34; bot=swing(-1.6+sw2*.62,hem+lift+br*.3,0)+A_(P.get('wind',(0,0,0)),float); rag=2.2 if 'rag' in X else .9; fs=frame(L['yaw'])[0] if not lie else f
+            if lie: bot=T(-1.2,-17.5)
+            lk=0 if lie else 1
+            m.part(); m.cloth(T(-.3,2.6),bot,cm,fs,(5.5*G,6.8*G),(7.4*G if not lie else 3.4*G,11.0*G if not lie else 8.6*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.5,amp=1.25,n=11,ph=.8+sw1*.10,open0=.50,open1=1.02,hem=rag,back=(3.4+max(0,-sw2)*.42)*lk)
+            m.part(); m.cloth(T(-.3,2.9),bot+(A_((0,.6,0)) if not lie else u*.6+f*.3),lin,fs,(4.8*G,6.1*G),(6.7*G if not lie else 2.9*G,10.3*G if not lie else 8.0*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.3,amp=1.25,n=11,ph=.8+sw1*.10,open0=.56,open1=1.06,back=(3.3+max(0,-sw2)*.42)*lk)
         else: m.part(); m.cloth(T(-.3,2.4),T(-.5+sw1*.1,-3.0),cm,f,(5.6*G*belly,6.9*G*belly),(6.1*G*belly,7.5*G*belly),th=.5,amp=.45,n=9,open0=.62,open1=.85)
         m.part() # lapels and collar
         for z in(-1,1):
@@ -317,13 +319,13 @@ def figure(look,pose,anim=''):
     if P['hatoff']: o=P['hatoff']; hat(m,L,A_((o[0],o[1]+(0 if o[2]<2.5 else 2.5),3.)),frame(24,-o[2]),P)
     else: hat(m,L,hc,HF,P)
     # ---- arms
-    sl=cm if coat in('duster','tail','jacket','dress') else shirt; out=(A_((-.30,0,.95)),A_((.42,0,-.9)))
+    sl=cm if coat in('duster','tail','jacket','dress') else shirt; out=P.get('out') or (A_((-.30,0,.95)),A_((.42,0,-.9)))
     def joints(near):
         z=sw*.96 if near else -sw*.96; sh=T(-.4,17.0,z); a=D(P['fa' if near else 'ba'][0])-le*.3; b=a+D(P['fa' if near else 'ba'][1]); o=out[0 if near else 1]; hang=max(0,-math.sin(a)); k=.34*hang
         e=sh+nrm(A_((math.cos(a),math.sin(a),0))+o*k)*9.6; w=e+nrm(A_((math.cos(b),math.sin(b),0))+o*(k*.35)+(A_((0,0,.30)) if not near else 0))*8.6; return sh,e,w
     hp=P['hands'] or ('relax','relax'); far=joints(False); near=joints(True)
     if coat=='poncho': 
-        for i,j in((0,near),(1,far)): d=nrm(j[2]-j[1]); m.part(); hand(m,j[2],d,f,F,leather(L['glove']) if L['glove'] else skinm(L['skin'])) if P['arms'] or i else None; m.limb(j[1],j[2],2.1,1.7,shirt) if P['arms'] or i else None
+        for i,j in((0,near),(1,far)): d=nrm(j[2]-j[1]); m.part(); hand(m,j[2],d,f,F,leather(L['glove']) if L['glove'] else skinm(L['skin'])) if P['arms'] or i else None; (m.limb(j[0]-A_((0,1.5,0)),j[1],2.7,2.3,shirt,blend=.6),m.limb(j[1],j[2],2.3,1.8,shirt,blend=.6)) if P['arms'] or i else None
     else:
         if P['arms']: arm(m,L,*far,sl,F,None,False,hp[1],B=B); arm(m,L,*near,sl,F,None,True,hp[0],B=B)
         else: m.part(); m.ball(near[0],(2.9*G,2.9*G,2.6*G),sl,F); m.ball(far[0],(2.9*G,2.9*G,2.6*G),sl,F)
@@ -333,7 +335,7 @@ def figure(look,pose,anim=''):
     m.L=L; m.near,m.far=near,far; m.hc=hc; m.HF=HF; return m
 def sprite(look,pose,anim='',w=150,h=112,ox=78,oy=22,**k):
     """Returns (image, pivot_px) with the pivot at the character's feet."""
-    L=dict(DEF);L.update(look); sc=L['h']; m=figure(look,pose,anim); pp=SC.PPU*sc; im=bake(m,w,h,ox,oy,ppu=pp,rim=L['rim'],**k); return im,(ox*pp,oy*pp)
+    L=dict(DEF);L.update(look); sc=L['h']; m=figure(look,dict(pose,small=True),anim); pp=SC.PPU*sc; im=bake(m,w,h,ox,oy,ppu=pp,rim=L['rim'],**k); return im,(ox*pp,oy*pp)
 
 FACE=dict(l=(.50,.22,.84),amb=.30,key=.66,fill=.10,shadow=.55)
 def bust(look,pose=None,w=32,h=32,ppu=4,dy=17,**k):

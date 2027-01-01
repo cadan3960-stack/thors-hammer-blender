@@ -272,7 +272,7 @@ def grass(n):
 @prop('pine0','pine1','pine2')
 def pine(n,snow=0,ht=None):
     v=int(n[-1]); H=ht or (104,142,186)[v]; m=Model(); R=R_(v+2); bk=M('#4e3526','wood',.5); lf=[M(c,'leaf',.5,0,var=.22,cool=(20,24,58)) for c in('#2f5f46','#3c7450','#265040')]; sn=M('#dfe9f2','none',0,light=1.1); m.limb((0,0,0),(0,H*.9,0),H*.024,.8,bk); [m.limb((0,3,0),(s*5,0,3),2,1,bk,blend=1) for s in(-1,1)]
-    n_=int(H/8.5)
+    n_=max(4,int(H/8.5))
     for i in range(n_):
         t=i/(n_-1); y=H*.15+t*H*.80; L=(H*.25*(1-t)**.8+2.2); nb=max(5,int(11*(1-t*.5))); off=R.rand()*6
         for k in range(nb):

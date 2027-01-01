@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 import rig as _rig
 BLK='#26202c'; DK='#332b38'
 LOOKS={
-'rook':dict(hatc='#2a2330',coatc='#332b3c',lining='#2a1218',vest='#383038',shirt='#a89880',pants='#48302a',band='#8a5a2c',neck='#c4161c',beard='stache_beard',beardc='#2c1d1a',hair='#2c1d1a',glove='#6b4430',boots='#4a2a1c',extra=('notch','spurs','rag'),brim=13.5,h=1.02),
+'rook':dict(hatc='#2a2330',coatc='#27202f',lining='#3a141c',vest='#3a3038',shirt='#a89880',pants='#48302a',band='#8a5a2c',neck='#c4161c',beard='stache_beard',beardc='#2c1d1a',hair='#2c1d1a',glove='#6b4430',boots='#4a2a1c',extra=('notch','spurs','rag'),brim=13.5,h=1.02),
 # enemies
 'outlaw':dict(hatc='#6b4630',coat='shirt',shirt='#8c5636',shirtx='plaid',pants='#4c453e',neck='#a83024',beard='stubble',band='#3a2219',brim=11.5,hair='#5a3620',boots='#4a2c1c',extra=('brace',),eye='#5a5038'),
 'outlaw2':dict(hatc='#4c4232',coat='jacket',coatc='#565a46',vest='#5a4630',shirt='#a08a66',pants='#47332c',mask='#3c6070',band='#2c1c16',brim=11.5,hair='#2a1c16',skin='#b87850'),

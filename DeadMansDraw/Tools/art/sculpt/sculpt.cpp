@@ -71,10 +71,10 @@ extern "C" int render(const float*pd,int np,const float*md,int nm,const float*pp
    const float e=.09f;V n={0,0,0};for(int k=0;k<4;k++){V g={k==0||k==3?1.f:-1.f,k==1||k==3?1.f:-1.f,k==2||k==3?1.f:-1.f};n=n+g*mapd(S,ls.data(),ls.size(),p+g*e,true,nullptr);}n=nrm(n);if(dot(n,dir)>0){n=n-dir*dot(n,dir);n=nrm(n);}
    const Mat&M=S.mt[mi];V uv;eval(S.pr[w],p,&uv);float tone=0;texh(M.tex,uv,S.pr[w].ts,S.pr[w].seed,&tone);float pv=rnd((int)(S.pr[w].seed*977),3,5)-.5f;
    float ao=1;if(P.ao>0){float oc=0,sc=1;for(int k=1;k<=5;k++){float h=.35f*k*k*.55f+.25f;float dd=mapd(S,ls.data(),ls.size(),p+n*h,false,nullptr);oc+=max(0.f,h-dd)*sc;sc*=.62f;}ao=cl(1-P.ao*oc*.55f,.0f,1);}
-   float nl=dot(n,L),s=1;if(P.shadow>0&&nl>-.05f){V so=p+n*.35f;float res=1,tt=.25f;sh.clear();for(int k:all){const Prim&q=S.pr[k];if(q.op==2)continue;V cc=q.c-so;float al=dot(cc,L);if(al<-q.R)continue;V pr=cc-L*al;if(dot(pr,pr)>(q.R+1.2f)*(q.R+1.2f))continue;sh.push_back(k);}if(!sh.empty())for(int k=0;k<48&&tt<60;k++){float h=mapd(S,sh.data(),sh.size(),so+L*tt,false,nullptr);if(h<.03f){res=0;break;}res=min(res,7*h/tt);tt+=cl(h*.9f,.15f,4);}s=cl(res);s=1-P.shadow*(M.tex==7?.38f:1.f)*(1-s);}
+   float nl=dot(n,L),s=1;if(P.shadow>0&&nl>-.05f){V so=p+n*.35f;float res=1,tt=.25f;sh.clear();for(int k:all){const Prim&q=S.pr[k];if(q.op==2)continue;V cc=q.c-so;float al=dot(cc,L);if(al<-q.R)continue;V pr=cc-L*al;if(dot(pr,pr)>(q.R+1.2f)*(q.R+1.2f))continue;sh.push_back(k);}if(!sh.empty())for(int k=0;k<48&&tt<60;k++){float h=mapd(S,sh.data(),sh.size(),so+L*tt,false,nullptr);if(h<.03f){res=0;break;}res=min(res,7*h/tt);tt+=cl(h*.9f,.15f,4);}s=cl(res);s=1-P.shadow*(M.tex==7?.16f:1.f)*(1-s);}
    float nv=-dot(n,dir);float dif=max(0.f,nl)*s;V hv=nrm(L-dir);float spc=powf(max(0.f,dot(n,hv)),M.tex==4||M.tex==12?26.f:14.f)*M.spec*s;float fl=(.5f+.5f*n.y)*P.fill;
    if(M.tex==4||M.tex==12){float env=.5f+.5f*sinf(n.y*5.2f+n.x*1.5f+.6f);fl+=env*.20f*(.4f+.6f*ao);}
-   float v=P.amb*(.35f+.65f*ao)+(dif*P.key)*(.45f+.55f*ao)+fl*ao;v=(v-.5f)*M.contrast+.5f+tone*(1+.0f)+pv*M.var;v*=mixf(.55f,1,ao);v+=spc;
+   float v=(M.tex==7?.05f:0.f)+P.amb*(.35f+.65f*ao)+(dif*P.key)*(.45f+.55f*ao)+fl*ao;v=(v-.5f)*M.contrast+.5f+tone*(1+.0f)+pv*M.var;v*=mixf(.55f,1,ao);v+=spc;
    float rim=powf(cl(1-nv),2.2f)*cl(.25f+.75f*n.y+.25f*fabsf(n.x))*M.rim*mixf(.3f,1,ao);
    Smp&q=B[j*(size_t)W+i];q.v=v;q.z=p.z;q.rim=rim;q.mat=mi;q.grp=S.pr[pw].grp;q.prim=pw;q.em=M.emit;q.n=n;}}
  // ---- resolve to pixels
