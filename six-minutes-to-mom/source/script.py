@@ -221,7 +221,7 @@ b('L', 'H', "Aw. Out of time.", 'H', dict(H='smug'), gap=.35, mess=1, stache=1, 
 b('L', 'M', "So where's Kevin?", 'G', dict(M='look', H='mug', C='idle', L='idle'), gap=.9, mess=1, stache=1, prop='hung', zero=1)
 b('L', 'C', "...Hi, Mom.", 'C', dict(C='wave'), gap=.35, mess=1, stache=1, prop='hung', zero=1, say="Hi, Mom.")
 b('L', '', '', 'GO', dict(C='idle', L='startle', M='wow'), sec=1.3, fx=[(.1, 'honk')], mess=1, stache=1, prop='hung', zero=1, goose=1)
-b('L', 'M', "KEVIN!", 'GO', dict(M='hug', C='startle', L='startle'), gap=.35, mess=1, stache=1, prop='hung', zero=1, goose=3, say="Kevin!", mv=dict(M=(3.55, .35)))
+b('L', 'M', "KEVIN!", 'GO', dict(M='hug', C='startle', L='startle'), gap=.35, mess=1, stache=1, prop='hung', zero=1, goose=3, say="Kevin!", mv=dict(M=(3.80, .38)))
 b('L', 'H', "Kevin is a GOOSE?!", 'H', dict(H='yell'), gap=.25, mess=1, stache=1, prop='hung', zero=1, goose=3, say="Kevin is a goose?!")
 b('L', 'L', "I have SO many caveats.", 'L', dict(L='raise'), gap=.3, mess=1, stache=1, prop='hung', zero=1, goose=3, say="I have so many caveats.")
 b('L', '', '', 'END', {}, sec=4.6, fx=[(0, 'end')], zero=1, goose=1, mv=dict(M=(.80, .62)))
