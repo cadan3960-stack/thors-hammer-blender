@@ -18,9 +18,9 @@ MonoBehaviour:
   sprite: "silas"
   weapon: "antique"
   rating: 1400
-  reaction: 0.425
+  reaction: 0.475
   reactionJitter: 0.05
-  accuracy: 0.78
+  accuracy: 0.72
   hesitation: 0.06
   intro: "Silas: I am seventy-one. I have waited out faster men than you. Take your time."
   winLine: "Patience, son. The gun's the easy part."

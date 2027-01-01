@@ -5,7 +5,7 @@ namespace DeadMansDraw
     /// <summary>Sky cross-fade through the day, sun and moon, drifting clouds and parallax layers.</summary>
     public class Backdrop : MonoBehaviour
     {
-        class Layer { public SpriteRenderer[] r; public float px, py, w, baseY; }
+        class Layer { public SpriteRenderer[] r, foot; public float px, py, w, baseY; }
         readonly List<Layer> layers = new List<Layer>(); SpriteRenderer skyDay, skyDusk, skyNight, sun, moon; readonly SpriteRenderer[] clouds = new SpriteRenderer[6]; readonly float[] cx = new float[6]; LevelData lv; Transform root; bool hasSky;
         SpriteRenderer R(string n, Sprite s, int order) { var g = new GameObject(n); g.transform.SetParent(root, false); var r = g.AddComponent<SpriteRenderer>(); r.sprite = s; r.sortingOrder = order; r.sharedMaterial = Art.SpriteMat; return r; }
         public void Build(LevelData level)
@@ -19,7 +19,7 @@ namespace DeadMansDraw
             int k = 0; foreach (var l in level.layers)
             {
                 var p = l.Split(':'); var t = Art.Tex(p[0]); var s = Art.Whole(p[0]); float tw = t.width / Art.PPU; var q = new Layer { w = tw, px = float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture), baseY = float.Parse(p[2], System.Globalization.CultureInfo.InvariantCulture), py = .9f - .5f * k / 3f, r = new SpriteRenderer[tw > 800 ? 2 : 3] }; if (p[0] == "bg_cave") { q.py = q.px; q.r = new SpriteRenderer[6]; }
-                for (int i = 0; i < q.r.Length; i++) q.r[i] = R(p[0], s, -900 + k * 10); layers.Add(q); k++;
+                for (int i = 0; i < q.r.Length; i++) q.r[i] = R(p[0], s, -900 + k * 10); if (k == level.layers.Length - 1 && p[0] != "bg_cave") { /* a mirrored copy below the nearest hills, for looking down into a canyon */ q.foot = new SpriteRenderer[q.r.Length]; for (int i = 0; i < q.r.Length; i++) { q.foot[i] = R(p[0], s, -901 + k * 10); q.foot[i].flipY = true; } } layers.Add(q); k++;
             }
         }
         public void Tick(float dt, GameState gs, Vector2 cam, float cloudiness)
@@ -37,7 +37,7 @@ namespace DeadMansDraw
             int k = 0; foreach (var l in layers)
             {
                 float x = left - Mathf.Repeat(left * l.px, l.w), y = Mathf.Max(bottom - 4, bottom + l.baseY - (cam.y - 96) * (1 - l.py) * .55f); bool cave = l.r.Length == 6; if (cave) y = bottom - Mathf.Repeat(bottom * l.px, 360);
-                for (int i = 0; i < l.r.Length; i++) { int c = cave ? i % 3 : i, row = cave ? i / 3 : 0; l.r[i].transform.position = new Vector3(Mathf.Round(x + c * l.w), Mathf.Round(y + row * 360), 0); float d = lv.sky == "ghost" ? .9f : 1; l.r[i].color = new Color(d, d, d, 1); } k++;
+                for (int i = 0; i < l.r.Length; i++) { int c = cave ? i % 3 : i, row = cave ? i / 3 : 0; l.r[i].transform.position = new Vector3(Mathf.Round(x + c * l.w), Mathf.Round(y + row * 360), 0); float d = lv.sky == "ghost" ? .9f : 1; l.r[i].color = new Color(d, d, d, 1); if (l.foot != null) { l.foot[i].transform.position = l.r[i].transform.position; l.foot[i].color = new Color(d * .62f, d * .55f, d * .6f, 1); } } k++;
             }
         }
     }

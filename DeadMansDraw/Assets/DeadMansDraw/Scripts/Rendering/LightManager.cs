@@ -9,7 +9,7 @@ namespace DeadMansDraw
         public static LightManager I; QuadBatch batch; public readonly List<LightSource> lights = new List<LightSource>(); struct Fl { public Vector2 p; public float s, t; public Color c; } readonly List<Fl> flashes = new List<Fl>();
         public Color ambient = Color.white; public float lightning, overrideDark = -1; public float DayFactor { get; private set; }
         static readonly float[] hours = { 0, 4.8f, 6, 7.4f, 12, 16.6f, 18.4f, 19.6f, 21, 24 };
-        static readonly Color[] cols = { new Color(.30f, .36f, .62f), new Color(.30f, .36f, .62f), new Color(.72f, .56f, .62f), new Color(1.0f, .9f, .82f), new Color(1.04f, 1.02f, .98f), new Color(1.04f, .94f, .82f), new Color(1.0f, .70f, .58f), new Color(.58f, .44f, .58f), new Color(.32f, .37f, .62f), new Color(.30f, .36f, .62f) };
+        static readonly Color[] cols = { new Color(.44f, .50f, .78f), new Color(.44f, .50f, .78f), new Color(.72f, .56f, .62f), new Color(1.0f, .9f, .82f), new Color(1.04f, 1.02f, .98f), new Color(1.04f, .94f, .82f), new Color(1.0f, .70f, .58f), new Color(.66f, .52f, .66f), new Color(.46f, .51f, .78f), new Color(.44f, .50f, .78f) };
         public void Init() { I = this; batch = new QuadBatch("Lights", Art.LightMat, CameraManager.LLight, 0, transform); }
         public void Clear() { lights.Clear(); flashes.Clear(); }
         public void Flash(Vector2 p, float s, Color c) { flashes.Add(new Fl { p = p, s = s, t = .12f, c = c }); }
@@ -18,18 +18,20 @@ namespace DeadMansDraw
         public static float DayAt(float h) { if (h < 5.2f || h > 20.2f) return 0; if (h < 7) return (h - 5.2f) / 1.8f; if (h > 18.2f) return (20.2f - h) / 2; return 1; }
         public void Tick(float dt, GameState gs, LevelData lv, float weatherDim)
         {
-            DayFactor = DayAt(gs.clock); Color a = lv != null && lv.interior ? Color.Lerp(new Color(.50f, .44f, .46f), new Color(.86f, .8f, .74f), DayFactor) : AmbientAt(gs.clock);
-            if (lv != null && lv.darkness > 0) a = Color.Lerp(a, new Color(.13f, .13f, .2f), lv.darkness); a = Color.Lerp(a, new Color(.42f, .45f, .52f), weatherDim * DayFactor); if (overrideDark >= 0) a = Color.Lerp(a, new Color(.08f, .09f, .17f), overrideDark); lightning = Mathf.MoveTowards(lightning, 0, dt * 3.2f); if (lightning > 0) a = Color.Lerp(a, new Color(1.5f, 1.6f, 1.9f), lightning * (SettingsManager.S.reduceFlash ? .2f : .8f)); ambient = a; CameraManager.I.SetAmbient(a);
-            batch.Begin(); float need = Mathf.Clamp01(1.15f - (a.r + a.g + a.b) / 3 * .9f); var cam = CameraManager.I;
+            DayFactor = DayAt(gs.clock); Color a = lv != null && lv.interior ? Color.Lerp(new Color(.74f, .64f, .60f), new Color(.98f, .92f, .86f), DayFactor) : AmbientAt(gs.clock);
+            if (lv != null && lv.darkness > 0) a = Color.Lerp(a, new Color(.36f, .35f, .46f), lv.darkness); a = Color.Lerp(a, new Color(.42f, .45f, .52f), weatherDim * DayFactor); if (overrideDark >= 0) a = Color.Lerp(a, new Color(.20f, .21f, .34f), overrideDark); lightning = Mathf.MoveTowards(lightning, 0, dt * 3.2f); if (lightning > 0) a = Color.Lerp(a, new Color(1.5f, 1.6f, 1.9f), lightning * (SettingsManager.S.reduceFlash ? .2f : .8f)); ambient = a; CameraManager.I.SetAmbient(a);
+            bool deep = lv != null && lv.darkness > .3f; float boost = deep ? 1.55f : 1, reach = deep ? 1.7f : 1; batch.Begin(); float need = Mathf.Clamp01(1.15f - (a.r + a.g + a.b) / 3 * .9f); var cam = CameraManager.I;
             foreach (var l in lights)
             {
-                if (!l.on) continue; var p = l.follow != null ? (Vector2)l.follow.position + l.pos : l.pos; if (!cam.Visible(p.x, l.radius * 1.5f)) continue; float k = need * (l.nightOnly ? 1 - DayFactor : 1); if (k < .02f) continue;
-                l.phase += dt; float f = 1 - l.flicker * (.5f + .5f * Mathf.PerlinNoise(l.phase * 7, l.radius)); var c = l.color; c.a *= k * f * .62f; float s = l.radius / 64f * (1 + (1 - f) * .1f); batch.Sprite(Art.Get(l.shape), p, l.angle, s, s, c);
+                if (!l.on) continue; var p = l.follow != null ? (Vector2)l.follow.position + l.pos : l.pos; if (!cam.Visible(p.x, l.radius * 2.2f)) continue; float k = need * (l.nightOnly ? 1 - DayFactor : 1); if (k < .02f) continue;
+                l.phase += dt; float f = 1 - l.flicker * (.5f + .5f * Mathf.PerlinNoise(l.phase * 7, l.radius)); var c = l.color; c.a = Mathf.Min(1, c.a * k * f * .62f * boost); float s = l.radius * reach / 64f * (1 + (1 - f) * .1f); batch.Sprite(Art.Get(l.shape), p, l.angle, s, s, c);
             }
+            // a faint pool of light stays with the player so they never vanish into the dark
+            var pl = WorldManager.I != null ? WorldManager.I.player : null; float av = (a.r + a.g + a.b) / 3; if (pl != null && av < .74f) batch.Sprite(Art.Get("glow"), pl.body.pos + new Vector2(0, 34), 0, 2f, 1.8f, new Color(1, .84f, .66f, Mathf.Min(.6f, (.74f - av) * 1.5f)));
             for (int i = 0; i < flashes.Count; i++) { var q = flashes[i]; q.t -= dt; if (q.t <= 0) { flashes.RemoveAt(i--); continue; } flashes[i] = q; var c = q.c; c.a = q.t / .12f * .8f * Mathf.Max(.25f, need); batch.Sprite(Art.Get("glow"), q.p, 0, q.s, q.s, c); }
             batch.End();
         }
         /// <summary>How well lit a point is, for stealth and the Widow's night phase. 0..1</summary>
-        public float LightAt(Vector2 p) { float v = (ambient.r + ambient.g + ambient.b) / 3; foreach (var l in lights) if (l.on) { var q = l.follow != null ? (Vector2)l.follow.position + l.pos : l.pos; float d = Vector2.Distance(p, q) / l.radius; if (d < 1) v += (1 - d) * .7f; } return Mathf.Clamp01(v); }
+        public float LightAt(Vector2 p) { float v = (ambient.r + ambient.g + ambient.b) / 3; if (v < .75f) v -= .14f; foreach (var l in lights) if (l.on) { var q = l.follow != null ? (Vector2)l.follow.position + l.pos : l.pos; float d = Vector2.Distance(p, q) / l.radius; if (d < 1) v += (1 - d) * .7f; } return Mathf.Clamp01(v); }
     }
 }

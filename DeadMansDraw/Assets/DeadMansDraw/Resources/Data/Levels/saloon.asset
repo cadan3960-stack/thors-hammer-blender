@@ -186,7 +186,7 @@ MonoBehaviour:
     id: "silas"
     x: 580
     y: 0
-    w: 0
+    w: 20
     h: 0
     flip: 0
     order: 0

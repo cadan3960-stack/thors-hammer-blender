@@ -119,17 +119,18 @@ def cave():
             a=R.uniform(-2.5,-.6); L=R.uniform(9,24); w=R.uniform(2.2,4.2); dx,dy=math.cos(a),math.sin(a); rx=(X-cx+W/2)%W-W/2; ry=(Y-cy+H/2)%H-H/2; t=rx*dx+ry*dy; u=-rx*dy+ry*dx; ww=w*np.clip((L-t)/(L*.35),0,1); k=(t>0)&(t<L)&(abs(u)<ww); q=smooth(pal('#1c2440','#34507c','#5c8cb0','#a8dce4'),8); c[k]=q[np.clip(((.5-.5*u[k]/np.maximum(ww[k],.1))*5+t[k]/L*3).astype(int),0,7)]
     o[...,:3]=np.clip(c,0,255); return Image.fromarray(o)
 
+GR=dict(sand=('#3a1a1e','#64302a','#93502f','#bc7640','#dca05c','#f6cc8c'),red=('#2c0e18','#561c20','#882f26','#b65030','#dc7c44','#f8b070'),dirt=('#1e1216','#3c2624','#604230','#886040','#ae8858','#d4b484'),grey=('#101118','#202228','#363a3c','#53564e','#747668','#9a9a84'),soil=('#0e1018','#1e221e','#363c26','#565c32','#7c7f44','#a6a868'),stone=('#0a0912','#181420','#2c2634','#463e4a','#665c66','#8c818a'),canyon=('#260c18','#4c1a20','#7c2c28','#aa4a32','#d27646','#f2aa70'))
 def ground(n):
-    """512 x 256, tiling sideways: packed earth with embedded stones, cracks and roots, lit from above."""
+    """512 x 256, tiling both ways (depth shading comes from the terrain mesh): packed earth with embedded stones, cracks and roots, lit from above."""
     W,H=512,256; s=len(n)*7; rock=n in('red','stone','canyon'); p=smooth(pal(*GR[n]),12); y=np.arange(H)[:,None]; h=noise(H,W,s,9,26)*.9+noise(H,W,s+1,3.4,8)*.5+noise(H,W,s+2,1.1,1.8)*.22; R=np.random.RandomState(s); X,Y=np.meshgrid(np.arange(W),np.arange(H)); al=np.zeros((H,W))
     for _ in range(0 if rock else 120): # stones pressed into the earth
-        cx,cy,r=R.randint(W),R.uniform(4,H),R.choice([2,2.5,3.5,5,8,12,17],p=[.26,.24,.2,.14,.09,.05,.02])*(1.3 if rock else 1); dx=((X-cx+W/2)%W-W/2)/(r*R.uniform(1.1,1.9)); dy=(Y-cy)/(r*R.uniform(.75,1)); a=R.uniform(-.5,.5); dx,dy=dx*math.cos(a)+dy*math.sin(a),-dx*math.sin(a)+dy*math.cos(a); q=np.maximum(np.abs(dx)**2.6+np.abs(dy)**2.6,1e-6); k=q<1; h[k]=(1.4+r*.34)*(1-q[k])**.45+h[k]*.25; al[k]=R.uniform(-.08,.10)
+        cx,cy,r=R.randint(W),R.uniform(4,H),R.choice([2,2.5,3.5,5,8,12,17],p=[.26,.24,.2,.14,.09,.05,.02])*(1.3 if rock else 1); dx=((X-cx+W/2)%W-W/2)/(r*R.uniform(1.1,1.9)); dy=((Y-cy+H/2)%H-H/2)/(r*R.uniform(.75,1)); a=R.uniform(-.5,.5); dx,dy=dx*math.cos(a)+dy*math.sin(a),-dx*math.sin(a)+dy*math.cos(a); q=np.maximum(np.abs(dx)**2.6+np.abs(dy)**2.6,1e-6); k=q<1; h[k]=(1.4+r*.34)*(1-q[k])**.45+h[k]*.25; al[k]=R.uniform(-.08,.10)
     if rock:
-        q=R.uniform(0,1,(46,2))*(W,H*1.2); hv=R.uniform(-1,1,46); tl=R.uniform(-.05,.05,(46,2)); wx=X+noise(H,W,s+8,5,7)*3; wy=(Y+noise(H,W,s+9,5,7)*3)*1.55; f1=np.full((H,W),1e9); f2=f1.copy(); id_=np.zeros((H,W),int)
-        for j,(cx,cy) in enumerate(q): d=np.hypot((wx-cx+W/2)%W-W/2,wy-cy*1.55); k=d<f1; f2=np.where(k,f1,np.minimum(f2,d)); id_[k]=j; f1=np.where(k,d,f1)
+        q=R.uniform(0,1,(40,2))*(W,H); hv=R.uniform(-1,1,46); tl=R.uniform(-.05,.05,(46,2)); wx=X+noise(H,W,s+8,5,7)*3; wy=(Y+noise(H,W,s+9,5,7)*3)*1.55; f1=np.full((H,W),1e9); f2=f1.copy(); id_=np.zeros((H,W),int)
+        for j,(cx,cy) in enumerate(q): d=np.hypot((wx-cx+W/2)%W-W/2,(wy-cy*1.55+H*.775)%(H*1.55)-H*.775); k=d<f1; f2=np.where(k,f1,np.minimum(f2,d)); id_[k]=j; f1=np.where(k,d,f1)
         e=f2-f1; h=h*.9+np.clip(e/7,0,1)**.5*3.4; al=hv[id_]*.085-.30*np.exp(-(e/1.7)**2)
     c=np.abs(noise(H,W,s+5,13,17)); cr=np.exp(-(c/.05)**2)*(1.5 if rock else .7); h-=cr
-    gx=(np.roll(h,-1,1)-np.roll(h,1,1))*.5; gy=(np.roll(h,-1,0)-np.roll(h,1,0))*.5; v=.50+gy*.20-gx*.13+al+h*.02-.10*cr-.26*(y/H)**.8+.16*np.exp(-y/5.); i=np.clip(np.floor(np.clip(v,0,.999)*12+dz(H,W)*.65),0,11).astype(int); o=np.full((H,W,4),255,np.uint8); o[...,:3]=p[i]; return Image.fromarray(o)
+    gx=(np.roll(h,-1,1)-np.roll(h,1,1))*.5; gy=(np.roll(h,-1,0)-np.roll(h,1,0))*.5; v=.50+gy*.20-gx*.13+al+h*.02-.10*cr+.03; i=np.clip(np.floor(np.clip(v,0,.999)*12+dz(H,W)*.65),0,11).astype(int); o=np.full((H,W,4),255,np.uint8); o[...,:3]=p[i]; return Image.fromarray(o)
 TUFT=dict(sand=('#5e3c20','#94702f','#c8a048','#eccc7c'),red=('#4e2e1c','#846030','#b88c44','#dcb870'),dirt=('#463020','#7c6030','#aa8c48','#d0b874'),grey=('#22282a','#474e42','#747a5c','#a4a680'),soil=('#122420','#27502e','#4c803c','#86b058'))
 def edge(n):
     """Walkable lip, 512 x 40: the surface runs 16 px below the top."""

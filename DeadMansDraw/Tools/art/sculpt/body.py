@@ -44,27 +44,32 @@ def ik(h,f,a,b,bend=1):
 def head(m,L,c,F,P):
     """c: head centre. F: (fwd,up,side). Roughly 9.6 units chin to crown."""
     f,u,s=F; B=(f,u,s); fem=L['fem']; X=L['extra']; sk=skinm(L['skin']); q=lambda x,y,z=0:c+f*x+u*y+s*z
+    lady=fem and P.get('open')   # the close-up portraits of women get their own, finer head
     m.part(); ja=3.1 if fem else 3.6
     m.ball(q(-.5,1.4),(4.5,4.5,3.9),sk,B)
-    m.ball(q(.9,-1.9),(3.3,3.4,ja-.35),sk,B,blend=1.5); m.ball(q(2.5,-4.0),(1.5,1.3,1.55 if not fem else 1.05),sk,B,blend=1.3)
+    m.ball(q(.9,-1.7),(3.2,3.1,2.35) if lady else (3.3,3.4,ja-.35),sk,B,blend=1.5); m.ball(q(2.75,-3.95) if lady else q(2.5,-4.0),(1.15,.95,.8) if lady else (1.5,1.3,1.55 if not fem else 1.05),sk,B,blend=1.3)
     for z in(-1,1):
-        m.ball(q(2.75,-.5,z*2.05),(1.15,1.0,1.1),sk,B,blend=1.0)                       # cheekbone
-        m.limb(q(-.6,-2.9,z*ja*.86),q(1.9,-4.0,z*1.5),.95,.9,sk,blend=.9)             # jaw line
+        m.ball(q(2.75,-.75,z*2.0) if lady else q(2.75,-.5,z*2.05),(1.0,.9,1.0) if lady else (1.15,1.0,1.1),sk,B,blend=1.0)                       # cheekbone
+        m.limb(q(-.4,-2.3,z*2.45),q(2.1,-3.85,z*.8),.8,.62,sk,blend=1.1) if lady else m.limb(q(-.6,-2.9,z*ja*.86),q(1.9,-4.0,z*1.5),.95,.9,sk,blend=.9)             # jaw line
         m.ball(q(3.55,.9,z*1.65),(.95,.8,1.05) if not P.get('open') else (.62,.95,1.15),sk,B,op=1,blend=.55)                    # eye socket
-        wo=.42 if P.get('open') else 0; m.limb(q(3.75-wo*.7,1.75+wo,z*.5),q(3.25-wo*.7,1.95+wo,z*2.6),.5-wo*.3,.42-wo*.3,sk,blend=.5)               # brow ridge
+        wo=.42 if P.get('open') else 0; lady or m.limb(q(3.75-wo*.7,1.75+wo,z*.5),q(3.25-wo*.7,1.95+wo,z*2.6),.5-wo*.3,.42-wo*.3,sk,blend=.5)               # brow ridge
         m.ball(q(-.75,-.1,z*3.75),(.95,1.35,.42),sk,B,blend=.25); m.ball(q(-.6,-.1,z*4.15),(.45,.75,.22),sk,B,op=1,blend=.15)
-    m.limb(q(3.75,1.3),q(5.15,-.75),.42,.62,sk,blend=.45); m.ball(q(5.1,-.95),(.72,.6,.72),sk,B,blend=.4)
-    for z in(-1,1): m.ball(q(4.55,-1.15,z*.72),(.58,.48,.42),sk,B,blend=.3); m.ball(q(4.9,-1.5,z*.36),(.3,.2,.2),INK,B,op=2,on=sk)
-    m.limb(q(4.0,-2.55,-1.0),q(4.0,-2.55,1.0),.42,.42,sk,blend=.4)
+    m.limb(q(3.7,1.2),q(4.85,-.8),.30,.42,sk,blend=.5) if lady else m.limb(q(3.75,1.3),q(5.15,-.75),.42,.62,sk,blend=.45); m.ball(q(4.85,-.95),(.55,.46,.5),sk,B,blend=.4) if lady else m.ball(q(5.1,-.95),(.72,.6,.72),sk,B,blend=.4)
+    for z in(-1,1): m.ball(q(4.4,-1.15,z*.55),(.45,.36,.3),sk,B,blend=.3) if lady else m.ball(q(4.55,-1.15,z*.72),(.58,.48,.42),sk,B,blend=.3); m.ball(q(4.72,-1.38,z*.3),(.24,.13,.15),INK,B,op=2,on=sk) if lady else m.ball(q(4.9,-1.5,z*.36),(.3,.2,.2),INK,B,op=2,on=sk)
+    m.limb(q(3.85,-2.6,-.5),q(3.85,-2.6,.5),.38,.38,sk,blend=.7) if lady else m.limb(q(4.0,-2.55,-1.0),q(4.0,-2.55,1.0),.42,.42,sk,blend=.4)
     # mouth
-    op=P['talk']; lip=M('#9a3038','skin',.02,.2) if fem else LIP
-    m.part(); m.limb(q(4.28,-2.45,-.85),q(4.28,-2.45,.85),.26,.26,lip,blend=.12); m.limb(q(4.12,-2.95-op*.6,-.7),q(4.12,-2.95-op*.6,.7),.28,.28,lip,blend=.12)
-    m.box(q(4.35,-2.72-op*.3),(.35,.10+op*.42,1.0),INK,B,op=2)
+    op=P['talk']; lip=M('#8a2c34','skin',.02,.3,dark=.5,light=1.15) if lady else M('#9a3038','skin',.02,.2) if fem else LIP
+    m.part()
+    if lady:
+        for z in(-1,1): m.limb(q(4.24,-2.38,z*.14),q(3.78,-2.58,z*1.0),.23,.10,lip,blend=.12)
+        m.limb(q(4.12,-2.92-op*.6,-.45),q(4.12,-2.92-op*.6,.45),.29,.29,lip,blend=.12)
+    else: m.limb(q(4.28,-2.45,-.85),q(4.28,-2.45,.85),.26,.26,lip,blend=.12); m.limb(q(4.12,-2.95-op*.6,-.7),q(4.12,-2.95-op*.6,.7),.28,.28,lip,blend=.12)
+    m.box(q(4.3,-2.6-op*.3),(.35,.05+op*.36,.72),INK,B,op=2) if lady else m.box(q(4.35,-2.72-op*.3),(.35,.10+op*.42,1.0),INK,B,op=2)
     # eyes
     m.part()
     for z in(-1,1):
         if 'patch' in X and z>0: continue
-        WH=M('#a8927e','none',0,0,0,dark=.6,light=1.1,contrast=.6) if P.get('small') else WHITE; e=q(2.95+(.30 if P.get('open') else 0),.62,z*1.72); nar=.10+P['mood']*.25+(0 if fem else .18)+((.34 if not fem else .22) if P.get('open') else 0)
+        WH=M('#a8927e','none',0,0,0,dark=.6,light=1.1,contrast=.6) if P.get('small') else WHITE; e=q(2.95+(.30 if P.get('open') else 0),.62,z*1.72); nar=.10+P['mood']*.25+(0 if fem else .18)+((.34 if not fem else -.02) if P.get('open') else 0)
         if not P['blink']: m.ball(e+f*.02+u*.02,1.40,sk,B); m.box(e+f*.9+u*(.0-P['mood']*.05),(1.1,.78-nar*.5,1.35),sk,(nrm(f),u,s),op=1,ro=.25)   # lids first: a shell with a slit, then the eye set into it
         m.ball(e,1.26,GLOW if 'glow' in X else WH,B)
         if P['blink']: m.ball(e+f*.05,1.34,sk,B)
@@ -72,16 +77,17 @@ def head(m,L,c,F,P):
             ir=GLOW if 'glow' in X else M(L['eye'],'none',0,.2,0,dark=.5,contrast=.7); g=f*.98; lk=nrm(f+s*.10+u*-.02)
             m.ball(e+lk*1.08,(.5,.60,.60),ir,(lk,u,np.cross(lk,u)),op=2,on=WH)
             if 'glow' not in X: [m.ball(e+lk*1.2,(.4,.31,.31),INK,(lk,u,np.cross(lk,u)),op=2,on=o_) for o_ in(WH,ir)]
-            m.limb(e+f*1.16+u*(.72-nar*.5)-s*.95,e+f*1.16+u*(.72-nar*.5)+s*.95,.15 if fem else .11,.13 if fem else .11,INK)
+            m.limb(e+f*1.16+u*(.72-nar*.5)-s*.95,e+f*1.16+u*(.72-nar*.5)+s*.95,.20 if lady else .15 if fem else .11,.17 if lady else .13 if fem else .11,INK)
+            if lady: m.limb(e+f*1.05+u*(.70-nar*.5)+s*z*.9,e+f*.75+u*(1.0-nar*.5)+s*z*1.35,.14,.05,INK)   # lashes
         if not P['blink'] and 'glow' not in X: m.ball(e+nrm(f+u*.35+s*.35)*1.24,(.2,.16,.16),Mat(np.tile(A_((255,250,236.)),(3,1)),emit=1),B)
     # brows
     hr=hairm(L['beardc'] if L['hair'] is None else L['hair'],); m.part()
-    for z in(-1,1): bo=.52 if P.get('open') else 0; m.limb(q(4.1,1.75+bo-P['mood']*.2+(.2 if fem else 0),z*.65),q(3.55,2.15+bo+(.15 if fem else 0),z*2.6),.24 if fem else .40,.16 if fem else .26,hr)
+    for z in(-1,1): bo=.52 if P.get('open') else 0; [m.limb(q(4.0,2.55-P['mood']*.5,z*.62),q(3.75,3.0-P['mood']*.2,z*1.75),.17,.17,hr),m.limb(q(3.75,3.0-P['mood']*.2,z*1.75),q(3.1,2.62,z*2.75),.17,.07,hr)] if lady else m.limb(q(4.1,1.75+bo-P['mood']*.2+(.2 if fem else 0),z*.65),q(3.55,2.15+bo+(.15 if fem else 0),z*2.6),.24 if fem else .40,.16 if fem else .26,hr)
     if L['age']:
         for z in(-1,1): m.limb(q(4.25,-1.3,z*1.25),q(3.55,-2.9,z*1.75),.13,.1,sk,op=1,blend=.2); m.limb(q(3.9,-.25,z*.9),q(3.5,-.2,z*2.3),.1,.1,sk,op=1,blend=.15)
     # hair and beard
     if L['hair'] is not None:
-        m.part(); h=hairm(L['hair'])
+        m.part(); h=M(rgbhex(rgb(L['hair'])*(.5 if L['hat']=='none' and not L['age'] else .7)),'hair',.26,.30,light=1.5) if lady else hairm(L['hair'])
         m.ball(q(-1.0,1.9),(4.75,4.75,4.3),h,(u,f,s)); m.ball(q(5.3,-.9),(4.5,4.0,6.4),sk,B,op=1,blend=.5) if False else None
         for z in(-1,1): m.limb(q(.2,2.2,z*3.75),q(.3,-.9,z*3.8),.75,.42,h,blend=.3)
         if 'long' in X:
@@ -91,7 +97,7 @@ def head(m,L,c,F,P):
         if L['hat']=='none':
             w=.5 if fem else 0
             m.ball(q(-1.3,2.3),(4.75,4.6+w*.6,4.45),h,(f,u,s),blend=.6)
-            bun='bun' in X; N=30; part=0.0 if bun else 1.5; hl=M(L['hair'],'hair',.22,.30,light=1.9); hd=M(rgbhex(rgb(L['hair'])*.74),'hair',.22,.16)
+            bun='bun' in X; N=30; part=0.0 if bun else 1.5; hl=M(rgbhex(rgb(L['hair'])*((.86 if L['age'] else .66) if lady else 1)),'hair',.22,.34,light=1.7 if lady else 1.9); hd=M(rgbhex(rgb(L['hair'])*((.5 if L['age'] else .34) if lady else .74)),'hair',.22,.16)
             for k in range(N):      # fine locks combed away from the parting, every third one a darker or lighter strand
                 z0=-4.0+8.0*(k+.5)/N; d=z0-part; sg=1 if d>=0 else -1; e=min(1,abs(d)/4.2); j=((k*7)%5-2)*.07; r=.34+.10*((k*3)%4)/3; top=6.95+w-.30*e+j*.6
                 if bun: pts=[q(2.75-.5*e,4.5-1.7*e,part+sg*(.15+3.2*e)),q(1.6-.6*e,top-.5-2.1*e*e,part+sg*(.2+4.1*e)),q(-.8,top-.1-3.1*e*e,part+sg*(.2+4.6*e)),q(-3.6,top-1.9-1.9*e*e,sg*3.3*e),q(-5.2,2.5+j*3,sg*1.2*e)]
@@ -99,8 +105,20 @@ def head(m,L,c,F,P):
                 rs=[r*.45,r,r*1.05,r,r*.85,r*.5]; [m.limb(a_,b_,ra,rb,(h,hl,hd)[k%3],blend=.30) for a_,b_,ra,rb in zip(pts,pts[1:],rs,rs[1:])]
             for z in(-1,1):
                 for k in range(3): m.limb(q(1.3-k*.55,3.0,z*3.75),q(1.0-k*.5,-.6-(1-bun)*.5*k,z*(3.9-.05*k)),.42,.22,(h,hd,hl)[k],blend=.25)
+        if lady:
+            hl=M(rgbhex(rgb(L['hair'])*.88),'hair',.24,.34,light=1.7); hd=M(rgbhex(rgb(L['hair'])*.46),'hair',.24,.18); loose='long' in X
+            for z in(-1,1):        # waves that frame the face, longer when the hair is worn down
+                for k in range(7):
+                    a=k/6; y1=(-8.5-a*1.2) if loose else (-2.0-a*1.4+(k%2)*.7); x0=2.3-a*3.4; pts=[q(x0,3.4-a*.4,z*3.5)]; n=7 if loose else 4
+                    for i in range(1,n+1): t=i/n; pts.append(q(x0-t*(.9 if loose else .6)+.30*np.sin(t*7+k),3.4+(y1-3.4)*t,z*(3.95+.42*np.sin(t*(8 if loose else 6)+k*.5)+(.35 if loose else 0)*t)))
+                    for i,(a_,b_) in enumerate(zip(pts,pts[1:])): m.limb(a_,b_,.52-.05*i*(7/n)*.6,.50-.05*(i+1)*(7/n)*.6,(h,hl,hd)[k%3],blend=.25)
+                m.ball(q(-.1,-2.1,z*3.9),(.3,.42,.3),GOLD,B)
+            if 'bun' in X and L['hat']=='none':
+                bc=q(-2.6,6.9); m.ball(bc,(2.5,2.1,2.5),h,(f,u,s),blend=.4)
+                for k in range(9): t0=k*math.pi*2/9; g=lambda t,r,y: bc+f*(math.cos(t)*r)+s*(math.sin(t)*r)+u*y; m.limb(g(t0,2.3,-1.0),g(t0+.9,1.9,1.1),.55,.5,(h,hl,hd)[k%3],blend=.3); m.limb(g(t0+.9,1.9,1.1),g(t0+1.9,.5,2.0),.5,.35,(h,hl,hd)[k%3],blend=.3)
+                m.limb(bc-f*3.2+u*1.9-s*1.4,bc+f*3.0+u*.3+s*1.8,.16,.12,GOLD); m.ball(bc+f*3.1+u*.3+s*1.9,(.45,.45,.45),GOLD,B)
         # keep the face clear of the hair volume
-        m.ball(q(5.5,-.9),(4.0,4.1,3.55),sk,B,op=2,on=h)
+        m.ball(q(5.5,-.9),(4.0,4.1,3.2 if lady else 3.55),sk,B,op=2,on=h)
     bd=L['beard']; hb=M(L['beardc'],'hair',.24,.2); m.part()
     if bd in('full','stache_beard'):
         m.ball(q(2.3,-3.5),(2.6,2.6,3.35),hb,(u,f,s)); m.ball(q(5.0,-2.55),(1.3,.55,1.25),sk,B,op=1,blend=.3)

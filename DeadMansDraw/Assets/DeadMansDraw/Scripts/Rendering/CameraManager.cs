@@ -40,10 +40,11 @@ namespace DeadMansDraw
         public void Cinematic(Vector2 target, float z, float speed = 3) { cinematic = true; cineTarget = target; targetZoom = z; cineSpeed = speed; targetLetterbox = 1; }
         public void EndCinematic() { cinematic = false; targetZoom = 1; targetLetterbox = 0; satT = 1; }
         public void Desaturate(float s) { satT = s; }
+        float talk; // while people speak the view drops, so the box sits over the ground and not over their boots
         Vector2 ClampView(Vector2 c)
         {
             float hw = ViewW / 2, hh = ViewH / 2; if (bounds.width <= hw * 2) c.x = bounds.center.x; else c.x = Mathf.Clamp(c.x, bounds.xMin + hw, bounds.xMax - hw);
-            c.y = Mathf.Max(c.y, bounds.yMin + hh); if (bounds.yMax < 1900) c.y = Mathf.Min(c.y, Mathf.Max(bounds.yMin + hh, bounds.yMax - hh)); return c;
+            c.y = Mathf.Max(c.y, bounds.yMin + hh - talk); if (bounds.yMax < 1900) c.y = Mathf.Min(c.y, Mathf.Max(bounds.yMin + hh - talk, bounds.yMax - hh - talk)); return c;
         }
         public void Tick(float dt, Vector2 follow, int facing, float speed, Vector2 aimLook, bool grounded)
         {
@@ -51,7 +52,7 @@ namespace DeadMansDraw
             if (cinematic) center = Vector2.Lerp(center, ClampView(cineTarget), 1 - Mathf.Exp(-dt * cineSpeed));
             else
             {
-                look = Vector2.Lerp(look, new Vector2(facing * 44 + speed * .18f, 0) + aimLook, 1 - Mathf.Exp(-dt * 2.2f)); var t = ClampView(follow + new Vector2(0, 62) + look);
+                look = Vector2.Lerp(look, new Vector2(facing * 44 + speed * .18f, 0) + aimLook, 1 - Mathf.Exp(-dt * 2.2f)); talk = Mathf.MoveTowards(talk, DialogueManager.I != null && DialogueManager.I.Active ? 62 : 0, dt * 150); var t = ClampView(follow + new Vector2(0, 62 - talk) + look);
                 center.x = Mathf.SmoothDamp(center.x, t.x, ref vel.x, .16f, 4000, dt); center.y = Mathf.SmoothDamp(center.y, t.y, ref vel.y, grounded ? .22f : .34f, 4000, dt); center = ClampView(center);
             }
             Apply();

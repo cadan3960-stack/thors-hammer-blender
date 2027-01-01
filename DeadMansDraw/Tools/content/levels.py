@@ -93,7 +93,7 @@ def room(id,name,region,px,room,**k): l=Level(id,name,region,px/2,'dirt','desert
 def leave(l,to,spawn): l.exit('L',to,spawn); l.light(14,40,90,'warm'); return l
 L=leave(room('saloon','The Last Call',DC,1920,'room_saloon',music='mus_saloon',amb='amb_saloon'),'dusty_creek','d_saloon')
 L.prop('barshelf',250,order=-60).npc('odalys',250,60,order=4).prop('bar',250,order=20).prop('chandelier',440,y=168,order=-40).prop('chandelier',760,y=168,order=-40).prop('rug',520,order=-70).prop('table',470,660,order=-20).prop('chair',430,order=-22).prop('chair',512,order=-22,flip=True).prop('piano',800,order=-30).prop('stove',905,order=-30)
-L.npc('silas',580,data='silas').npc('townsman2',640,cond='night',data='townsman2').npc('townswoman',700,cond='night',flip=True).npc('trapper',745,cond='night !m:widow_trail',data='trapper',flip=True).npc('calloway',380,data='calloway',cond='!f:duel_calloway m:crane_case')
+L.npc('silas',580,20,data='silas').npc('townsman2',640,cond='night',data='townsman2').npc('townswoman',700,cond='night',flip=True).npc('trapper',745,cond='night !m:widow_trail',data='trapper',flip=True).npc('calloway',380,data='calloway',cond='!f:duel_calloway m:crane_case')
 L.use(660,'Sit in ($2 table)','poker 2',cond='night').use(660,'Sit in ($2 table)','poker 2',cond='day').use(470,'High table ($10)','poker 10',cond='money>150')
 L=leave(room('hotel','Thorne\'s Hotel',DC,1400,'room_hotel',music='mus_saloon'),'dusty_creek','d_hotel')
 L.npc('hotelier',180,order=4).prop('counter',180,order=20).use(232,'Read the register','dialogue register').prop('rug',330,order=-70).prop('chandelier',330,y=168,order=-40).prop('bed',500,620,order=-30).prop('cabinet',560,order=-40).prop('chair',400,order=-30)

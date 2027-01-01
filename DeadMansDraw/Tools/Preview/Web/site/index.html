@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dead Man's Draw</title>
+<meta name="claude:search" content="A playable side-scrolling pixel-art Western action game with quick-draw duels, gunfights, towns, missions, shops and horses. The player rides through desert towns and canyons hunting a gang. Dark leather and sunset colours. Keyboard, mouse, controller or touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Zilla+Slab:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b0f0d;--wood:#3a1f17;--ink:#f3dfbd;--dim:#c9a985;--red:#c8402a;--gold:#e8a33d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Zilla Slab',Georgia,serif;overflow-x:clip}
+#stage{position:relative;background:#000;display:grid;place-items:center;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#frame{position:relative;width:min(100%,calc((100dvh - 64px)*16/9));aspect-ratio:16/9}
+#stage:fullscreen #frame,.wide #frame{width:min(100vw,calc(100dvh*16/9))}
+.wide #stage{position:fixed;inset:0;z-index:9}
+canvas{display:block;width:100%;height:100%;outline:0;cursor:none}
+#cover{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;gap:10px;padding:0 16px 9%;background:linear-gradient(transparent 45%,#1b0f0dcc);text-align:center;z-index:3}
+#note{margin:0;text-shadow:0 1px 3px #000}#note.bad{background:#1b0f0d;padding:12px 16px;border:2px solid var(--red);max-width:60ch}
+#bar{width:min(360px,70%);height:12px;border:2px solid var(--gold);background:#000a}#fill{height:100%;width:0;background:var(--red)}
+button{font:600 17px 'Zilla Slab',Georgia,serif;color:var(--ink);background:var(--wood);border:2px solid var(--gold);min-height:44px;padding:6px 18px;cursor:pointer}
+button:hover{background:#54301f}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#start{font:400 26px Rye,Georgia,serif;background:var(--red);padding:8px 34px}#start:hover{background:#dd5137}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 16px;background:var(--wood);border-top:3px solid var(--gold)}
+h1{font:400 24px/1.1 Rye,Georgia,serif;margin:0}
+main{max-width:1100px;margin:auto;padding:20px 16px 40px}h2{font:400 21px/1.2 Rye,Georgia,serif;margin:0 0 8px;color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--dim)}p{max-width:68ch}
+.pad{display:none}.touch .pad{display:block}.touch canvas{cursor:auto}
+.pad>*{position:absolute;z-index:2;touch-action:none}
+.st{width:112px;height:112px;border-radius:50%;border:2px solid #f3dfbd88;background:#0005;display:grid;place-items:center}.st i{width:48px;height:48px;border-radius:50%;background:#f3dfbd99;font:600 13px/48px 'Zilla Slab';text-align:center;color:#000}
+#move{left:12px;bottom:12px}#gun{right:12px;bottom:12px}#gun i{background:#c8402acc;color:#fff}
+.pad button{min-height:44px;min-width:52px;padding:2px 8px;font-size:14px;background:#0006;border:2px solid #f3dfbd77;border-radius:24px}.pad button.on{background:#e8a33daa}
+#menu{left:50%;top:6px;transform:translateX(-50%);display:flex;gap:8px}
+body:not([data-s="0"]):not([data-s="4"]) .pad .play{visibility:hidden}body[data-s="3"] .pad .play.duel{visibility:visible}
+@media (orientation:portrait){.touch #stage{padding-bottom:210px;place-items:start center}.touch #frame{position:static}.touch canvas{height:auto}.touch #stage:fullscreen{place-items:center}}
+@media (max-height:420px){.st{width:96px;height:96px}}
+</style></head><body>
+<div id="stage"><div id="frame"><canvas id="game" width="1280" height="720" tabindex="0" aria-label="Dead Man's Draw, the game"></canvas>
+<div id="cover"><p id="note" role="status">Loading the game, about 32 MB</p><div id="bar"><div id="fill"></div></div><button id="start" hidden>Play</button></div></div>
+<div class="pad"><div id="move" class="st play"><i></i></div><div id="gun" class="st play duel"><i>Fire</i></div>
+<button class="play duel" data-a="Draw" style="right:132px;bottom:14px">Draw</button><button class="play" data-a="Jump" style="right:132px;bottom:70px">Jump</button><button class="play" data-a="Dodge" style="right:198px;bottom:14px">Roll</button><button class="play" data-a="Interact" style="right:198px;bottom:70px">Use</button><button class="play" data-a="Reload" style="right:14px;bottom:132px">Load</button><button class="play" data-a="NextWeapon" style="right:82px;bottom:132px">Gun</button><button class="play" data-a="Use" style="left:132px;bottom:14px">Heal</button><button class="play" data-a="Horse" style="left:132px;bottom:70px">Horse</button>
+<div id="menu"><button class="play" data-a="Inventory">Bag</button><button data-a="Pause">Menu</button></div></div></div>
+<header><h1>Dead Man's Draw</h1><button id="full">Full screen</button></header>
+<main><div class="cols"><section><h2>Keyboard and mouse</h2><dl><dt>A D</dt><dd>walk</dd><dt>Space</dt><dd>jump</dd><dt>S</dt><dd>crouch behind cover</dd><dt>Shift</dt><dd>dodge roll</dd><dt>C</dt><dd>run</dd><dt>Mouse</dt><dd>aim, left button fires, right button steadies</dd><dt>R</dt><dd>reload</dd><dt>E</dt><dd>talk, open, enter</dd></dl></section>
+<section><h2>More keys</h2><dl><dt>X</dt><dd>draw or holster</dd><dt>Q Z</dt><dd>change weapon</dd><dt>F</dt><dd>use the quick item</dd><dt>G</dt><dd>throw</dd><dt>H</dt><dd>whistle for your horse</dd><dt>I J M</dt><dd>bag, journal, map</dd><dt>P</dt><dd>pause and settings</dd></dl></section>
+<section><h2>About this build</h2><p>This is the same game code as the Unity project, running in your browser for a quick look. An Xbox-style controller works too. On a phone, turn it sideways.</p></section></div></main>
+<script type="module" src="main.js"></script></body></html>

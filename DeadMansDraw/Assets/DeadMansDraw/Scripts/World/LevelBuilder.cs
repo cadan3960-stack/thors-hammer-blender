@@ -10,24 +10,28 @@ namespace DeadMansDraw
         {
             var g = new GameObject(s); g.layer = layer; g.transform.SetParent(root, false); g.transform.position = new Vector3(Mathf.Round(x), Mathf.Round(y), 0); var r = g.AddComponent<SpriteRenderer>(); r.sprite = Art.Get(s); r.sortingOrder = order; r.flipX = flip; r.sharedMaterial = layer == CameraManager.LGlow ? Art.AddMat : Art.SpriteMat; return r;
         }
-        static GameObject MeshObj(string n, List<Vector3> v, List<Vector2> uv, List<int> t, string tex, int order)
+        static GameObject MeshObj(string n, List<Vector3> v, List<Vector2> uv, List<int> t, string tex, int order, List<Color32> c = null)
         {
-            var g = new GameObject(n); g.transform.SetParent(root, false); var m = new Mesh(); m.SetVertices(v); m.SetUVs(0, uv); var c = new List<Color32>(); for (int i = 0; i < v.Count; i++) c.Add(Color.white); m.SetColors(c); m.SetTriangles(t, 0); m.RecalculateBounds(); g.AddComponent<MeshFilter>().sharedMesh = m; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = Art.NewMat("DMDSprite", Art.Tex(tex)); r.sortingOrder = order; return g;
+            var g = new GameObject(n); g.transform.SetParent(root, false); var m = new Mesh(); m.SetVertices(v); m.SetUVs(0, uv); if (c == null) { c = new List<Color32>(); for (int i = 0; i < v.Count; i++) c.Add(Color.white); } m.SetColors(c); m.SetTriangles(t, 0); m.RecalculateBounds(); g.AddComponent<MeshFilter>().sharedMesh = m; var r = g.AddComponent<MeshRenderer>(); r.sharedMaterial = Art.NewMat("DMDSprite", Art.Tex(tex)); r.sortingOrder = order; return g;
         }
+        static readonly float[] Depth = { 0, 14, 60, 150, 900 }; static readonly Color32[] Shade = { new Color32(255, 255, 255, 255), new Color32(226, 220, 224, 255), new Color32(160, 148, 158, 255), new Color32(92, 80, 94, 255), new Color32(60, 50, 62, 255) };
         static void Terrain(LevelData lv)
         {
-            var v = new List<Vector3>(); var uv = new List<Vector2>(); var t = new List<int>(); var v2 = new List<Vector3>(); var uv2 = new List<Vector2>(); var t2 = new List<int>(); float u = 0; var pts = new List<Vector2>(lv.terrain); pts.Insert(0, new Vector2(lv.left - 400, pts[0].y)); pts.Add(new Vector2(lv.right + 400, pts[pts.Count - 1].y)); const float bot = -420;
+            var v = new List<Vector3>(); var uv = new List<Vector2>(); var t = new List<int>(); var v2 = new List<Vector3>(); var uv2 = new List<Vector2>(); var t2 = new List<int>(); float u = 0; var pts = new List<Vector2>(lv.terrain); pts.Insert(0, new Vector2(lv.left - 400, pts[0].y)); pts.Add(new Vector2(lv.right + 400, pts[pts.Count - 1].y)); var c = new List<Color32>();
             for (int i = 0; i + 1 < pts.Count; i++)
             {
-                var a = pts[i]; var b = pts[i + 1]; int k = v.Count; v.Add(new Vector3(a.x, bot)); v.Add(a); v.Add(b); v.Add(new Vector3(b.x, bot)); foreach (var q in new[] { new Vector2(a.x, bot), a, b, new Vector2(b.x, bot) }) uv.Add(new Vector2(q.x / 256, q.y / 128)); t.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3 });
+                var a = pts[i]; var b = pts[i + 1]; int k;
+                // earth darkens with depth below the surface, whatever the slope
+                for (int d = 0; d + 1 < Depth.Length; d++) { k = v.Count; float d0 = Depth[d], d1 = Depth[d + 1]; foreach (var q in new[] { new Vector2(a.x, a.y - d1), new Vector2(a.x, a.y - d0), new Vector2(b.x, b.y - d0), new Vector2(b.x, b.y - d1) }) { v.Add(q); uv.Add(new Vector2(q.x / 256, q.y / 128)); } c.Add(Shade[d + 1]); c.Add(Shade[d]); c.Add(Shade[d]); c.Add(Shade[d + 1]); t.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3 }); }
                 float dx = b.x - a.x, len = (b - a).magnitude; if (dx < 1 || Mathf.Abs(b.y - a.y) / dx > 2.2f) continue; k = v2.Count; float u1 = u + len / 256; v2.Add(a + new Vector2(0, -12)); v2.Add(a + new Vector2(0, 8)); v2.Add(b + new Vector2(0, 8)); v2.Add(b + new Vector2(0, -12)); uv2.Add(new Vector2(u, 0)); uv2.Add(new Vector2(u, 1)); uv2.Add(new Vector2(u1, 1)); uv2.Add(new Vector2(u1, 0)); u = u1; t2.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3 });
             }
-            MeshObj("Terrain", v, uv, t, "gr_" + lv.ground, 240); MeshObj("Terrain edge", v2, uv2, t2, "ge_" + lv.ground, 250);
+            MeshObj("Terrain", v, uv, t, "gr_" + lv.ground, 240, c); MeshObj("Terrain edge", v2, uv2, t2, "ge_" + lv.ground, 250);
         }
         public static void Build(WorldManager w, LevelData lv, Transform parent, GameState gs)
         {
             W = w; root = parent; var col = w.col = new CollisionWorld { left = lv.left, right = lv.right }; col.terrain.AddRange(lv.terrain);
-            if (lv.interior && !string.IsNullOrEmpty(lv.room)) { var g = new GameObject("Room"); g.transform.SetParent(root, false); g.transform.position = new Vector3(0, -40, 0); var r = g.AddComponent<SpriteRenderer>(); r.sprite = Art.Whole(lv.room); r.sortingOrder = -500; r.sharedMaterial = Art.SpriteMat; } else Terrain(lv);
+            if (lv.interior && !string.IsNullOrEmpty(lv.room)) { var g = new GameObject("Room"); g.transform.SetParent(root, false); g.transform.position = new Vector3(0, -40, 0); var r = g.AddComponent<SpriteRenderer>(); r.sprite = Art.Whole(lv.room); r.sortingOrder = -500; r.sharedMaterial = Art.SpriteMat; float rw = Art.Size(r.sprite).x; foreach (float ex in new[] { 0f, rw * 2 }) { /* the walls run on past a small room, so a wide view never shows a bare edge */ var g2 = new GameObject("Room edge"); g2.transform.SetParent(root, false); g2.transform.position = new Vector3(ex, -40, 0); var r2 = g2.AddComponent<SpriteRenderer>(); r2.sprite = r.sprite; r2.flipX = true; r2.sortingOrder = -501; r2.sharedMaterial = Art.SpriteMat; r2.color = new Color(.45f, .42f, .45f, 1); }
+                if (lv.room != "room_ghost") { float bay = Mathf.Abs(rw - 660) < 2 ? 165 : 160; for (float lx = bay; lx < rw - bay * .5f; lx += bay) { W.AddLight(new Vector2(lx, 118), 170, "warm", .14f, false); W.AddGlow(new Vector2(lx, 121), .62f, new Color(1, .7f, .3f, .55f), true); } } } else Terrain(lv);
             for (int i = 0; i < lv.objects.Count; i++) Place(lv.objects[i], lv, gs, lv.id + "#" + i);
         }
         static string[] D(Placement p) { return (p.data ?? "").Split('|'); }

@@ -24,7 +24,7 @@ class Bot
             if (S.deaths != deaths) { deaths = S.deaths; Say("DIED. " + F(G, "deathWhy") + " boss=" + (G.bosses.active == null ? "-" : G.bosses.active.title + " " + (int)G.bosses.active.hp + "/" + (int)G.bosses.active.maxHp) + " heals=" + Heals); nav = null; }
             foreach (var m in S.missions) if (m.done && doneSeen.Add(m.id)) Say("MISSION DONE " + m.id);
             var cur = MissionManager.Current; string st = (cur?.id ?? "-") + ":" + (cur?.stage ?? 0); if (st != stage) { stage = st; stuckT = 0; var o = MissionManager.CurrentObjective; Say("-> " + st + " " + (o?.text ?? "")); } else if (G.mode == GameMode.Playing) stuckT += Program.Dt;
-            if (stuckT > (mainOnly ? 240 : 600)) { Say("STUCK on " + stage + " at x=" + (int)P.body.pos.x + " y=" + (int)P.body.pos.y + " goal=" + goalNote + " dlg=" + DialogueManager.I.Active + " busy=" + G.Busy + " top=" + (UIManager.I.Top?.GetType().Name ?? "-") + " duel=" + G.duel.phase + " screenT=" + screenT + " combat=" + W.InCombat + " near=" + (W.Nearest()?.label ?? "-") + " path=" + (path == null ? "null" : pi + "/" + path.Count + (pi < path.Count ? " " + path[pi].k + path[pi].from + path[pi].to : "")) + " actors=" + string.Join(",", W.actors.Where(a => a != P).Select(a => a.displayName + "@" + (int)a.body.pos.x + (a.dead ? "x" : "") + (a is EnemyActor e ? e.mind.ToString()[..3] : "")))); break; }
+            if (stuckT > (mainOnly ? 240 : 600)) { Say("STUCK on " + stage + " at x=" + (int)P.body.pos.x + " y=" + (int)P.body.pos.y + " goal=" + goalNote + " dlg=" + DialogueManager.I.Active + " busy=" + G.Busy + " top=" + (UIManager.I.Top?.GetType().Name ?? "-") + " duel=" + G.duel.phase + " screenT=" + screenT + " combat=" + W.InCombat + " near=" + (W.Nearest()?.label ?? "-") + " P[gr=" + P.body.grounded + " climb=" + P.climbing + " roll=" + P.rolling + " ledge=" + (P.body.ledge != null) + " v=" + P.body.vel + " mounted=" + P.mounted + " ctl=" + G.PlayerHasControl + " stuckN=" + stuckN + "] path=" + (path == null ? "null" : pi + "/" + path.Count + (pi < path.Count ? " " + path[pi].k + path[pi].from + path[pi].to : "")) + " actors=" + string.Join(",", W.actors.Where(a => a != P).Select(a => a.displayName + "@" + (int)a.body.pos.x + (a.dead ? "x" : "") + (a is EnemyActor e ? e.mind.ToString()[..3] : "")))); break; }
             if (S.Has("ledger_burned") && G.mode == GameMode.Playing && doneSeen.Contains("balance")) { ended = true; if (mainOnly) break; }
             if (S.wanted > wantedWas) Say("WANTED " + S.wanted + " flags: bounty $" + S.bountyOnHead + " foe=" + (foe?.displayName ?? "-") + " combat=" + W.InCombat + " wounded near=" + string.Join(",", W.actors.Where(a => a is NPCController && F(a, "wounded") is true).Select(a => a.displayName))); wantedWas = S.wanted;
             hold.Clear(); GameInput.UsingInjectedAim = false; Think(ref sideNow); Apply(); G.Step(Program.Dt); Host.Frame(Program.Dt); frame++;
@@ -116,14 +116,15 @@ class Bot
     }
     void UseAt(Vector2 at, string note, float reach = 12)
     {
-        if (!Go(at, reach, note)) return; var n = W.Nearest(); if (W.InCombat) return; if (n != null && Mathf.Abs(n.pos.x - at.x) < (note.StartsWith("door") || note.StartsWith("inspect") || note == "chest" ? 3 : 40)) { if (frame % 8 == 0) Tap(Act.Interact); } else if (n == null) { reach = 2; Go(at, 2, note + " (closer)"); } else Go(at, 1, note + " (past " + n.Label + ")");
+        if (!Go(at, reach, note)) return; var n = W.Nearest(); if (W.InCombat) return; if (n != null && Mathf.Abs(n.pos.x - at.x) < (note.StartsWith("door") || note.StartsWith("inspect") || note == "chest" ? 3 : note.StartsWith("talk") ? 8 : 40)) { if (frame % 8 == 0) Tap(Act.Interact); } else if (n == null) { reach = 2; Go(at, 2, note + " (closer)"); } else Go(at, 1, note + " (past " + n.Label + ")");
     }
     /// <summary>True once there.</summary>
     bool Go(Vector2 t, float tol, string note, float dy = 46)
     {
-        goalNote = note; if (P.mounted && note != "ride") { Tap(Act.Interact); return false; } var p = P.body.pos; if (Mathf.Abs(t.x - p.x) <= tol && (Mathf.Abs(t.y - p.y) <= dy) && P.body.grounded) return true; if (P.mounted || P.climbing && path == null) { Hold(Act.Up); return false; }
-        if (Mathf.Abs(p.x - lastX) > 6) { lastX = p.x; moveT = T; } bool stuck = T - moveT > 2.5f; bool grounded = P.body.grounded && !P.rolling;
-        if (path == null || pi >= path.Count || (pathGoal - t).magnitude > 30 || stuck || T - legT > 3.5f) { if (!grounded && !P.climbing) return false; if (stuck) { moveT = T; if (R.Next(3) == 0) { Tap(Act.Jump); Hold(R.Next(2) == 0 ? Act.Left : Act.Right); return false; } } nav = new Nav(W.col, p, q => Mathf.Abs(q.x - t.x) < tol + 4 && Mathf.Abs(q.y - t.y) < dy); pathGoal = t; legT = T; pi = 0; if (!nav.Near(t, Mathf.Max(14, tol + 8), dy, out int key)) { nav.Near(t, 400, 600, out key); } path = key >= 0 ? nav.Path(key) : null; if (path == null || path.Count == 0) { Hold(t.x > p.x ? Act.Right : Act.Left); return false; } }
+        if (note + W.level.id != loopNote) { loopNote = note + W.level.id; loopT = T; } else if (T - loopT > 45 && W.level.interior == false) { loopT = T - 20; wanderT = T + 3; wanderA = R.Next(2) == 0 ? Act.Left : Act.Right; path = null; }
+        goalNote = note; if (P.mounted && note != "ride") { Tap(Act.Interact); return false; } var p = P.body.pos; if (Mathf.Abs(t.x - p.x) <= tol && (Mathf.Abs(t.y - p.y) <= dy) && P.body.grounded) return true; if (P.mounted || P.climbing && path == null && T >= wanderT) { Hold(Act.Up); return false; }
+        if (Mathf.Abs(p.x - lastX) > 6) { lastX = p.x; moveT = T; } if (T < wanderT) { Hold(wanderA); if (R.Next(25) == 0) Tap(Act.Jump); return false; } bool stuck = T - moveT > 2.5f; bool grounded = P.body.grounded && !P.rolling;
+        if (path == null || pi >= path.Count || (pathGoal - t).magnitude > 30 || stuck || T - legT > 3.5f) { if (!grounded && !P.climbing) return false; if (stuck) { moveT = T; if (++stuckN % 4 == 0) { wanderT = T + 2; wanderA = R.Next(2) == 0 ? Act.Left : Act.Right; path = null; return false; } if (R.Next(3) == 0) { Tap(Act.Jump); Hold(R.Next(2) == 0 ? Act.Left : Act.Right); return false; } } nav = new Nav(W.col, p, q => Mathf.Abs(q.x - t.x) < tol + 4 && Mathf.Abs(q.y - t.y) < dy); pathGoal = t; legT = T; pi = 0; if (!nav.Near(t, Mathf.Max(14, tol + 8), dy, out int key)) { nav.Near(t, 400, 600, out key); } path = key >= 0 ? nav.Path(key) : null; if (path == null || path.Count == 0) { Hold(t.x > p.x ? Act.Right : Act.Left); return false; } }
         var e = path[pi]; switch (e.k)
         {
             case Nav.K.Walk: if ((e.to.x - p.x) * e.dir <= 0 || !grounded && Mathf.Abs(e.to.y - p.y) < 8 && Mathf.Abs(e.to.x - p.x) < 4) { pi++; legT = T; if (pi < path.Count) Go2(path[pi], p, grounded); } else Hold(e.dir > 0 ? Act.Right : Act.Left); break;
@@ -131,7 +132,7 @@ class Bot
         }
         return false;
     }
-    bool launched; float launchT;
+    string loopNote = ""; float loopT; int stuckN; float wanderT; Act wanderA; bool launched; float launchT;
     void Go2((Nav.K k, int dir, Vector2 from, Vector2 to) e, Vector2 p, bool grounded)
     {
         Act d = e.dir > 0 ? Act.Right : Act.Left; void Next() { pi++; legT = T; launched = false; } switch (e.k)

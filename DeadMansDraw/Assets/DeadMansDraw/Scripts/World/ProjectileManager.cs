@@ -29,7 +29,7 @@ namespace DeadMansDraw
                     p.fuse -= dt; if (Rng.Chance(dt * 40)) Particles.I.Dot(a + new Vector2(6, 6), new Vector2(Rng.Range(-20, 20), Rng.Range(10, 60)), .25f, 1.6f, new Color(1, .8f, .3f), 60, true, false); float g = w.col.FloorBelow(b.x, a.y) + 3; if (b.y < g) { b.y = g; p.v = new Vector2(p.v.x * .45f, -p.v.y * .3f); if (Mathf.Abs(p.v.y) < 40) p.v.y = 0; } p.p = b; if (p.fuse <= 0) { p.live = false; w.Explode(b, 74, p.damage, p.owner); } continue;
                 }
                 float best = 2; Actor target = null; if (w.col.Ray(a, b, out float tw, out Box box, p.owner != null && p.start == a ? p.owner.body.pos.x : p.owner != null ? p.owner.body.pos.x : float.NaN)) best = tw; else box = null;
-                foreach (var t in w.actors) { if (!Hostile(p, t) || p.hit.Contains(t)) continue; if (t is NPCController && w.threat > 0) continue; /* in a gunfight, bystanders keep their heads down */ if (t.invuln > 0 && t.team == Team.Player) { if (CollisionWorld.HitRect(a, b, t.Hitbox, out _)) t.OnNearMiss(); continue; } if (CollisionWorld.HitRect(a, b, t.Hitbox, out float u) && u < best) { best = u; target = t; } }
+                foreach (var t in w.actors) { if (!Hostile(p, t) || p.hit.Contains(t)) continue; if (t is NPCController && (w.InCombat || GameManager.I.range.Active)) continue; /* in a gunfight, bystanders keep their heads down */ if (t.invuln > 0 && t.team == Team.Player) { if (CollisionWorld.HitRect(a, b, t.Hitbox, out _)) t.OnNearMiss(); continue; } if (CollisionWorld.HitRect(a, b, t.Hitbox, out float u) && u < best) { best = u; target = t; } }
                 var d = p.v.normalized; var at = a + (b - a) * Mathf.Min(1, best);
                 if (target != null)
                 {

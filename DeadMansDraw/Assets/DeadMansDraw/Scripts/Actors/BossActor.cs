@@ -133,6 +133,7 @@ namespace DeadMansDraw
                 case "walk": moveX = facing * data.walkSpeed * 1.8f; AimAtPlayer(220, dt); puppet.alpha = .55f + .3f * Mathf.Sin(st * 9); if (ad < 64) { puppet.alpha = 1; Next("melee"); } if (st > 2) { puppet.alpha = 1; Next("toll"); } break;
             }
         }
+        public void SkipToDuel() { hp = maxHp * .3f; phase = 3; OnPhase(3); }
         protected override void OnPhase(int p) { puppet.alpha = 1; if (p == 2) { Say("Every plot in this yard is paid for. Yours most of all.", 3.4f); State.weather = "fog"; State.weatherLeft = 200; Next("raise"); } else { awaitingDuel = true; Next("idle"); untargetable = true; graves.Clear(); foreach (var a in W.actors) if (a is EnemyActor e && e.HasTag("adds") && !e.dead) e.TakeHit(new Hit { damage = 999, dir = Vector2.up, source = this }); GameManager.I.bosses.BeginFinalDuel(this); } }
         public override void DrawFx(QuadBatch w, QuadBatch g, Sprite white) { foreach (var q in graves) { float k = Mathf.Clamp01(q.t / 1.0f); w.Sprite(Art.Get(q.open ? "coffin_open" : "coffin"), q.p + new Vector2(0, -60 * (1 - k)), q.open ? 0 : Mathf.Sin(q.t * 40) * 2, 1, 1, new Color(1, 1, 1, Mathf.Clamp01(4 - q.t))); g.Sprite(Art.Get("glow_s"), q.p + Vector2.up * 8, 0, 2, .8f, new Color(.4f, .95f, .8f, .5f * (1 - k * .5f))); } }
     }
