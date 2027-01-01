@@ -10,7 +10,7 @@ from multiprocessing import Pool
 OUT=os.path.join(HERE,'../../../Assets/DeadMansDraw/Resources/Art'); CACHE=os.path.join(HERE,'__pycache__/art')
 def dep(*f): return hashlib.md5(b''.join(open(os.path.join(HERE,x),'rb').read() for x in f)).hexdigest()[:12]
 BASE=('sculpt.cpp','sculpt.py')
-DEPS=dict(char=BASE+('body.py','cast.py','../rig.py'),arms=BASE+('body.py','cast.py','studio.py'),face=BASE+('body.py','cast.py'),gun=BASE+('body.py','guns.py'),horse=BASE+('steed.py',),prop=BASE+('things.py',),house=BASE+('houses.py','things.py'),studio=BASE+('body.py','cast.py','guns.py','things.py','houses.py','studio.py','terrain.py'),land=('terrain.py','terrain.cpp','houses.py','things.py')+BASE)
+DEPS=dict(char=BASE+('body.py','cast.py','../rig.py'),arms=BASE+('body.py','cast.py','studio.py'),face=BASE+('body.py','cast.py'),gun=BASE+('body.py','guns.py','studio.py'),horse=BASE+('steed.py',),prop=BASE+('things.py',),house=BASE+('houses.py','things.py'),studio=BASE+('body.py','cast.py','guns.py','things.py','houses.py','studio.py','terrain.py'),land=('terrain.py','terrain.cpp','houses.py','things.py')+BASE)
 def trim(t):
     im,pv,ppu=t; b=im.getbbox() or (0,0,1,1); return im.crop(b),(pv[0]-b[0],pv[1]-(im.height-b[3])),ppu
 def make(job):

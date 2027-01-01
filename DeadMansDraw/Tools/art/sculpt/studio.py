@@ -64,8 +64,9 @@ def eyes(name):
         for k in range(2): crease((-44,25+k*8,24),(44,24+k*8,24),.7,2.4)
         for k in range(70): x,y=R.uniform(-100,100),R.uniform(-26,24); m.ball(q(x,y,0)+q(0,0,24-abs(x)*.18),(R.uniform(.25,.6),)*3,sk,op=1,blend=.5) if abs(abs(x)-52)>30 else None
         hc=M(L['beardc'] if L['hair'] is None else L['hair'],'hair',.5,.2)
+        hx0=112 if fem or 'long' in X else 127
         for s in(-1,1):
-            m.part(); [chain([q(s*(112+k*4.4),40,14-k*2),q(s*(110+k*4.6+R.uniform(-2,2)),4,12-k*2),q(s*(114+k*4.8+R.uniform(-4,4)),-34,6-k*2)],(3.2,3.4,2.6),hc,blend=.8) for k in range(13)]
+            m.part(); [chain([q(s*(hx0+k*4.4),40,14-k*2),q(s*(hx0-2+k*4.6+R.uniform(-2,2)),4,12-k*2),q(s*(hx0+2+k*4.8+R.uniform(-4,4)),-34,6-k*2)],(3.2,3.4,2.6),hc,blend=.8) for k in range(13)]
     if 'scar' in X: sc=M('#d8806a','skin',.3,.3,light=1.3); m.part(); chain([q(36,26,30),q(41,13,32),q(45,8,30)],(1.1,1.7,1.0),sc); chain([q(53,-13,26),q(58,-22,26),q(62,-32,24)],(1.0,1.7,1.2),sc)
     if 'glasses' in X:
         for s in(-1,1): m.part(); m.arc(q(s*52,-2,34),25,1.3,3.15,GOLD,sq=.78)
@@ -201,7 +202,7 @@ def field(W,H,B,cols,seed=0,rough=.25,th=.5,hot=1.0,sh=.0,n=10):
     f+=noise(H,W,seed,W/40+1,W/40+1)*rough*.5*np.clip(f*2,0,1)+noise(H,W,seed+1,W/16+1,W/16+1)*rough*.5*np.clip(f*2,0,1); z=gaussian_filter(z,3.2 if sh else 1.2)*(1.3 if sh else 1)+np.abs(noise(H,W,seed+2,3.4,3.4))*rough*(2.6 if sh else 1.5); gx=np.roll(z,-1,1)-np.roll(z,1,1); gy=np.roll(z,-1,0)-np.roll(z,1,0); m=f>th; v=np.clip((f-th)*hot+sh*(.42+gy*.16-gx*.10),0,.999); p=smooth(pal(*cols),n); o=np.zeros((H,W,4),np.uint8); o[...,:3]=p[np.clip(np.floor(v*n+dz(H,W)*.8),0,n-1).astype(int)]; o[m,3]=255; return Image.fromarray(o)
 def effects():
     O={}
-    for f,(l,w) in enumerate(((54,15),(70,20),(38,12))):
+    for f,(l,w) in enumerate(((38,11),(50,15),(27,9))):
         R=R_(f+2); B=[(14,34,15,1.3),(20,34,13,1.1)]
         for k in range(9): a=(k-4)*.34*(1+.1*R.rand()); L=l*(1-.11*abs(k-4)**1.2)*R.uniform(.8,1.05); B+=[(12+L*t*math.cos(a),34-L*t*math.sin(a)*.8,(1-t)*9+1.6,1.0) for t in np.linspace(.15,1,12)]
         B+=[(12+18*math.cos(a),34+18*math.sin(a),3.5,.8) for a in(2.2,-2.2,1.5,-1.5)]; O[f'muzzle_{f}']=(field(96,68,B,FIRE,f,.18,.42,.62),(10,34),2)
@@ -327,7 +328,7 @@ def panels():
     m=Model(); oc=[(25,11),(11,25),(-11,25),(-25,11),(-25,-11),(-11,-25),(11,-25),(25,-11)]; pts=[A_((x*.96,y*.96,0)) for x,y in oc]; m.poly((0,0,-3),[(x*.96,y*.96) for x,y in oc],.6,M('#241824','none',0)); wd=M('#8a5a34','wood',.15,.3,light=2)
     for a_,b_ in zip(pts,pts[1:]+pts[:1]): m.part(); m.limb(a_,b_,2.5,2.5,wd); m.part(); m.limb(a_*.90+A_((0,0,1)),b_*.90+A_((0,0,1)),.8,.8,GOLD)
     for p_ in pts: m.part(); m.ball(p_+A_((0,0,2)),1.7,BRASS)
-    O['hudframe']=(bake(m,56,56,28,28,pitch=0,l=(-.4,.6,.7)),(56,56),2); O['white']=(Image.new('RGBA',(4,4),(255,255,255,255)),(2,2),1); return O
+    hf=np.array(bake(m,56,56,28,28,pitch=0,l=(-.4,.6,.7))); hy,hx=np.mgrid[0:112,0:112]-55.5; ho=np.maximum(np.maximum(abs(hx),abs(hy)),(abs(hx)+abs(hy))*.7071); hf[ho<42]=0; O['hudframe']=(Image.fromarray(hf),(56,56),2); O['white']=(Image.new('RGBA',(4,4),(255,255,255,255)),(2,2),1); return O
 def worldmap():
     """The Frontier on parchment, with sculpted hills, mesas, woods and ruins."""
     W,H=1120,560; Y,X=np.mgrid[0:H,0:W].astype(float); e=np.minimum(np.minimum(X,W-1-X),np.minimum(Y,H-1-Y)); rag=e-5-noise(H,W,2,5,5)*2.4-np.clip(noise(H,W,12,14,14)-1.3,0,9)*9; v=.72+noise(H,W,3,40,60)*.045+noise(H,W,5,2,3)*.022-.42*np.exp(-np.maximum(rag,0)/15); fold=np.minimum(np.abs(X-W/3),np.abs(X-2*W/3)); v-=.07*np.exp(-(fold/2.2)**2); v+=.04*np.exp(-((fold-4)/2)**2); v-=.06*np.exp(-((Y-H/2)/2.2)**2)
@@ -358,6 +359,6 @@ def worldmap():
 def weapons(n):
     """Tintable layers for the workbench (big) and for the hand, trimmed, with the pivot on the trigger axis."""
     O={}
-    for size,ppg,ol in(('big',2.,1),('hand',.56,1)):
+    for size,ppg,ol in(('big',2.,1),('hand',.43 if guns.ALL[n][0]=='r' else .50,1)):
         for k,i in guns.layers(n,ppg,outline=ol).items(): O[f'w_{n}_{k}_{size}']=(i,(guns.CX*ppg,guns.CY*ppg),2)
     return O

@@ -50,8 +50,8 @@ def head(m,L,c,F,P):
     for z in(-1,1):
         m.ball(q(2.75,-.5,z*2.05),(1.15,1.0,1.1),sk,B,blend=1.0)                       # cheekbone
         m.limb(q(-.6,-2.9,z*ja*.86),q(1.9,-4.0,z*1.5),.95,.9,sk,blend=.9)             # jaw line
-        m.ball(q(3.55,.9,z*1.65),(.95,.8,1.05),sk,B,op=1,blend=.55)                    # eye socket
-        m.limb(q(3.75,1.75,z*.5),q(3.25,1.95,z*2.6),.5,.42,sk,blend=.5)               # brow ridge
+        m.ball(q(3.55,.9,z*1.65),(.95,.8,1.05) if not P.get('open') else (.62,.95,1.15),sk,B,op=1,blend=.55)                    # eye socket
+        wo=.42 if P.get('open') else 0; m.limb(q(3.75-wo*.7,1.75+wo,z*.5),q(3.25-wo*.7,1.95+wo,z*2.6),.5-wo*.3,.42-wo*.3,sk,blend=.5)               # brow ridge
         m.ball(q(-.75,-.1,z*3.75),(.95,1.35,.42),sk,B,blend=.25); m.ball(q(-.6,-.1,z*4.15),(.45,.75,.22),sk,B,op=1,blend=.15)
     m.limb(q(3.75,1.3),q(5.15,-.75),.42,.62,sk,blend=.45); m.ball(q(5.1,-.95),(.72,.6,.72),sk,B,blend=.4)
     for z in(-1,1): m.ball(q(4.55,-1.15,z*.72),(.58,.48,.42),sk,B,blend=.3); m.ball(q(4.9,-1.5,z*.36),(.3,.2,.2),INK,B,op=2,on=sk)
@@ -64,19 +64,19 @@ def head(m,L,c,F,P):
     m.part()
     for z in(-1,1):
         if 'patch' in X and z>0: continue
-        WH=M('#a8927e','none',0,0,0,dark=.6,light=1.1,contrast=.6) if P.get('small') else WHITE; e=q(2.95,.62,z*1.72); m.ball(e,1.26,GLOW if 'glow' in X else WH,B)
+        WH=M('#a8927e','none',0,0,0,dark=.6,light=1.1,contrast=.6) if P.get('small') else WHITE; e=q(2.95+(.30 if P.get('open') else 0),.62,z*1.72); nar=.10+P['mood']*.25+(0 if fem else .18)+((.34 if not fem else .22) if P.get('open') else 0)
+        if not P['blink']: m.ball(e+f*.02+u*.02,1.40,sk,B); m.box(e+f*.9+u*(.0-P['mood']*.05),(1.1,.78-nar*.5,1.35),sk,(nrm(f),u,s),op=1,ro=.25)   # lids first: a shell with a slit, then the eye set into it
+        m.ball(e,1.26,GLOW if 'glow' in X else WH,B)
         if P['blink']: m.ball(e+f*.05,1.34,sk,B)
         else:
             ir=GLOW if 'glow' in X else M(L['eye'],'none',0,.2,0,dark=.5,contrast=.7); g=f*.98; lk=nrm(f+s*.10+u*-.02)
-            m.ball(e+lk*1.08,(.5,.68,.68),ir,(lk,u,np.cross(lk,u)),op=2,on=WH)
-            if 'glow' not in X: m.ball(e+lk*1.22,(.34,.34,.34),INK,(lk,u,np.cross(lk,u)),op=2,on=ir)
-            nar=.10+P['mood']*.25+(0 if fem else .18)
-            m.ball(e+f*.02+u*.02,1.38,sk,B); m.box(e+f*.9+u*(.0-P['mood']*.05),(1.1,.78-nar*.5,1.5),sk,(nrm(f),u,s),op=1,ro=.1)  # lids: a shell with a slit
+            m.ball(e+lk*1.08,(.5,.60,.60),ir,(lk,u,np.cross(lk,u)),op=2,on=WH)
+            if 'glow' not in X: [m.ball(e+lk*1.2,(.4,.31,.31),INK,(lk,u,np.cross(lk,u)),op=2,on=o_) for o_ in(WH,ir)]
             m.limb(e+f*1.16+u*(.72-nar*.5)-s*.95,e+f*1.16+u*(.72-nar*.5)+s*.95,.15 if fem else .11,.13 if fem else .11,INK)
         if not P['blink'] and 'glow' not in X: m.ball(e+nrm(f+u*.35+s*.35)*1.24,(.2,.16,.16),Mat(np.tile(A_((255,250,236.)),(3,1)),emit=1),B)
     # brows
     hr=hairm(L['beardc'] if L['hair'] is None else L['hair'],); m.part()
-    for z in(-1,1): m.limb(q(4.1,1.75-P['mood']*.2+(.2 if fem else 0),z*.65),q(3.55,2.15+(.15 if fem else 0),z*2.6),.24 if fem else .40,.16 if fem else .26,hr)
+    for z in(-1,1): bo=.52 if P.get('open') else 0; m.limb(q(4.1,1.75+bo-P['mood']*.2+(.2 if fem else 0),z*.65),q(3.55,2.15+bo+(.15 if fem else 0),z*2.6),.24 if fem else .40,.16 if fem else .26,hr)
     if L['age']:
         for z in(-1,1): m.limb(q(4.25,-1.3,z*1.25),q(3.55,-2.9,z*1.75),.13,.1,sk,op=1,blend=.2); m.limb(q(3.9,-.25,z*.9),q(3.5,-.2,z*2.3),.1,.1,sk,op=1,blend=.15)
     # hair and beard
@@ -90,11 +90,15 @@ def head(m,L,c,F,P):
         if 'bun' in X: m.ball(q(-5.3,2.2),(2.3,2.5,2.5),h,(u,f,s),blend=.5); m.arc(q(-4.6,1.9),2.1,.3,3.1,GOLD,(u,s,f))
         if L['hat']=='none':
             w=.5 if fem else 0
-            m.ball(q(-.9,2.3),(4.95,4.75+w*.6,4.5),h,(f,u,s),blend=.6)
-            for k in range(10):                                # swept-back locks from a side parting
-                z=-3.7+k*.82; e=abs(z-1.5); top=7.0+w-z*z*.135-.25*(k%2); r=.62+.14*((k*5)%4)/3; zz=z*1.04; pts=[q(3.75-z*z*.05,3.1-.05*z*z,z*.9),q(2.6-z*z*.05,top-1.1,zz),q(.1,top-.1,zz),q(-3.3,top-1.6,zz),q(-5.3,top-5.4-(k%3)*.5,zz*.9)]
-                for a,b in zip(pts,pts[1:]): m.limb(a,b,r,r*.9,h,blend=.22)
-            for z in(-1,1): m.limb(q(.6,2.8,z*3.9),q(.5,-.4,z*3.85),.7,.35,h,blend=.3)
+            m.ball(q(-1.3,2.3),(4.75,4.6+w*.6,4.45),h,(f,u,s),blend=.6)
+            bun='bun' in X; N=30; part=0.0 if bun else 1.5; hl=M(L['hair'],'hair',.22,.30,light=1.9); hd=M(rgbhex(rgb(L['hair'])*.74),'hair',.22,.16)
+            for k in range(N):      # fine locks combed away from the parting, every third one a darker or lighter strand
+                z0=-4.0+8.0*(k+.5)/N; d=z0-part; sg=1 if d>=0 else -1; e=min(1,abs(d)/4.2); j=((k*7)%5-2)*.07; r=.34+.10*((k*3)%4)/3; top=6.95+w-.30*e+j*.6
+                if bun: pts=[q(2.75-.5*e,4.5-1.7*e,part+sg*(.15+3.2*e)),q(1.6-.6*e,top-.5-2.1*e*e,part+sg*(.2+4.1*e)),q(-.8,top-.1-3.1*e*e,part+sg*(.2+4.6*e)),q(-3.6,top-1.9-1.9*e*e,sg*3.3*e),q(-5.2,2.5+j*3,sg*1.2*e)]
+                else: pts=[q(3.05-.75*e+j*3,4.1-1.1*e+j,part+d*.84),q(2.0-.5*e,top-.35-1.1*e*e,part+d*1.0),q(.2,top+.05-1.9*e*e,part+d*1.10),q(-3.2,top-1.5-1.6*e*e,part*.6+d*1.02),q(-5.0,top-5.0-.8*e+j*4,part*.4+d*.86),q(-4.3,-2.4+j*5,d*.72+part*.3)]
+                rs=[r*.45,r,r*1.05,r,r*.85,r*.5]; [m.limb(a_,b_,ra,rb,(h,hl,hd)[k%3],blend=.30) for a_,b_,ra,rb in zip(pts,pts[1:],rs,rs[1:])]
+            for z in(-1,1):
+                for k in range(3): m.limb(q(1.3-k*.55,3.0,z*3.75),q(1.0-k*.5,-.6-(1-bun)*.5*k,z*(3.9-.05*k)),.42,.22,(h,hd,hl)[k],blend=.25)
         # keep the face clear of the hair volume
         m.ball(q(5.5,-.9),(4.0,4.1,3.55),sk,B,op=2,on=h)
     bd=L['beard']; hb=M(L['beardc'],'hair',.24,.2); m.part()
@@ -165,7 +169,7 @@ def hat(m,L,c,F,P):
         for i in range(11):      # lace veil: a diagonal net hung from the brim
             for d in(-1,1): a=-1.5+i*.3; a2=a+d*.55; m.limb(q(6.0*math.cos(a),2.6,5.6*math.sin(a)),q(5.5*math.cos(a2),-4.2,5.1*math.sin(a2)),.10,.10,vm)
     elif hx=='bonnet':
-        m.ball(q(-1.3,1.6),(5.2,5.4,5.2),h,B); m.ball(q(5.6,-.6),(5.2,5.0,4.2),h,B,op=1,blend=.4); m.part(); m.arc(q(1.9,.9),5.3,.75,2.5,M(L['hatc'],'cloth',.5),(s,u,-f)); m.limb(q(1.8,-3.6,2.6),q(3.2,-5.6,0),.4,.5,cloth(L['band'])); m.ball(q(3.6,-5.9),(.8,.9,1.6),cloth(L['band']),B)
+        m.ball(q(-2.5,1.5),(4.5,5.6,5.3),h,B); m.part(); m.arc(q(1.5,.9),5.0,.85,2.45,M(L['hatc'],'cloth',.5),(s,u,-f)); m.arc(q(2.5,.9),5.5,.6,2.4,M(L['hatc'],'cloth',.5),(s,u,-f)); m.limb(q(1.8,-3.6,2.6),q(3.2,-5.6,0),.4,.5,cloth(L['band'])); m.ball(q(3.6,-5.9),(.8,.9,1.6),cloth(L['band']),B)
     elif hx=='cap':
         m.ball(q(-.5,2.9),(5.2,3.9,4.8),h,B); m.ball(q(-.6,6.3),(.8,.5,.8),h,B,blend=.3); m.part(); m.brim(q(3.2,2.6),5.4,4.4,.4,1.0,1.6,h,B)
     elif hx=='fur':
@@ -317,7 +321,7 @@ def figure(look,pose,anim=''):
     # ---- head
     head(m,L,hc,HF,P)
     if P['hatoff']: o=P['hatoff']; hat(m,L,A_((o[0],o[1]+(0 if o[2]<2.5 else 2.5),3.)),frame(24,-o[2]),P)
-    else: hat(m,L,hc,HF,P)
+    else: hat(m,L,hc+(HF[1]*.85-HF[0]*.35 if P.get('open') and L['hat'] not in('bonnet','fur') else 0),HF,P)
     # ---- arms
     sl=cm if coat in('duster','tail','jacket','dress') else shirt; out=P.get('out') or (A_((-.30,0,.95)),A_((.42,0,-.9)))
     def joints(near):
@@ -337,7 +341,8 @@ def sprite(look,pose,anim='',w=150,h=112,ox=78,oy=22,**k):
     """Returns (image, pivot_px) with the pivot at the character's feet."""
     L=dict(DEF);L.update(look); sc=L['h']; m=figure(look,dict(pose,small=True),anim); pp=SC.PPU*sc; im=bake(m,w,h,ox,oy,ppu=pp,rim=L['rim'],**k); return im,(ox*pp,oy*pp)
 
-FACE=dict(l=(.50,.22,.84),amb=.30,key=.66,fill=.10,shadow=.55)
-def bust(look,pose=None,w=32,h=32,ppu=4,dy=17,**k):
-    """Head and shoulders, framed the same way for everybody."""
-    p=dict(mood=.3); p.update(pose or {}); m=figure(look,p,'idle'); q=dict(FACE,outline=2,rim=m.L['rim']); q.update(k); return bake(m,w,h,w/2-m.hc[0]-.6,-(m.hc[1]-dy),ppu=ppu,**q)
+FACE=dict(l=(.42,.20,.89),amb=.33,key=.70,fill=.14,shadow=.36,ao=.42)
+def bust(look,pose=None,w=None,ppu=None,**k):
+    """Head and shoulders turned towards the viewer, framed the same way for everybody; 128 pixels square."""
+    L=dict(DEF);L.update(look); bare=L['hat'] in('none','cap','bonnet','fur'); w=w or (19.5 if bare else 23.5); dy=w*(.46 if bare else .43); ppu=ppu or 128/w
+    p=dict(mood=.15,open=True); p.update(pose or {}); m=figure(dict(look,yaw=66,hyaw=64),p,'idle'); q=dict(FACE,outline=2,rim=m.L['rim']); q.update(k); return bake(m,w,w,w/2-m.hc[0]-.2,-(m.hc[1]-dy),ppu=ppu,**q)

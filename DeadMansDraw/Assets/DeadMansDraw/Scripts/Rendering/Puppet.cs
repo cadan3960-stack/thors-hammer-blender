@@ -55,7 +55,7 @@ namespace DeadMansDraw
             float g = (ang + tilt) * Mathf.Deg2Rad; var gp = hand + new Vector2(3.3f * Mathf.Cos(g) - 2.3f * Mathf.Sin(g), 3.3f * Mathf.Sin(g) + 2.3f * Mathf.Cos(g)); var gr = Quaternion.Euler(0, 0, ang + tilt);
             foreach (var r in new[] { wG, wM, wE, wD }) { r.transform.localPosition = gp; r.transform.localRotation = gr; }
             wG.color = Mul(Tint(gun, PartSlot.Grip), col); wM.color = Mul(Tint(gun, PartSlot.Finish), col); if (wE.enabled) wE.color = Mul(Tint(gun, PartSlot.Engraving), col); if (wD.enabled) wD.color = Mul(Tint(gun, PartSlot.Stock), col);
-            if (twoHanded) { Pose(armF, arm3, j.far + dir * 3, ang - 7); armF.color = Dark(col, .85f); }
+            if (twoHanded) { var grip = hand + dir * 15 + new Vector2(-dir.y, dir.x) * .5f; var reach = grip - j.far; Pose(armF, arm3, grip - reach.normalized * 19.5f, Mathf.Atan2(reach.y, reach.x) * Mathf.Rad2Deg); armF.color = Dark(col, .85f); }
         }
         static Color Mul(Color a, Color b) { return new Color(a.r * b.r, a.g * b.g, a.b * b.b, b.a); }
         public float MuzzleLength { get { if (gunData == null) return 20; var s = wM.sprite; return 3.3f + (s.rect.width - s.pivot.x) / s.pixelsPerUnit; } }
