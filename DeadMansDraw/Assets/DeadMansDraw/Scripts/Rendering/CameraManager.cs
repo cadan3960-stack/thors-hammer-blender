@@ -50,8 +50,11 @@ namespace DeadMansDraw
         public float frame = Base; const float Rise = 62;
         public void Desaturate(float s) { satT = s; }
         float talk; // while people speak the view drops, so the box sits over the ground and not over their boots
+        /// <summary>On a phone the picture sits higher, so the buttons cover the ground and not the man.</summary>
+        static float Thumb { get { return Difficulty.Touch && !(GameManager.I != null && GameManager.I.duel.Active) ? 32 : 0; } }
         Vector2 ClampView(Vector2 c)
         {
+            float talk = this.talk + Thumb;
             float hw = ViewW / 2, hh = ViewH / 2; if (bounds.width <= hw * 2) c.x = bounds.center.x; else c.x = Mathf.Clamp(c.x, bounds.xMin + hw, bounds.xMax - hw);
             c.y = Mathf.Max(c.y, bounds.yMin + hh - talk); if (bounds.yMax < 1900) c.y = Mathf.Min(c.y, Mathf.Max(bounds.yMin + hh - talk, bounds.yMax - hh - talk)); return c;
         }

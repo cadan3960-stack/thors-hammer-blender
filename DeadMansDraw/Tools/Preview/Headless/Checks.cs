@@ -33,7 +33,7 @@ static class Checks
         var s = G.state; // conversations: random walks with random world state until every label has been seen
         int lines = 0; var R = new System.Random(3); foreach (var d in Database.Dialogues.Values)
         {
-            var seen = new HashSet<string>(); for (int run = 0; run < 260; run++)
+            var seen = new HashSet<string>(); for (int run = 0; run < 900; run++)
             {
                 Program.Quiet(); G.Transition(null); typeof(GameManager).GetField("pending", (System.Reflection.BindingFlags)36).SetValue(G, null); s.flags.Clear(); s.missions.Clear(); s.items.Clear(); s.tally.Clear(); G.duel.Abort(); G.waves.Stop(); G.race.Stop(); G.range.Stop(); s.money = R.Next(0, 400); foreach (var t in d.script.Split('\n').Where(x => x.Contains("->")).OrderBy(_ => R.Next())) foreach (var q in t.Split("->")[0].Trim('?', '*', ' ').Split(new[] { ' ', '|' })) Force(q.Trim(), R.Next(2) == 0); int guard = 0; DialogueManager.I.Begin(d.id, null);
                 while (DialogueManager.I.Active && guard++ < 200) { seen.Add(DialogueManager.I.text); DialogueManager.I.shown = 999; if (DialogueManager.I.choices.Count > 0) { foreach (var c in DialogueManager.I.choices) seen.Add(c); DialogueManager.I.Choose(R.Next(DialogueManager.I.choices.Count)); } else { GameInput.ClearInjected(); GameInput.Poll(.02f); GameInput.Inject(Act.Accept, true); GameInput.Poll(.02f); DialogueManager.I.Tick(.2f); } }

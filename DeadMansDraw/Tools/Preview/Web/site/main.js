@@ -90,10 +90,10 @@ async function load() {
 }
 
 // ---- frame loop ----
-let G = null, last = 0, playing = false, manual = false, ms = 0, fps = 0, state = -1, near = '', slow = 0, low = false; const useBtn = document.querySelector('[data-a=Interact]');
+let G = null, last = 0, playing = false, manual = false, ms = 0, fps = 0, state = -1, near = '', slow = 0, low = false; const eyeBtn = document.getElementById('eye'), useBtn = document.querySelector('[data-a=Interact]');
 function loop(t) {
   requestAnimationFrame(loop); const raw = t - last; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (manual || document.hidden) return; if (!playing) { if (G && dt > 0) G.Tick(Math.min(dt, 1 / 60)); return; }
-  pads(); const a = performance.now(); G.Tick(dt); ms += (performance.now() - a - ms) * .05; fps += (1 / Math.max(dt, .001) - fps) * .05; const s = G.State(); if (s !== state) { state = s; body.dataset.s = s; } if (body.classList.contains('touch')) { const n = G.Near(); if (n !== near) { near = n; useBtn.textContent = n ? n.split(' ')[0] : 'Use'; useBtn.classList.toggle('ready', !!n); } }
+  pads(); const a = performance.now(); G.Tick(dt); ms += (performance.now() - a - ms) * .05; fps += (1 / Math.max(dt, .001) - fps) * .05; const s = G.State(); if (s !== state) { state = s; body.dataset.s = s; } if (body.classList.contains('touch')) { const n = G.Near(); if (n !== near) { near = n; useBtn.textContent = n ? n.split(' ')[0] : 'Use'; useBtn.classList.toggle('ready', !!n); } eyeBtn.classList.toggle('ready', G.Eye()); }
   if (raw < 200) { slow = raw > 27 ? slow + 1 : Math.max(0, slow - 2); if (slow > 90 && !low) { low = true; fit(); } } // a device that can not keep up gets a smaller canvas
 }
 

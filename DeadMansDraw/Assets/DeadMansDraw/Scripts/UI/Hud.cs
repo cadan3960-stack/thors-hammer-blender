@@ -84,7 +84,7 @@ namespace DeadMansDraw
         }
         static void Tip(GameManager gm)
         {
-            if (gm.tipT <= 0 || gm.tip == null) return; float a = Mathf.Clamp01(gm.tipT); UI.alpha *= a; bool th = GameInput.UsingTouch; var two = gm.tip.Split(new[] { " || " }, System.StringSplitOptions.None); var l = UI.Wrap("body", two[th ? two.Length - 1 : 0], th ? 300 : 380); float tw = 0; foreach (var z in l) tw = Mathf.Max(tw, UI.Width("body", z)); float y = (th ? 262 : 322) - l.Count * 15; UI.Inset(320 - tw / 2 - 20, y, tw + 40, l.Count * 15 + 22); for (int i = 0; i < l.Count; i++) UI.Text("body", l[i], 320, y + 10 + i * 15, UI.Cream, Al.C); UI.alpha = 1;
+            if (gm.tipT <= 0 || gm.tip == null) return; float a = Mathf.Clamp01(gm.tipT); UI.alpha *= a; bool th = GameInput.UsingTouch; var two = gm.tip.Split(new[] { " || " }, System.StringSplitOptions.None); var l = UI.Wrap("body", two[th ? two.Length - 1 : 0], th ? 300 : 380); float tw = 0; foreach (var z in l) tw = Mathf.Max(tw, UI.Width("body", z)); if (th && UIManager.I.Announcing) { UI.alpha = 1; return; } float y = th ? 58 : 322 - l.Count * 15; UI.Inset(320 - tw / 2 - 20, y, tw + 40, l.Count * 15 + 22); for (int i = 0; i < l.Count; i++) UI.Text("body", l[i], 320, y + 10 + i * 15, UI.Cream, Al.C); UI.alpha = 1;
         }
     }
 

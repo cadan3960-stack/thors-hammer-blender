@@ -59,7 +59,7 @@ namespace DeadMansDraw
             {
                 var d = Holdings.All[i]; var h = Holdings.Get(d.id); float y = 54 + i * 44; int cost = h == null ? d.price : Holdings.UpgradeCost(d, h.level); bool max = h != null && h.level >= 3; UI.Panel("k_slot", 24, y, 592, 42, h != null ? UI.White : new Color(1, 1, 1, .7f), 8); UI.SpriteC(d.icon, 46, y + 21, h != null ? UI.White : new Color(1, 1, 1, .5f), 1.15f); UI.Text("head", d.name, 68, y + 6, h != null ? UI.Gold : UI.Cream); UI.Text("body", h != null && h.raided ? "Gunmen have moved in. Ride to " + Database.Levels[d.level].displayName + "." : d.text, 68, y + 20, h != null && h.raided ? UI.Red : Soft); UI.Text("body", "$" + Holdings.Income(d, h == null ? 1 : h.level) + " a day", 494, y + 3, h != null ? UI.Green : UI.Dim, Al.R); if (h != null) for (int k = 0; k < 3; k++) UI.SpriteC("ic_star", 462 + k * 14, y + 29, k < h.level ? UI.White : new Color(.1f, .06f, .07f, .7f), .58f); if (UI.Button(502, y + 8, 106, 26, max ? "Finest kind" : (h == null ? "Buy  $" : "Improve  $") + cost, !max && S.money >= cost)) { if (h == null) Holdings.Buy(d); else Holdings.Improve(d); return; } if (UI.LastFocused) sel = i;
             }
-            UI.Text("body", S.holdings.Count == 0 ? "A share pays you every morning, whatever you are doing." : "Your holdings pay $" + Holdings.Daily + " every morning.", 320, 324, UI.Gold, Al.C);
+            UI.Text("body", S.holdings.Count == 0 ? "A share pays every morning." : "Your holdings pay $" + Holdings.Daily + " every morning.", 320, 324, UI.Gold, Al.C);
         }
     }
 

@@ -9,10 +9,10 @@ namespace DeadMansDraw
     {
         static readonly KeyCode[] keys = new KeyCode[27], defaults = {
             KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.Space, KeyCode.S, KeyCode.LeftShift, KeyCode.Mouse0, KeyCode.Mouse1, KeyCode.R, KeyCode.E, KeyCode.Q, KeyCode.Z,
-            KeyCode.G, KeyCode.F, KeyCode.X, KeyCode.H, KeyCode.I, KeyCode.M, KeyCode.J, KeyCode.Escape, KeyCode.Return, KeyCode.Backspace, KeyCode.LeftControl, KeyCode.Q, KeyCode.E, KeyCode.C };
+            KeyCode.G, KeyCode.F, KeyCode.X, KeyCode.H, KeyCode.I, KeyCode.M, KeyCode.J, KeyCode.Escape, KeyCode.Return, KeyCode.Backspace, KeyCode.LeftControl, KeyCode.Q, KeyCode.E, KeyCode.V };
         static readonly KeyCode[] alt = {
             KeyCode.LeftArrow, KeyCode.RightArrow, KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.None, KeyCode.DownArrow, KeyCode.None, KeyCode.K, KeyCode.L, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None,
-            KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.Tab, KeyCode.None, KeyCode.None, KeyCode.P, KeyCode.Space, KeyCode.Escape, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.V };
+            KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.Tab, KeyCode.None, KeyCode.None, KeyCode.P, KeyCode.Space, KeyCode.Escape, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None };
         // A0 B1 X2 Y3 LB4 RB5 Back6 Start7 LS8 RS9
         static readonly int[] pad = { -1, -1, -1, -1, 0, -1, 1, -1, -1, 2, 3, 5, -1, -1, -1, -1, 8, -1, 6, -1, 7, 0, 1, -1, 4, 5, 9 };
         static readonly bool[] held = new bool[27], prev = new bool[27], inj = new bool[27];
