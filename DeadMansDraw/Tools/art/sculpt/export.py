@@ -5,12 +5,13 @@ import os,sys,time,pickle,hashlib,traceback
 os.environ.setdefault('OMP_NUM_THREADS','1')
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.append(os.path.dirname(HERE))
 import numpy as np
+import body,cast,cast2
 from PIL import Image
 from multiprocessing import Pool
 OUT=os.path.join(HERE,'../../../Assets/DeadMansDraw/Resources/Art'); CACHE=os.path.join(HERE,'__pycache__/art')
 def dep(*f): return hashlib.md5(b''.join(open(os.path.join(HERE,x),'rb').read() for x in f)).hexdigest()[:12]
 BASE=('sculpt.cpp','sculpt.py')
-DEPS=dict(char=BASE+('body.py','cast.py','../rig.py'),arms=BASE+('body.py','cast.py','studio.py'),face=BASE+('body.py','cast.py'),gun=BASE+('body.py','guns.py','studio.py'),horse=BASE+('steed.py',),prop=BASE+('things.py',),house=BASE+('houses.py','things.py'),studio=BASE+('body.py','cast.py','guns.py','things.py','houses.py','studio.py','terrain.py'),land=('terrain.py','terrain.cpp','houses.py','things.py')+BASE)
+DEPS=dict(char=BASE+('body.py','cast.py','../rig.py'),arms=BASE+('body.py','cast.py','studio.py'),face=BASE+('body.py','cast.py'),gun=BASE+('body.py','guns.py','studio.py'),horse=BASE+('steed.py',),prop=BASE+('things.py',),house=BASE+('houses.py','things.py'),studio=BASE+('body.py','cast.py','guns.py','things.py','houses.py','studio.py','terrain.py'),kit=('uikit.py','sculpt.py','../fonts/rye.ttf'),prop2=BASE+('body.py','things.py','props2.py'),icon2=BASE+('body.py','things.py','icons2.py'),land=('terrain.py','terrain.cpp','houses.py','things.py')+BASE)
 def trim(t):
     im,pv,ppu=t; b=im.getbbox() or (0,0,1,1); return im.crop(b),(pv[0]-b[0],pv[1]-(im.height-b[3])),ppu
 def make(job):
@@ -35,10 +36,14 @@ def make(job):
         return O
     if kind=='studio':
         import studio; r=getattr(studio,a[0])(*a[1:]); return {f'room_{a[1]}':(r,(0,0),2)} if a[0]=='room' else r
+    if kind=='prop2': import props2; return {a[0]:trim((*props2.render(a[0]),2))}
+    if kind=='icon2': import icons2; return icons2.icons()
+    if kind=='kit': import uikit; return uikit.all_()
     if kind=='land':
         import terrain as T; f,n=a; return {dict(sky='sky_',layer='bg_',ground='gr_',edge='ge_',cave='bg_cave')[f]+(n or ''):((getattr(T,f)(n) if n else T.cave()),(0,0),2)}
 def run(job):
-    k=dep(*DEPS[job[0]] if job[:2]!=('studio','eyes') else BASE+('body.py','cast.py','studio.py')); f=os.path.join(CACHE,hashlib.md5(repr((k,job)).encode()).hexdigest()+'.pkl')
+    extra=('cast2.py',) if any(x in cast2.LOOKS for x in job[1:]) else ()
+    k=dep(*DEPS[job[0]]+extra if job[:2]!=('studio','eyes') else BASE+('body.py','cast.py','studio.py')+extra); f=os.path.join(CACHE,hashlib.md5(repr((k,job)).encode()).hexdigest()+'.pkl')
     if os.path.exists(f): return job,pickle.load(open(f,'rb')),0,None
     t=time.time()
     try: r=make(job)
@@ -46,21 +51,21 @@ def run(job):
     os.makedirs(CACHE,exist_ok=True); tmp=f'{f}.{os.getpid()}'; pickle.dump(r,open(tmp,'wb')); os.replace(tmp,f); return job,r,time.time()-t,None
 def jobs():
     import cast,steed,things,houses,guns,terrain,studio
-    A=cast.anims(); J=[]
+    A=cast.anims(); J=[('kit','ui'),('icon2','all')]
     for n in studio.ROOMS: J.append(('studio','room',n))
     for n in houses.NAMES: J.append(('house',n))
     J+=[('studio',k) for k in('hero','logo','holster','effects','icons','worldmap')]
     for f,N in(('sky',terrain.SKY),('layer',terrain.LAYERS),('ground','sand red dirt grey soil stone canyon'.split()),('edge','sand red dirt grey soil stone canyon'.split()),('cave',[''])): J+=[('land',f,n) for n in N]
     for n in guns.ALL: J.append(('gun',n))
-    fight=(*cast.ENEMIES,'rook')
+    foes=(*cast.ENEMIES,*cast2.ENEMIES); fight=(*foes,'rook',*cast2.OUTFITS)
     for n in cast.LOOKS:
-        for k in (list(A) if n=='rook' else cast.ENEMY_ANIMS if n in cast.ENEMIES else cast.NPC_ANIMS):
+        for k in (list(A) if n[:4]=='rook' else cast.ENEMY_ANIMS if n in foes else cast.NPC_ANIMS):
             J.append(('char',n,k,0))
             if n in fight and k in cast.NOARM: J.append(('char',n,k,1))
         J.append(('face',n))
         if n in fight: J+=[('studio','eyes',n),('arms',n)]
     for c in steed.COATS: J+=[('horse',c,k) for k in steed.poses()]
-    return J+[('prop',n) for n in things.P]
+    import props2; return J+[('prop',n) for n in things.P]+[('prop2',n) for n in props2.P2]
 def pack(items,base,size=4096):
     """Shelf packer. items: (name,image,pivot,ppu). Returns index lines; y counts from the bottom as Unity does."""
     items=sorted(items,key=lambda t:(-t[1].height,-t[1].width)); pages=[]; cur=None; L=[]
@@ -104,7 +109,7 @@ def main():
             if j[0] in('char','arms','horse'): C.append(it)
             elif j[0]=='land' or j[1]=='room': whole.append(it)
             elif j[0]=='house': T.append(it)
-            elif j[0]=='prop' or j[1]=='effects': W.append(it)
+            elif j[0] in('prop','prop2') or j[1]=='effects': W.append(it)
             else: U.append(it)
     U.append(('fontsheet',bake_fonts(),(0,0),1)); W.append(('wwhite',Image.new('RGBA',(4,4),(255,255,255,255)),(2,2),1)); idx=[]
     for im,b in((C,'chars'),(U,'ui'),(W,'world'),(T,'town')): idx+=pack(im,b)
