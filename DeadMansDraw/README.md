@@ -1,6 +1,6 @@
 # Dead Man's Draw
 
-A 2D side-scrolling pixel-art Western: gunfights, quick-draw duels, a town to live in and a gang to hunt. Unity 6, C#, Windows PC first. All art, sound, music and writing were made for this project by the scripts in `Tools/`; nothing is taken from another game, and there are no paid or third-party assets.
+A 2D side-scrolling pixel-art Western: gunfights, quick-draw duels, a town to live in and a gang to hunt. Unity 6, C#, Windows PC first. All art, sound, music and writing were made for this project by the scripts in `Tools/`; nothing is taken from another game and nothing is paid for. The one outside ingredient is the lettering: the free fonts Rye and Jersey (SIL Open Font License, texts in `Tools/art/fonts`).
 
 ## Open and play
 
@@ -72,8 +72,8 @@ The Unity Editor was not available where this was made. Everything below was run
 | Every level builds; every door, chest, person and landmark can be reached; no one-way traps | passes, 31 levels |
 | Every conversation, every branch, in every story state | passes, 39 conversations |
 | 21 screens, 1,500 random presses each; saving and loading gives back the same game | passes |
-| Each kind of road meeting on each road (80), hideouts, holdings, treasure, the stand, the ladder, safes, the gatling, the train, 30 days of bounties, the Sight | passes (most of these are staged and resolved by the check, not fought) |
-| A bot plays the whole game with button presses, all 31 missions, computer rules | finished on seeds 1 and 3, 2 deaths each |
+| Each kind of road meeting on each road (80), hideouts, holdings, treasure, the stand, the ladder, safes, the gatling, the train, 30 days of bounties, the Sight; quest items and weapons from chests survive walking away | passes (most of these are staged and resolved by the check, not fought) |
+| A bot plays the whole game with button presses, all 31 missions, computer rules | finished on seeds 1 and 3, 4 deaths and 1 death |
 | The same with touch rules (never presses fire in fights, answers duels in 0.40 to 0.75 s) | finished on seed 2, no deaths, 9 duels won and none lost |
 | Browser build: loads, starts, takes keyboard, mouse and touch input, draws every level and screen | checked in Chromium |
 | Scripts compile against Unity 2021.3 reference libraries, editor scripts against 2021.1 | 0 errors |
