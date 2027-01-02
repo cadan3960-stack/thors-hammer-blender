@@ -22,9 +22,9 @@ namespace DeadMansDraw
         public void Load(string id, string spawn, Vector2? exact = null)
         {
             if (!Database.Levels.TryGetValue(id, out var lv)) { Debug.LogError("No level " + id); return; }
-            foreach (var a in actors) if (a != null && a != player) Destroy(a.gameObject); actors.Clear(); shots.Clear(); interact.Clear(); pickups.Clear(); spawns.Clear(); exits.Clear(); triggers.Clear(); sway.Clear(); anims.Clear(); smokes.Clear(); conditional.Clear(); nightGlows.Clear(); glows.Clear(); LightManager.I.Clear(); Particles.I.Clear(); arena = null; horse = null; threat = 0; combatT = 0;
+            foreach (var a in actors) if (a != null && a != player) Destroy(a.gameObject); actors.Clear(); shots.Clear(); interact.Clear(); pickups.Clear(); spawns.Clear(); exits.Clear(); triggers.Clear(); sway.Clear(); anims.Clear(); smokes.Clear(); conditional.Clear(); nightGlows.Clear(); glows.Clear(); track.Clear(); pass.Clear(); Moving = false; if (player != null) player.post = null; LightManager.I.Clear(); Particles.I.Clear(); arena = null; horse = null; threat = 0; combatT = 0;
             if (root != null) Destroy(root.gameObject); root = new GameObject("Level " + id).transform; level = lv; State.level = id; LightManager.I.overrideDark = -1; backdrop.Build(lv); LevelBuilder.Build(this, lv, root, State);
-            var at = exact ?? (spawns.TryGetValue(spawn ?? "", out var s) ? s : spawns.Count > 0 ? First() : new Vector2(lv.left + 80, 0)); if (player == null) player = PlayerController.Create(transform); actors.Add(player); player.Place(at, State.facing); CameraManager.I.SetBounds(lv.left, lv.right, lv.interior ? -44 : -84, lv.interior ? 316 : 4000); CameraManager.I.Snap(at);
+            var at = exact ?? (spawns.TryGetValue(spawn ?? "", out var s) ? s : spawns.Count > 0 ? First() : new Vector2(lv.left + 80, 0)); if (player == null) player = PlayerController.Create(transform); actors.Add(player); player.Place(at, State.facing); player.Dress(); CameraManager.I.SetBounds(lv.left, lv.right, lv.interior ? -44 : -56, lv.interior ? 316 : 4000); CameraManager.I.Snap(at);
             UpdateConditional(true); GameManager.I.horses.OnLevelLoaded(this); AudioManager.I.SetAmbience(lv.ambience); if (!string.IsNullOrEmpty(lv.region) && !State.discovered.Contains("r:" + lv.region)) { State.discovered.Add("r:" + lv.region); } if (!State.discovered.Contains("l:" + lv.id)) State.discovered.Add("l:" + lv.id); GameEvents.RaiseProgress("reach", id); GameEvents.RaiseLevelLoaded(); condT = .1f;
         }
         Vector2 First() { foreach (var v in spawns.Values) return v; return Vector2.zero; }
@@ -81,11 +81,12 @@ namespace DeadMansDraw
         /// <summary>True when somebody standing at x would be in the way of a door.</summary>
         public bool DoorAt(float x) { foreach (var i in interact) if (i.priority == 1 && Mathf.Abs(i.pos.x - x) < 34) return true; return false; }
         public bool InCombat { get { return combatT > 0; } }
-        public void Tick(float dt)
+        /// <summary>Everything but the player runs at dt; he runs at mine, which is quicker while the Sight is open.</summary>
+        public void Tick(float dt, float mine)
         {
             condT -= dt; if (condT <= 0) { condT = .5f; UpdateConditional(false); }
-            combatT = Mathf.Max(0, combatT - dt); threat = 0; for (int i = 0; i < actors.Count; i++) { var a = actors[i]; bool near = Mathf.Abs(a.body.pos.x - player.body.pos.x) < 900; if (near || a == player) a.Tick(dt); if (a is EnemyActor e && !e.dead && e.Engaged && near) { combatT = 3; threat++; } }
-            for (int i = actors.Count - 1; i >= 0; i--) if (actors[i].expired) { var a = actors[i]; actors.RemoveAt(i); Destroy(a.gameObject); } shots.Tick(dt, this); weather.Tick(dt, State, level);
+            combatT = Mathf.Max(0, combatT - dt); threat = 0; for (int i = 0; i < actors.Count; i++) { var a = actors[i]; bool near = Mathf.Abs(a.body.pos.x - player.body.pos.x) < 900; if (near || a == player) a.Tick(a == player ? mine : dt); if (a is EnemyActor e && !e.dead && e.Engaged && near) { combatT = 3; threat++; } }
+            for (int i = actors.Count - 1; i >= 0; i--) if (actors[i].expired) { var a = actors[i]; actors.RemoveAt(i); Destroy(a.gameObject); } shots.Tick(dt, this, dt > 0 ? mine / dt : 1); weather.Tick(dt, State, level); if (Moving) Roll(dt);
             for (int i = pickups.Count - 1; i >= 0; i--)
             {
                 var p = pickups[i]; p.age += dt; p.vel.y -= 520 * dt; p.pos += p.vel * dt; float g = col.FloorBelow(p.pos.x, p.pos.y + 6) + 2; if (p.pos.y < g) { p.pos.y = g; p.vel = p.vel.y < -60 ? new Vector2(p.vel.x * .5f, -p.vel.y * .35f) : Vector2.zero; } p.pos.x = Mathf.Clamp(p.pos.x, level.left + 12, level.right - 12); p.go.transform.position = new Vector3(Mathf.Round(p.pos.x), Mathf.Round(p.pos.y + Mathf.Sin(p.age * 3) * 1.4f), 0);
@@ -102,6 +103,14 @@ namespace DeadMansDraw
             float night = 1 - LightManager.I.DayFactor; foreach (var g in nightGlows) g.color = new Color(1, 1, 1, Mathf.Max(0, night - .15f) * .9f); foreach (var g in glows) { float k = g.night ? night : 1; g.r.color = new Color(g.c.r, g.c.g, g.c.b, g.a * k * (.85f + .15f * Mathf.PerlinNoise(t * 6, g.a * 9))); }
             smokeT -= dt; if (smokeT <= 0) { smokeT = .34f; foreach (var s in smokes) if (CameraManager.I.Visible(s.x, 60)) Particles.I.Puff(s, new Vector2(weather.wind * .25f, 22), 2.2f, .5f, new Color(.62f, .58f, .6f, .36f), .5f); }
         }
-        void Telegraphs(QuadBatch w, QuadBatch g, Sprite white) { foreach (var a in actors) a.DrawFx(w, g, white); }
+        // ------------------------------------------------------------ the train: the cars stand still and the country goes past
+        public bool Moving; public readonly List<Transform> track = new List<Transform>(); struct Pass { public Transform t; public float x, k, wrap; } readonly List<Pass> pass = new List<Pass>(); public float run; public const float TrainSpeed = 430;
+        public void AddPass(Transform t, float x, float k, float wrap) { pass.Add(new Pass { t = t, x = x, k = k, wrap = wrap }); }
+        void Roll(float dt)
+        {
+            run += TrainSpeed * dt; float off = Mathf.Repeat(run, 256); foreach (var t in track) t.position = new Vector3(-off, 0, 0); float c = CameraManager.I.center.x; foreach (var q in pass) { float x = Mathf.Repeat(q.x - run * q.k - c + q.wrap / 2, q.wrap) + c - q.wrap / 2; q.t.position = new Vector3(Mathf.Round(x), q.t.position.y, 0); }
+            foreach (var a in actors) if (!a.expired && a.body.pos.y < 6 && a.body.grounded && a.body.ledge == null) { if (a == player) { if (player.dead) continue; player.TakeHit(new Hit { damage = 14, dir = Vector2.up, point = a.body.pos, kind = "fall" }); player.body.pos = player.lastSafe; player.body.vel = Vector2.zero; } else if (!a.dead) { a.hp = 0; a.Die(new Hit { dir = Vector2.left, source = player, kind = "fall" }); } else { a.body.pos.x -= TrainSpeed * dt; if (a.body.pos.x < c - 700) a.expired = true; } }
+        }
+        void Telegraphs(QuadBatch w, QuadBatch g, Sprite white) { if (Moving) { float l = CameraManager.I.center.x - CameraManager.I.ViewW / 2 - 20, n = CameraManager.I.ViewW + 40, o = Mathf.Repeat(run + l, 18); for (float x = l - o; x < l + n; x += 18) w.Line(new Vector2(x, -1), new Vector2(x + 9, -1), 4, white, new Color(.2f, .12f, .12f)); w.Line(new Vector2(l, 3), new Vector2(l + n, 3), 2.4f, white, new Color(.34f, .33f, .4f)); w.Line(new Vector2(l, 4), new Vector2(l + n, 4), .8f, white, new Color(.85f, .8f, .78f)); } foreach (var a in actors) a.DrawFx(w, g, white); }
     }
 }

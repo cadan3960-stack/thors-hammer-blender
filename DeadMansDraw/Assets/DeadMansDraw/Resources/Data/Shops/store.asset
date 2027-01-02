@@ -28,5 +28,6 @@ MonoBehaviour:
   - "knife"
   - "dynamite"
   - "coat_lined"
+  - "coat_green"
   weapons: []
   buysGoods: 1

@@ -82,6 +82,16 @@ MonoBehaviour:
     order: -20
     data: ""
     cond: ""
+  - type: "spawn"
+    id: "d_vault"
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
   - type: "prop"
     id: "safe"
     x: 600
@@ -92,6 +102,16 @@ MonoBehaviour:
     order: -30
     data: ""
     cond: ""
+  - type: "door"
+    id: ""
+    x: 560
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "bank_vault|Down to the vault|door|A steel door. The clerk looks at you until you stop looking at it."
+    cond: "m:deposit night"
   - type: "prop"
     id: "shelf"
     x: 470

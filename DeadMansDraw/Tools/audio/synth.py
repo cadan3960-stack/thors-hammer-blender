@@ -188,7 +188,22 @@ def sfx():
     m=sum(filt(noise(d),[a,a*1.5],'band')*np.clip(np.interp(nt,np.arange(0,d+1,.19),R.randn(len(np.arange(0,d+1,.19)))),0,2) for a in(190,260,340,480,620)); S['amb_saloon']=loopy(n1(m+sum(np.pad(at(metal(R.uniform(2500,4200),.2,26)*.5,R.uniform(0,7)),(0,SR*9))[:len(nt)] for _ in range(7)),.42)); S['amb_forest']=loopy(n1(wind(d,300,1100,.2)*.45+chirps(d,34,2400,5600,.07,7)*.4,.42)); S['amb_cave']=loopy(n1(wind(d,70,220,.13)*1.2+verb(sum(np.pad(at(np.sin(2*np.pi*R.uniform(900,1700)*t(.07))*env(.07,.001,60),R.uniform(0,6)),(0,SR*9))[:len(nt)] for _ in range(9)),2,1.2)[:len(nt)]*.7,.5)); S['amb_ghost']=loopy(n1(wind(d,240,420,.24)*1.1+wind(d,500,640,.11,2)*.7,.5))
     for k,v in S.items(): save(('sfx_' if not k.startswith('amb_') else '')+k,v,k.startswith('amb_'))
     print(len(S),'sfx')
+def sfx2():
+    """Sounds for the Sight, kill chains, digging and the train. Kept apart so the others come out exactly as before."""
+    S={}; t=T
+    q=t(1.3); S['sight_on']=n1(verb(add(np.sin(2*np.pi*np.cumsum(420*np.exp(-q*2.6)+46)/SR)*env(1.3,.01,2.2),filt(noise(1.3),[200,1400],'band')*np.exp(-q*4)*.5,at(kick(44,.6),.02)),1.6,.45,2400),.8)
+    q=t(.7); S['sight_off']=n1(verb(np.sin(2*np.pi*np.cumsum(70+260*(q/.7)**2)/SR)*np.sin(np.pi*q/.7)**1.5+filt(noise(.7),[400,2400],'band')*(q/.7)**3*.35,1,.3),.5)
+    S['steady']=n1(verb(add(bell(hz('D5'),1.4),at(bell(hz('A5'),1.4),.12)),1.2,.35),.45); S['chain']=n1(add(bell(hz('A4'),.7),metal(2600,.16,26)*.3,block(520)*.5),.5)
+    S['dig']=n1(add(filt(noise(.3),[250,2400],'band')*env(.3,.02,11),at(metal(640,.14,40)*.35,.02),at(filt(noise(.4),[200,1400],'band')*env(.4,.06,9)*.8,.34),at(filt(noise(.3),900)*env(.3,.01,14)*.7,.62)),.7)
+    q=t(1.8); e=np.clip(q/.12,0,1)*np.clip((1.8-q)/.35,0,1); v=1+.012*np.sin(2*np.pi*6*q); S['whistle']=n1(verb(sum(np.sin(2*np.pi*np.cumsum(f*v)/SR) for f in(311,370,466,554))*e+filt(noise(1.8),[700,3200],'band')*e*.5,2.2,.5),.6)
+    d=8; nt=t(d); beat=.52; k=np.zeros(len(nt))
+    for b in np.arange(0,d-.4,beat):
+        for o,g in((0,1),(.11,.75)): x=(tom(74,.18)*.8+filt(noise(.18),[300,1500],'band')*env(.18,.002,30)*.7)*g; i=int((b+o)*SR); k[i:i+len(x)]+=x[:len(k)-i]
+    for b in np.arange(0,d-.3,beat/2): x=filt(noise(.24),[500,2600],'band')*np.sin(np.pi*t(.24)/.24)**2*.5; i=int(b*SR); k[i:i+len(x)]+=x[:len(k)-i]
+    S['amb_train']=loopy(n1(k+filt(noise(d),[80,420],'band')*.5+filt(noise(d),[900,2600],'band')*.07,.6),.52)
+    for k_,v_ in S.items(): save(('sfx_' if not k_.startswith('amb_') else '')+k_,v_,k_.startswith('amb_'))
+    print(len(S),'more sfx')
 if __name__=='__main__':
     M=[m_menu,m_town,m_saloon,m_desert,m_canyon,m_ghost,m_ridge,m_combat,m_duel,m_boss,m_story,m_stings]; w=sys.argv[1] if len(sys.argv)>1 else ''
     with Pool(4) as P:
-        J=([P.apply_async(f) for f in M] if w!='sfx' else [])+([P.apply_async(sfx)] if w!='music' else []); [j.get() for j in J]
+        J=([P.apply_async(f) for f in M] if w not in('sfx','sfx2') else [])+([P.apply_async(sfx)] if w not in('music','sfx2') else [])+([P.apply_async(sfx2)] if w!='music' else []); [j.get() for j in J]

@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: storekeep
   m_EditorClassIdentifier: 
   id: "storekeep"
-  script: "Pruitt: Mister Rook! For you, the living rate.\n* Let's trade. -> shop\n* What's the dead rate? -> dead\n* Another time. -> end\n:dead\nPruitt: The same, but you can't argue.\n:shop\n!shop store"
+  script: "? mo:roads:1 -> safe\nPruitt: Mister Rook! For you, the living rate.\n* Let's trade. -> shop\n* Something wrong? | ms:roads -> roads\n* What's the dead rate? -> dead\n* Another time. -> end\n:dead\nPruitt: The same, but you can't argue.\n:shop\n!shop store\n-> end\n:roads\nPruitt: My deliveries arrive, Mister Rook. It is only that the goods do not. The horse knows the way.\nPruitt: If a man happened to be out on the roads, and something happened to happen... three times would be plenty.\n!start roads\n-> end\n:safe\nPruitt: A whole wagon. With a driver in it. I had forgotten they came with drivers.\n-> end"

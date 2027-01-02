@@ -818,6 +818,26 @@ MonoBehaviour:
     order: 0
     data: "townsman"
     cond: "night !m:raid"
+  - type: "prop"
+    id: "signpost"
+    x: 3215
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 3215
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "boot_hill|Boot Hill road|west|Not yet."
+    cond: ""
   - type: "npc"
     id: "sheriff"
     x: 860

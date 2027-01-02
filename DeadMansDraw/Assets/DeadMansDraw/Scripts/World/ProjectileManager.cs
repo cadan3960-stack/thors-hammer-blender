@@ -19,11 +19,12 @@ namespace DeadMansDraw
         public bool Threat(Actor a, float horizon) { foreach (var p in pool) if (p.live && Hostile(p, a) && Mathf.Sign(a.body.pos.x - p.p.x) == Mathf.Sign(p.v.x) && Mathf.Abs(a.body.pos.x - p.p.x) < Mathf.Abs(p.v.x) * horizon && Mathf.Abs(p.p.y - a.body.pos.y - 34) < 40) return true; return false; }
         public Projectile NearDynamite(Vector2 p, float r) { foreach (var q in pool) if (q.live && q.kind == "dynamite" && Vector2.Distance(q.p, p) < r) return q; return null; }
         static bool Hostile(Projectile p, Actor a) { if (a == p.owner || a.dead || a.untargetable) return false; if (p.owner == null) return true; if (p.owner.team == Team.Player) return !(a is Horse); return a.team != p.team && !(p.team == Team.Law && a.team == Team.Civilian) && !(a.team == Team.Civilian) && (a.team == Team.Player || p.owner.IsHostileTo(a)); }
-        public void Tick(float dt, WorldManager w)
+        /// <param name="mine">How much quicker than the world the player's own shots run.</param>
+        public void Tick(float all, WorldManager w, float mine = 1)
         {
             for (int i = 0; i < pool.Count; i++)
             {
-                var p = pool[i]; if (!p.live) continue; p.life -= dt; p.v.y -= p.grav * dt; var a = p.p; var b = a + p.v * dt; p.rot += (p.kind == "dynamite" ? 620 : p.kind == "knife" ? 900 : 0) * dt * Mathf.Sign(p.v.x);
+                var p = pool[i]; if (!p.live) continue; float dt = p.owner != null && p.owner.team == Team.Player ? all * Mathf.Max(1, mine * 1.15f) : all; if (mine <= 1) dt = all; p.life -= dt; p.v.y -= p.grav * dt; var a = p.p; var b = a + p.v * dt; p.rot += (p.kind == "dynamite" ? 620 : p.kind == "knife" ? 900 : 0) * dt * Mathf.Sign(p.v.x);
                 if (p.kind == "dynamite")
                 {
                     p.fuse -= dt; if (Rng.Chance(dt * 40)) Particles.I.Dot(a + new Vector2(6, 6), new Vector2(Rng.Range(-20, 20), Rng.Range(10, 60)), .25f, 1.6f, new Color(1, .8f, .3f), 60, true, false); float g = w.col.FloorBelow(b.x, a.y) + 3; if (b.y < g) { b.y = g; p.v = new Vector2(p.v.x * .45f, -p.v.y * .3f); if (Mathf.Abs(p.v.y) < 40) p.v.y = 0; } p.p = b; if (p.fuse <= 0) { p.live = false; w.Explode(b, 74, p.damage, p.owner); } continue;

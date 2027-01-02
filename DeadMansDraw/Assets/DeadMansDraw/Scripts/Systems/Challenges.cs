@@ -17,7 +17,7 @@ namespace DeadMansDraw
             C("hunt", "Trapper", "Bring down {0} animals", "ic_pelt", 4, 15, 40, "Health +20"),
             C("duel", "Quick Draw", "Win {0} duels", "ic_star", 3, 8, 20, "Duel purses doubled"),
             C("bounty", "Lawbringer", "Collect {0} bounties", "ic_doc", 2, 7, 18, "Bounties pay a quarter more"),
-            C("raid", "Hornet's Nest", "Clear {0} gang hideouts", "ic_guns", 1, 4, 10, "Hideouts pay double"),
+            C("raid", "Hornet's Nest", "Clear {0} gang hideouts", "ic_bullet", 1, 4, 10, "Hideouts pay double"),
             C("road", "Good Samaritan", "See {0} meetings on the road through", "ic_horseshoe", 3, 10, 30, "Health +20"),
             C("find", "Pathfinder", "Discover {0} places", "ic_compass", 6, 14, 24, "Travel takes half as long"),
             C("dig", "Fortune Hunter", "Dig up {0} treasures", "ic_shovel", 1, 4, 8, "A skill point"),

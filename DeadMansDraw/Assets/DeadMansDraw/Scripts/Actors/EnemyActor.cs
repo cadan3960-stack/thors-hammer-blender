@@ -11,10 +11,12 @@ namespace DeadMansDraw
         public EnemyData data; public Mind mind = Mind.Patrol; public float aware, mindT; public Vector2 home, lastSeen; protected float patrol; protected int patrolDir = 1; public string tag_ = ""; public bool surrendered, bound; public string bountyId; protected WeaponInstance gun; protected WeaponStats ws; public int Ammo { get { return gun.loaded; } }
         protected float cool, aimT = -1, reloadT, burstT, moveX, dodgeCd, tacticT, lostT, coverT, popT, jumpCd; protected int burstLeft; Box cover; bool inCover, calledHelp, rolledSurrender; protected float aimWorld; public bool isBoss; protected float speedMul = 1, rollT; protected Actor target; float barkCd; float fleeDir;
         public PlayerController P { get { return W.player; } } public bool Engaged { get { return !dead && !surrendered && (mind == Mind.Combat || mind == Mind.Search && mindT < 4); } } public bool HasTag(string t) { return tag_ == t || tag_.StartsWith(t + " ") || tag_.Contains(" " + t); }
+        /// <summary>A gang's leader: named, tougher, always shown with his bar.</summary>
+        public bool Chief;
         public virtual void Setup(EnemyData d, Vector2 p, float patrolW, string tag, int face)
         {
             data = d; tag_ = tag; team = d.team; displayName = d.displayName; hp = maxHp = d.hp; home = lastSeen = p; patrol = patrolW; body.halfW = d.sprite == "brute" ? 11 : 8; puppet = Puppet.Create(d.sprite, transform, 50 + Rng.Range(0, 5) * 8); puppet.OnFrame = (a, f) => Footstep(a, f, .28f); gun = new WeaponInstance { id = d.weapon }; ws = WeaponStats.Of(gun, null); gun.loaded = ws.capacity; puppet.SetWeapon(gun); Place(p, face); patrolDir = face; aimWorld = face > 0 ? 0 : 180;
-            foreach (var t in tag.Split(' ')) { if (t.StartsWith("bounty:")) { bountyId = t.Substring(7); var b = Database.Bounties[bountyId]; displayName = b.targetName; hp = maxHp = d.hp * b.hpScale; if (!string.IsNullOrEmpty(b.sprite)) puppet.SetCharacter(b.sprite); } if (t == "ambush") { aware = 0; } if (t == "alert") Alert(W.player != null ? W.player.body.pos : p, true); }
+            foreach (var t in tag.Split(' ')) { if (t.StartsWith("bounty:")) { bountyId = t.Substring(7); var b = Database.Bounties[bountyId]; displayName = b.targetName; hp = maxHp = d.hp * b.hpScale; if (!string.IsNullOrEmpty(b.sprite)) puppet.SetCharacter(b.sprite); } if (t == "chief") { Chief = true; if (Hideouts.Is(W.level.id)) displayName = Hideouts.Boss(W.level.id); hp = maxHp = d.hp * (1 + Mathf.Min(1, State.xpLevel * .05f)); } if (t == "ambush") { aware = 0; } if (t == "alert") Alert(W.player != null ? W.player.body.pos : p, true); }
         }
         public override bool IsHostileTo(Actor a) { if (a.team != Team.Player) return false; return team == Team.Outlaw || team == Team.Beast || (team == Team.Law && (State.wanted > 0 || mind == Mind.Combat)); }
         protected bool Hostile { get { return IsHostileTo(P); } }
@@ -22,7 +24,7 @@ namespace DeadMansDraw
         public override void HearNoise(Vector2 p) { if (!Hostile) return; if (mind != Mind.Combat) { float d = Vector2.Distance(p, body.pos); Alert(p, d < 300 && Vector2.Distance(p, P.body.pos) < 40 && d > 0 && mind == Mind.Suspicious || d < 200); } }
         protected bool CanSee()
         {
-            if (P.dead) return false; var d = P.Center - Center; float dist = d.magnitude, range = data.detectRange * W.weather.Visibility * Mathf.Lerp(.6f, 1, LightManager.I.LightAt(P.Center)) * (P.crouching && mind != Mind.Combat ? .55f : 1); if (mind == Mind.Combat) range *= 1.5f; if (dist > range) return false; if (mind != Mind.Combat && Mathf.Sign(d.x) != facing && dist > 46) return false;
+            if (P.dead) return false; var d = P.Center - Center; float dist = d.magnitude, range = data.detectRange * W.weather.Visibility * Mathf.Lerp(.6f, 1, LightManager.I.LightAt(P.Center)) * (P.crouching && mind != Mind.Combat ? .55f : 1) * (State.outfit == "coat_green" ? .78f : 1); if (mind == Mind.Combat) range *= 1.5f; if (dist > range) return false; if (mind != Mind.Combat && Mathf.Sign(d.x) != facing && dist > 46) return false;
             if (P.crouching && mind != Mind.Combat) { var b = W.col.CoverNear(P.body.pos, body.pos.x, 30); if (b != null) return false; } return W.col.Clear(puppet.Shoulder, P.Center + Vector2.up * 8);
         }
         public override void Tick(float dt)
@@ -77,6 +79,7 @@ namespace DeadMansDraw
         protected void ThrowDynamite() { cool = 1.4f; Say("Fire in the hole!"); AudioManager.I.PlayAt("fuse", body.pos); var f = puppet.Shoulder + new Vector2(facing * 8, 6); W.shots.Spawn(this, f, PlayerCombat.Lob(f, P.body.pos + new Vector2(P.body.vel.x * .3f, 0), 620), 46, 9999, "dynamite"); }
         protected void StartFlee() { mind = Mind.Flee; mindT = 0; fleeDir = -Mathf.Sign(DistX); crouching = false; aimT = -1; burstLeft = 0; reloadT = 0; }
         /// <summary>Lose heart and run.</summary>
+        public void Run(int dir) { mind = Mind.Flee; mindT = 0; fleeDir = dir; aware = 1; }
         public void Break() { if (dead || surrendered) return; Say("Forget this! Ride!"); StartFlee(); }
         bool counted; /// <summary>A man who gives up counts as dealt with, whether or not anybody takes his gun.</summary>
         void CountTags() { if (counted) return; counted = true; foreach (var t in tag_.Split(' ')) if (t != "") GameEvents.RaiseProgress("kill", t); }
@@ -84,7 +87,7 @@ namespace DeadMansDraw
         void Bind() { bound = true; AudioManager.I.Play("holster"); foreach (var i in W.interact) if (i.priority == 4 && Mathf.Abs(i.pos.x - body.pos.x) < 2) i.used = true; if (bountyId != null) { BountyManager.Captured(bountyId); State.captures++; State.honor += 3; Say("You'll hang for this. No... I will, won't I."); } else { State.honor += 2; InventoryManager.AddMoney(Rng.Range(data.moneyMin, data.moneyMax + 1)); InventoryManager.Give(Database.Weapons[gun.id].ammo, 4); Say("You... you mean it? I'm gone. I was never here."); bound = false; surrendered = false; StartFlee(); team = Team.Civilian; } GameEvents.RaiseProgress("kill", bountyId != null ? "bounty:" + bountyId : data.id); CountTags(); W.MarkCleared(key, bountyId != null || HasTag("story")); expired = false; if (bountyId != null) untargetable = true; }
         public override void TakeHit(Hit h)
         {
-            if (dead || bound) return; bool was = mind == Mind.Combat; if (h.source == P) h.damage *= Difficulty.Dealt * (was ? 1 : 1.6f); if (surrendered && h.source == P) { State.honor -= 6; surrendered = false; GameEvents.RaiseToast("Dishonourable", "You shot a man with his hands up."); } base.TakeHit(h); if (dead) return; if (h.source == P) { if (team == Team.Law) ReputationManager.Crime("assaulting a lawman", 2, body.pos, true); Alert(P.body.pos, true); CallNearby(); } if (!isBoss && h.damage > 18) { aimT = -1; cool = Mathf.Max(cool, .35f); } if (barkCd <= 0 && data.hurtLines != null && data.hurtLines.Length > 0 && Rng.Chance(.35f)) { Say(Rng.Pick(data.hurtLines)); barkCd = 5; }
+            if (dead || bound) return; bool was = mind == Mind.Combat; if (h.source == P) h.damage *= (Challenges.Gold("guns") ? 1.08f : 1) * Difficulty.Dealt * (was ? 1 : 1.6f); if (surrendered && h.source == P) { State.honor -= 6; surrendered = false; GameEvents.RaiseToast("Dishonourable", "You shot a man with his hands up."); } base.TakeHit(h); if (dead) return; if (h.source == P) { if (team == Team.Law) ReputationManager.Crime("assaulting a lawman", 2, body.pos, true); Alert(P.body.pos, true); CallNearby(); } if (!isBoss && h.damage > 18) { aimT = -1; cool = Mathf.Max(cool, .35f); } if (barkCd <= 0 && data.hurtLines != null && data.hurtLines.Length > 0 && Rng.Chance(.35f)) { Say(Rng.Pick(data.hurtLines)); barkCd = 5; }
         }
         public override void Die(Hit h)
         {

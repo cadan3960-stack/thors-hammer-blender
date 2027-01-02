@@ -10,7 +10,7 @@ namespace DeadMansDraw
         static float Length { get { return (Difficulty.Touch ? 7.5f : 5f) * (Challenges.Gold("sight") ? 1.3f : 1); } }
         /// <summary>How fast the world runs, and how much faster than the world the player moves.</summary>
         public float World { get { return Active ? .26f : 1; } } public float Player { get { return Active ? 2.6f : 1; } }
-        public void Add(float n) { if (S == null) return; bool was = Ready; S.sight = Mathf.Clamp01(S.sight + n * (Difficulty.Touch ? 1.5f : 1)); if (!was && Ready) AudioManager.I.Play("steady", .5f); }
+        public void Add(float n) { if (S == null) return; bool was = Ready; S.sight = Mathf.Clamp01(S.sight + n * (Difficulty.Touch ? 1.5f : 1) * (S.outfit == "coat_pale" ? 1.3f : 1)); if (!was && Ready) AudioManager.I.Play("steady", .5f); }
         public void Toggle() { if (Active) { Stop(); return; } if (!Ready) { AudioManager.I.Play("ui_error", .5f); UIManager.I.Feed("The Sight needs blood first", "ic_skull"); return; } Active = true; beat = 0; AudioManager.I.Play("sight_on", .9f); CameraManager.I.Flash(new Color(1, .62f, .25f), .5f); GameEvents.RaiseProgress("event", "sight"); var p = WorldManager.I.player; if (p != null && !WorldManager.I.level.safe) p.combat.DrawGun(); }
         public void Stop() { if (!Active) return; Active = false; AudioManager.I.Play("sight_off", .7f); }
         public void Reset() { Active = false; glow = 0; }

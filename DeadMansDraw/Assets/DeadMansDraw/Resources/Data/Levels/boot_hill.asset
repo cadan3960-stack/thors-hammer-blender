@@ -1,0 +1,403 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: boot_hill
+  m_EditorClassIdentifier: 
+  id: "boot_hill"
+  displayName: "Boot Hill"
+  region: "Dusty Creek"
+  sky: "warm"
+  ground: "dirt"
+  music: "mus_ghost"
+  ambience: "amb_night"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 1500
+  darkness: 0
+  layers:
+  - "bg_desert_far:.06:70"
+  - "bg_desert_mid:.16:62"
+  - "bg_desert_near:.34:50"
+  weather:
+  - "clear"
+  - "wind"
+  - "fog"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 260, y: 0}
+  - {x: 420, y: 22}
+  - {x: 1080, y: 22}
+  - {x: 1240, y: 0}
+  - {x: 1500, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|east"
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 1482
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|east"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 110
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "boot_hill"
+    x: 500
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "Boot Hill"
+    cond: ""
+  - type: "gate"
+    id: "gate"
+    x: 230
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 380
+    y: 16.5
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree2"
+    x: 980
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree1"
+    x: 1330
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 330
+    y: 9.6
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lamp"
+    x: 1170
+    y: 9.6
+    w: 0
+    h: 0
+    flip: 0
+    order: -45
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 450
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 690
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave0"
+    x: 930
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 520
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 860
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave1"
+    x: 1010
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave2"
+    x: 600
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave2"
+    x: 1080
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grave3"
+    x: 770
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 160
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 1280
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "fence"
+    x: 1400
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "coffin"
+    x: 560
+    y: 22
+    w: 30
+    h: 36
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "coffin"
+    x: 960
+    y: 22
+    w: 30
+    h: 36
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 820
+    y: 22
+    w: 60
+    h: 32
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 700
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_wood_96"
+    x: 640
+    y: 84
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_wood_96"
+    x: 900
+    y: 84
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: "plat_wood_144"
+    x: 770
+    y: 142
+    w: 144
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "bones"
+    x: 1200
+    y: 5.5
+    w: 0
+    h: 0
+    flip: 0
+    order: -62
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 740
+    y: 22
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Ring the bell: the last stand|arena|well"
+    cond: ""
+  - type: "inspect"
+    id: "boot_board"
+    x: 400
+    y: 19.2
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "The board|WHO STOOD, AND HOW LONG.~Chalk, rubbed out and written over. Nobody has signed the top line.|poster"
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 129.4
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 248.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree2"
+    x: 651.1
+    y: 22
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rockg0"
+    x: 1427.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""

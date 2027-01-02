@@ -372,6 +372,26 @@ MonoBehaviour:
     data: "salt_flats|Salt Flats|west|Not yet."
     cond: ""
   - type: "prop"
+    id: "signpost"
+    x: 2470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 2470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "hornet_gulch|Hornet Gulch|west|Not yet."
+    cond: ""
+  - type: "prop"
     id: "windmill"
     x: 3080
     y: 0
@@ -612,92 +632,72 @@ MonoBehaviour:
     data: ""
     cond: ""
   - type: "prop"
-    id: "rock1"
-    x: 2448.1
+    id: "grass2"
+    x: 2635
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 2752.6
     y: 0
     w: 0
     h: 0
     flip: 1
-    order: -86
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 2844
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
     data: ""
     cond: ""
   - type: "prop"
     id: "rock0"
-    x: 2498.2
+    x: 2963.7
     y: 0
     w: 0
     h: 0
-    flip: 0
-    order: -80
+    flip: 1
+    order: -91
     data: ""
     cond: ""
   - type: "prop"
     id: "grass1"
-    x: 2653.4
+    x: 3250.7
     y: 0
     w: 0
     h: 0
     flip: 1
     order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 3297.2
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
     data: ""
     cond: ""
   - type: "prop"
     id: "rock1"
-    x: 2728.7
+    x: 3360
     y: 0
     w: 0
     h: 0
     flip: 0
-    order: -83
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "grass2"
-    x: 2792.4
-    y: -2
-    w: 0
-    h: 0
-    flip: 0
-    order: 150
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "grass1"
-    x: 2982.9
-    y: 0
-    w: 0
-    h: 0
-    flip: 1
-    order: -89
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "grass2"
-    x: 3029.4
-    y: -2
-    w: 0
-    h: 0
-    flip: 0
-    order: 150
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "deadtree0"
-    x: 3258.9
-    y: 0
-    w: 0
-    h: 0
-    flip: 1
-    order: -87
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "cactus1"
-    x: 3316.3
-    y: 0
-    w: 0
-    h: 0
-    flip: 1
-    order: -82
+    order: -86
     data: ""
     cond: ""

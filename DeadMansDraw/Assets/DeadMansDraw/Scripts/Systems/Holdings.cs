@@ -9,7 +9,7 @@ namespace DeadMansDraw
     public static class Holdings
     {
         public static readonly HoldingDef[] All = {
-            new HoldingDef { id = "yard", name = "The Shooting Yard", text = "Half of Ruth's targets, half of her takings.", icon = "ic_guns", price = 160, income = 9, level = "dusty_outskirts", x = 1900 },
+            new HoldingDef { id = "yard", name = "The Shooting Yard", text = "Half of Ruth's targets, half of her takings.", icon = "ic_bullet", price = 160, income = 9, level = "dusty_outskirts", x = 1900 },
             new HoldingDef { id = "bar", name = "The Last Call", text = "A quarter share. Odalys keeps the books and the good whiskey.", icon = "ic_whiskey", price = 320, income = 18, level = "dusty_creek", x = 1500 },
             new HoldingDef { id = "fur", name = "Pell's Trap Line", text = "Forty miles of traps and one old man who knows where they are.", icon = "ic_pelt", price = 480, income = 28, level = "blackwater", x = 1500 },
             new HoldingDef { id = "mine", name = "The Harker Claim", text = "Silver, slowly. Gus digs, you pay for the powder.", icon = "ic_gold", price = 760, income = 45, level = "red_rock", x = 1500 },

@@ -86,6 +86,66 @@ MonoBehaviour:
     order: -70
     data: ""
     cond: ""
+  - type: "spawn"
+    id: "express"
+    x: 480
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "telegraph"
+    x: 380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "telegraph"
+    x: 700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "telegraph"
+    x: 1020
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Board the Night Express|goto express west"
+    cond: "md:dead_man"
   - type: "prop"
     id: "lamp"
     x: 300

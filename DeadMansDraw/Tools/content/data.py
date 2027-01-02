@@ -66,6 +66,12 @@ ITEMS={
 'gold_tooth':I('Gold tooth','chip','Best not to ask.',VAL,0,16),
 'horseshoe':I('Lucky horseshoe','horseshoe','It was not lucky for the horse.',VAL,0,9),
 'coat_lined':I('Lined duster','coat','Quilted steel under canvas. Turns a little of every bullet while you wear it.',CLOTH,180,60,1),
+'coat_pale':I('Pale rider\'s coat','coat','Bone-white duster, worn by a man who wanted to be seen coming. The Sight fills a third faster.',CLOTH,240,80,1),
+'coat_green':I('Hunter\'s serape','coat','The colour of scrub at dusk. They notice you later than they should.',CLOTH,200,70,1),
+'gold_bar':I('Gold bar','gold','Heavy for its size, and worth every ounce.',VAL,0,60),
+'grey_pelt':I('Old Grey\'s pelt','pelt','Nine winters of scars. There is not another like it.',VAL,0,95),
+'land_deeds':I('Forty-one deeds','deed','Land, water and silver, all sold by people who were alive at the time.',QUEST),
+'bonds':I('Railway bonds','doc','Forty-one dead men, each with a share in the Night Express.',QUEST),
 'grave_page':I('Torn ledger page','doc','Plot 19. ROOK, NATHANIEL. Deceased. Land: none. Reason: READS. Paid, E. Moss.',QUEST),
 'claim_deed':I("Harker's deed",'doc','The silver claim at Red Rock, signed over by a dead man. Gus Harker is alive and very annoyed.',QUEST),
 'marsh_page':I('The Marsh page','doc','MARSH, THOMAS. Recorder. Would not sign. Closed by J. Mercer on my instruction. Tell the wife it was Rook. E. Moss.',QUEST),
@@ -88,6 +94,9 @@ ENEMIES={
 'gunslinger':E('Gunslinger','gunslinger','ranger',80,dodgeChance=.45,burst=2,burstGap=1.0,reaction=.38,aimTime=.42,spread=4.4,damageScale=.38,xp=42,moneyMin=5,moneyMax=14,surrenderChance=.1,lootItem='whiskey',lootChance=.3,alertLines=["Finally. Somebody worth the lead.","Make it interesting."],hurtLines=["Not bad.","You'll pay for that shirt."],searchLines=["Come out and be counted."]),
 'brute':E('Bruiser','brute','double',155,charges=True,minRange=30,maxRange=150,runSpeed=104,spread=10,damageScale=.34,aimTime=.6,burstGap=1.5,meleeDamage=20,fearless=True,retreatAt=0,surrenderChance=0,xp=48,moneyMin=4,moneyMax=12,lootItem='tonic',lootChance=.3,alertLines=["I'll fold you in half!","COME HERE!"],hurtLines=["That tickles!","RAAH!"],searchLines=["I smell him."]),
 'rifleman':E('Rifleman','rifleman','lever',60,sniper=True,minRange=170,maxRange=560,detectRange=520,spread=1.9,reaction=.8,aimTime=1.15,burstGap=1.9,damageScale=.56,callsHelp=True,xp=40,moneyMin=3,moneyMax=10,meleeDamage=6,alertLines=["I see him!","Hold still, now."],hurtLines=["He's got the range!"],searchLines=["Something moved."]),
+'cutthroat':E('Cutthroat','cutthroat','sawed',60,charges=True,minRange=24,maxRange=130,runSpeed=146,walkSpeed=54,spread=11,damageScale=.3,aimTime=.45,burstGap=1.2,meleeDamage=15,dodgeChance=.2,retreatAt=.2,xp=28,moneyMax=8,lootItem='knife',lootChance=.35,alertLines=["Hold him still!","I want that hat!"],hurtLines=["Is that all?","Gah!"],searchLines=["Here, kitty."]),
+'bomber':E('Powder man','bomber','frontier',74,throwsDynamite=True,minRange=130,maxRange=300,runSpeed=108,spread=8,damageScale=.38,burstGap=1.7,retreatAt=.25,xp=36,moneyMin=3,moneyMax=10,lootItem='dynamite',lootChance=.6,alertLines=["Somebody order thunder?","Mind your fingers!"],hurtLines=["Careful! I'm full of it!"],searchLines=["I can smell the fuse from here."]),
+'captain':E('Gang captain','captain','heavy',300,usesCover=False,flanks=True,callsHelp=True,burst=2,burstGap=1.15,spread=4.6,reaction=.45,aimTime=.5,damageScale=.34,dodgeChance=.35,fearless=True,retreatAt=0,surrenderChance=0,meleeDamage=18,runSpeed=124,xp=130,moneyMin=25,moneyMax=45,lootItem='gold_tooth',lootChance=.6,alertLines=["On your feet! He's here!","I'll have that hat nailed over my door."],hurtLines=["You'll hang for that!","Hah! Again!"],searchLines=["Find him. Now."]),
 'deputy':E("Pike's deputy",'sheriffman','ranger',82,usesCover=True,callsHelp=True,spread=5.2,damageScale=.36,xp=34,moneyMin=3,moneyMax=9,surrenderChance=.35,lootItem='bandage',lootChance=.3,alertLines=["By order of Deputy Pike!","No trespass on the Claim!"],hurtLines=["Man down! Me! I'm down!","He don't pay enough!"],searchLines=["State your name!"]),
 'hunter':E('Manhunter','hunter','hunting',125,sniper=True,minRange=150,maxRange=520,detectRange=460,spread=2.2,reaction=.7,aimTime=1.1,burstGap=2.1,damageScale=.36,dodgeChance=.25,fearless=True,xp=70,moneyMin=8,moneyMax=20,lootItem='medicine',lootChance=.35,alertLines=["Found your sign a mile back."],hurtLines=["Hm."],searchLines=["Broken twig. Fresh."]),
 'ledgerman':E('Ledger man','ledgerman','outlaw',72,usesCover=True,burst=3,burstGap=1.5,spread=6.5,damageScale=.34,callsHelp=True,xp=36,moneyMin=8,moneyMax=18,surrenderChance=.45,lootItem='watch',lootChance=.15,alertLines=["Your account is closed, sir.","Strike him out!"],hurtLines=["This is a good waistcoat!"],searchLines=["An irregularity."]),
@@ -118,14 +127,15 @@ BOUNTIES={
 'greer':B('Long Tom Greer','Yes, that long','rifleman','rifleman','mercers_camp',1420,220,4,"Mercer's Camp",'Eleven men, from very far away',"Mercer's best rifle. He didn't ride out with the rest. He likes a high place and a clear line.",requires='f:beat_black_jack',hpScale=2.6,gang=3,gangEnemy='gunslinger')}
 
 SHOPS={
-'store':dict(title='GENERAL STORE',keeper='Pruitt',greeting='If it exists, I have it. If I do not have it, you do not need it.',region='Dusty Creek',items=['ammo_rev','ammo_shell','ammo_rifle','bandage','jerky','tonic','apple','knife','dynamite','coat_lined'],weapons=[],buysGoods=True),
+'store':dict(title='GENERAL STORE',keeper='Pruitt',greeting='If it exists, I have it. If I do not have it, you do not need it.',region='Dusty Creek',items=['ammo_rev','ammo_shell','ammo_rifle','bandage','jerky','tonic','apple','knife','dynamite','coat_lined','coat_green'],weapons=[],buysGoods=True),
 'guns':dict(title='HOLLIS & SON',keeper='Hollis',greeting='The son went to sea. Everything else is as advertised.',region='Dusty Creek',items=['ammo_rev','ammo_shell','ammo_rifle','knife'],weapons=['outlaw','ranger','long','heavy','sawed','double','lever','hunting'],buysGoods=False),
 'doctor':dict(title='DOCTOR WEBB',keeper='Doc Webb',greeting='You have no pulse I would boast about. What do you need?',region='Dusty Creek',items=['bandage','tonic','medicine','bigtonic'],weapons=[],buysGoods=False),
 'bar':dict(title='THE LAST CALL',keeper='Odalys',greeting='Dead men drink free once. You had yours.',region='Dusty Creek',items=['whiskey','jerky','tonic'],weapons=[],buysGoods=False),
 'pell':dict(title='PELL\'S FURS',keeper='Old Pell',greeting='Cash or pelts. I do not take promises, they don\'t keep.',region='Blackwater Ridge',items=['ammo_rifle','ammo_rev','venison','bandage','knife'],weapons=['hunting'],buysGoods=True),
+'trader':dict(title='ON THE ROAD',keeper='Barnaby',greeting='Everything here has been somewhere better.',region='Dusty Creek',items=['ammo_rev','ammo_shell','ammo_rifle','bandage','tonic','bigtonic','dynamite','knife','coat_pale','coat_green'],weapons=['long','hunting'],buysGoods=True),
 'camp':dict(title='HARKER SUPPLY',keeper='Gus Harker',greeting='Prices are fair now. They were not fair under Pike.',region='Red Rock Desert',items=['ammo_rev','ammo_shell','dynamite','bandage','jerky'],weapons=['double'],buysGoods=True)}
 
-def C(n,role,voice,talk,barks,night=(),fear=("Don't shoot!","Lord, not again!"),respect=(),note=''): return dict(displayName=n,role=role,voice=voice,dialogue=talk,barks=list(barks),nightBarks=list(night),fearBarks=list(fear),respectBarks=list(respect),personality=note)
+def C(n,role,voice,talk,barks,night=(),fear=("Don't shoot!","Lord, not again!"),respect=(),note='',look=''): return dict(look=look,displayName=n,role=role,voice=voice,dialogue=talk,barks=list(barks),nightBarks=list(night),fearBarks=list(fear),respectBarks=list(respect),personality=note)
 CHARACTERS={
 'odalys':C('Odalys','Saloon keeper',2,'odalys',["Wipe your boots. Or don't.","Kitchen's closed. It was always closed."],["Last call's when I say."],respect=["On the house. Once."],note='Runs The Last Call. Hears everything, repeats half. Friends call her Odie.'),
 'gunsmith':C('Hollis','Gunsmith',1,'gunsmith',["Mind the bench.","Measure twice."],respect=["There's the man with the good taste."],note='Patient, half deaf in one ear, entirely in love with his trade.'),
@@ -147,4 +157,11 @@ CHARACTERS={
 'ruth':C('Ruth Ames','Duelling teacher',2,'ruth',["Shoulders down.","You're thinking. I can hear it."],respect=["Show me that draw again."],note='Left the circuit when it stopped being a contest.'),
 'calloway':C('Beau Calloway','Gentleman gambler',0,'calloway',["Charmed, I'm sure.","Careful of the coat."],note='Shot Billy Crane in the back and wore gloves to do it.'),
 'silas':C('Silas Crane','Retired gunfighter',1,'silas',["Sit down. You're blocking the light.","I counted once. Then I stopped."],["I sleep light."],note='Billy\'s grandfather.'),
+'traveller':C('Traveller','A man going somewhere else',0,'enc_thanks',["I only wanted to see the ocean."],look='miner'),
+'pilgrim':C('Pilgrim','A woman going somewhere else',2,'enc_thanks2',["Eleven days on this road. Eleven."],look='stablehand'),
+'trader':C('Barnaby','Travelling trader',0,'enc_trader',["Boots! Nearly two of a kind!","Best prices for a mile in any direction."],look='storekeep'),
+'pedlar':C('Crooked Abe','Pedlar of maps',1,'enc_pedlar',["X marks the spot. Usually."],look='trapper'),
+'gun1':C('Silent Ed Lacey','Gunfighter',1,'enc_gun1',["..."],look='gunslinger'),
+'gun2':C('Pony Deal','Gunfighter',0,'enc_gun2',["Is it him? It's him."],look='cutthroat'),
+'gun3':C('Marcus Thorn','Gunfighter',1,'enc_gun3',["I've been walking behind you since Tuesday."],look='hunter'),
 'deputy':C('Harlan Pike','The Iron Deputy',1,'',[]),'mercer':C('Jack Mercer','Outlaw king',1,'',[]),'widow':C('The Widow','Evangeline Marsh',2,'',[]),'undertaker':C('Ezekiel Moss','Undertaker',1,'',[])}

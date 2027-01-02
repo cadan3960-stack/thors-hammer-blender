@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: ladder
+  m_EditorClassIdentifier: 
+  id: "ladder"
+  title: "The Circuit"
+  giver: "ruth"
+  giverLevel: "range_yard"
+  description: "There is a ladder of names on a board in Ruth's yard. Each of them wants the one above."
+  type: 2
+  requires: "f:duel_tully"
+  objectives:
+  - kind: 8
+    target: "circuit3"
+    text: "Beat the first three names on the board"
+    level: "range_yard"
+    count: 1
+    optional: 0
+    x: 520
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "ruth"
+    text: "Hear what Ruth thinks"
+    level: "range_yard"
+    count: 1
+    optional: 0
+    x: 170
+    bonusMoney: 0
+    onBegin: ""
+  money: 90
+  xp: 320
+  reputation: 5
+  rewardItem: "whiskey"
+  rewardCount: 3
+  onStart: ""
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

@@ -12,7 +12,7 @@ E=[]; err=lambda *a:E.append(' '.join(map(str,a)))
 LOOKS={a.split('/')[0] for a in ATL if '/' in a}; GOOD=set(D.ITEMS)|set(D.WEAPONS)|{'money'}; flags_set,flags_read=set(),set()
 # flags the code raises by itself
 flags_set|={'duel_'+d for d in D.DUELISTS}|{'beat_'+b for b in('iron_deputy','black_jack','widow','undertaker')}|{'done_'+m for m in MI.MISSIONS}|{'range_gold','race_won','poker_won'}
-CODE_EVENTS={'customized','poker','captured','bounty_paid','race','range','horse','mount','sleep','dodge','headshot','explosion','discover'}|{'bounty_'+b for b in D.BOUNTIES}
+CODE_EVENTS={'customized','poker','captured','bounty_paid','race','range','horse','mount','sleep','dodge','headshot','explosion','discover','sight','feat','holding','defended','map','dug','encounter','hideout','safe'}|{'hideout_'+h for h in('hornet_gulch','drowned_fort','bandit_mesa')}|{f'{a}{n}' for a in('stand','circuit') for n in range(1,40)}|{'bounty_'+b for b in D.BOUNTIES}
 LAND={o['id'] for l in LV.values() for o in l.o if o['type']=='landmark'}; EVENTS=CODE_EVENTS|{'disc_'+l for l in LAND}; TAGS={t for l in LV.values() for o in l.o if o['type']=='enemy' for t in o['data'].split()}; INSP={o['id'] for l in LV.values() for o in l.o if o['type']=='inspect'}
 ACTS=set(re.search(r'enum Act \{([^}]*)\}',open(ROOT+'/Scripts/Core/GameInput.cs').read()).group(1).replace(' ','').split(','))
 def cond(c,w):
@@ -36,7 +36,7 @@ def cmds(s,w):
         elif c in('start','fail'): ok=r[0] in MI.MISSIONS
         elif c in('give','take'): ok=r[0] in GOOD
         elif c=='deliver': ok=r[0] in D.ITEMS
-        elif c=='duel': ok=r[0] in D.DUELISTS
+        elif c=='duel': ok=r[0] in D.DUELISTS or r[0]=='roadside'
         elif c=='boss': ok=r[0] in D.ENEMIES
         elif c=='fight': ok=r[0] in TAGS
         elif c=='shop': ok=r[0] in D.SHOPS
@@ -47,7 +47,9 @@ def cmds(s,w):
         elif c=='tip': ok=all(x in ACTS for x in re.findall(r'\{(\w+)\}',R))
         elif c=='toast': ok=bool(R)
         elif c in('money','honor','rep','xp','heal','sleep','poker','target'): ok=all(re.match(r'-?\d+$',x) for x in r)
-        elif c in('gunsmith','stable','bounty','race','payfine','end','save','turnin'): ok=not r
+        elif c in('gunsmith','stable','bounty','race','payfine','end','save','turnin','arena','circuit'): ok=not r
+        elif c=='crack': ok=len(r)==2 and all(q.split(':')[0] in GOOD for q in r[0].split(',')); flags_set.add(r[1])
+        elif c=='map': ok=True
         else: ok=False
         if not ok: err(w,'bad command:',l)
 def spr(n,w):
@@ -125,7 +127,7 @@ for k,d in D.ENEMIES.items(): d['sprite'] in LOOKS or err('enemy',k,'sprite'); d
 for k,d in D.ITEMS.items(): spr('ic_'+d['icon'],'item '+k)
 for k,d in D.SHOPS.items(): [x in GOOD or err('shop',k,x) for x in d['items']+d['weapons']]
 for k,d in D.WEAPONS.items(): [spr(f'w_{k}_{q}_{z}','weapon '+k) for q in('g','m0','m1','m2','e1','e2','e3','d') for z in('big','hand')]; 'sfx_'+d['sfx'] in SND or err('weapon',k,'sfx')
-for k in D.CHARACTERS: k in LOOKS or err('character',k,'sprite')
+for k,d in D.CHARACTERS.items(): (d['look'] or k) in LOOKS or err('character',k,'sprite')
 for f,w in flags_read:
     if f not in flags_set: err(w,'flag is read but never set:',f)
 if E: print('\n'.join(E)); print(len(E),'problems, nothing written'); sys.exit(1)
@@ -156,7 +158,7 @@ for k,d in D.WEAPONS.items(): asset('WeaponData','Weapons',k,d)
 for k,d in D.PARTS.items(): asset('PartData','Parts',k,d)
 for k,d in D.ITEMS.items(): asset('ItemData','Items',k,d)
 for k,d in D.ENEMIES.items(): asset('EnemyData','Enemies',k,d)
-for k,d in D.CHARACTERS.items(): asset('CharacterData','Characters',k,dict(d,sprite=k))
+for k,d in D.CHARACTERS.items(): asset('CharacterData','Characters',k,dict({a:b for a,b in d.items() if a!='look'},sprite=d['look'] or k))
 for k,t in DLG.items(): asset('DialogueData','Dialogues',k,dict(script=t))
 for k,d in MI.MISSIONS.items(): asset('MissionData','Missions',k,d)
 for k,l in LV.items(): asset('LevelData','Levels',k,dict(l.f,terrain=[tuple(p) for p in l.terrain],objects=l.o))

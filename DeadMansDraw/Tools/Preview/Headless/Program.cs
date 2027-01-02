@@ -6,7 +6,7 @@ static class Program
     {
         string dir = AppContext.BaseDirectory; while (!Directory.Exists(Path.Combine(dir, "Assets"))) dir = Path.GetDirectoryName(dir); string tmp = Path.Combine(Path.GetTempPath(), "dmd-headless-" + Environment.ProcessId);
         host = new FileHost(Path.Combine(dir, "Assets/DeadMansDraw/Resources"), tmp) { Verbose = a.Contains("-v") }; Host.I = host; string mode = a.Length > 0 ? a[0] : "check"; int seed = a.Length > 1 && int.TryParse(a[1], out int n) ? n : 1; Rng.Seed(seed);
-        try { Bootstrap.Boot(); GameManager.I.externalDrive = true; if (mode == "check") return Checks.Run(a.Length > 1 ? a[1] : "all"); if (mode == "play") return new Bot(seed, a.Contains("-main")).Run(); Console.WriteLine("usage: Headless check [levels|talk|screens] | play <seed> [-main] [-v]"); return 2; } finally { try { Directory.Delete(tmp, true); } catch { } }
+        try { Bootstrap.Boot(); GameManager.I.externalDrive = true; if (mode == "check") return Checks.Run(a.Length > 1 ? a[1] : "all"); if (mode == "play") return new Bot(seed, a.Contains("-main")).Run(); Console.WriteLine("usage: Headless check [levels|talk|screens|frontier] | play <seed> [-main] [-v]"); return 2; } finally { try { Directory.Delete(tmp, true); } catch { } }
     }
     public static void Frames(int n) { for (int i = 0; i < n; i++) { GameManager.I.Step(Dt); Host.Frame(Dt); } }
     public static void Quiet() { UIManager.I.CloseAll(); DialogueManager.I.Abort(); }

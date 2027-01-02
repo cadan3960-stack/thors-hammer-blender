@@ -364,6 +364,26 @@ MonoBehaviour:
     data: ""
     cond: ""
   - type: "prop"
+    id: "signpost"
+    x: 3060
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 3060
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "bandit_mesa|Bandit Mesa|west|Not yet."
+    cond: ""
+  - type: "prop"
     id: "wagon"
     x: 2960
     y: 0
@@ -594,22 +614,12 @@ MonoBehaviour:
     data: ""
     cond: ""
   - type: "prop"
-    id: "rock0"
-    x: 3044.3
-    y: 0
-    w: 0
-    h: 0
-    flip: 1
-    order: -84
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "grass1"
-    x: 3104.2
+    id: "grass0"
+    x: 3139.6
     y: -2
     w: 0
     h: 0
-    flip: 0
+    flip: 1
     order: 150
     data: ""
     cond: ""

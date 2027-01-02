@@ -24,7 +24,7 @@ namespace UnityEngine
     public class Component : Object { public GameObject gameObject { get; internal set; } public Transform transform => gameObject.transform; public T GetComponent<T>() where T : class => gameObject.GetComponent<T>(); internal virtual void Kill() { dead = true; } public override string name { get => gameObject.name; set => gameObject.name = value; } }
     public class Behaviour : Component { public bool enabled = true; }
     public class MonoBehaviour : Behaviour { internal Action update; internal bool started; }
-    public class ScriptableObject : Object { }
+    public class ScriptableObject : Object { public static T CreateInstance<T>() where T : ScriptableObject, new() { return new T(); } }
     public class TextAsset : Object { public string text; }
     public class GameObject : Object
     {

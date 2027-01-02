@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: enc_pedlar
+  m_EditorClassIdentifier: 
+  id: "enc_pedlar"
+  script: "Crooked Abe: Psst. Real treasure, real map, real cross on it. Forty dollars. I'd dig it myself, but I've a bad back and a worse reputation.\n* Forty dollars. Here. | money>39 -> buy\n* If it's real, why sell it? -> why\n* No. -> no\n:why\nCrooked Abe: Because the last fella who dug one up had company before he'd put the shovel down. I like my company indoors.\n* Forty dollars, then. | money>39 -> buy\n* No. -> no\n:buy\n!money -40\n!map\n!event met\n-> end\n:no\n!event met"

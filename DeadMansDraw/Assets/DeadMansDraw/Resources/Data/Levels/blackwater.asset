@@ -360,6 +360,26 @@ MonoBehaviour:
     order: 0
     data: ""
     cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 3060
+    y: 92
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "door"
+    id: ""
+    x: 3060
+    y: 92
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "drowned_fort|The Drowned Fort|west|Not yet."
+    cond: ""
   - type: "inspect"
     id: "pass_gate"
     x: 3180
@@ -741,18 +761,8 @@ MonoBehaviour:
     data: ""
     cond: ""
   - type: "prop"
-    id: "pine2"
-    x: 3079.7
-    y: 92
-    w: 0
-    h: 0
-    flip: 1
-    order: -83
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "fern0"
-    x: 3138.6
+    id: "fern1"
+    x: 3171.3
     y: 90
     w: 0
     h: 0
@@ -761,22 +771,12 @@ MonoBehaviour:
     data: ""
     cond: ""
   - type: "prop"
-    id: "pine0"
-    x: 3179.2
+    id: "pine1"
+    x: 3225.3
     y: 92
     w: 0
     h: 0
     flip: 0
-    order: -84
-    data: ""
-    cond: ""
-  - type: "prop"
-    id: "pine2"
-    x: 3231
-    y: 92
-    w: 0
-    h: 0
-    flip: 0
-    order: -90
+    order: -82
     data: ""
     cond: ""

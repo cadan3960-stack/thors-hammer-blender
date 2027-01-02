@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: stand
+  m_EditorClassIdentifier: 
+  id: "stand"
+  title: "Last Man Standing"
+  giver: "preacher"
+  giverLevel: "dusty_creek"
+  description: "Men ride up to Boot Hill to prove something and the Reverend has to bury them. He would like somebody to prove it properly, once."
+  type: 6
+  requires: "md:dead_man"
+  objectives:
+  - kind: 1
+    target: "boot_hill"
+    text: "Take the Boot Hill road, by the stable"
+    level: "boot_hill"
+    count: 1
+    optional: 0
+    x: 0
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 8
+    target: "stand4"
+    text: "Ring the bell and hold four waves"
+    level: "boot_hill"
+    count: 1
+    optional: 0
+    x: 740
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "preacher"
+    text: "Tell Reverend Cole. The church, by day"
+    level: "dusty_creek"
+    count: 1
+    optional: 0
+    x: 2560
+    bonusMoney: 0
+    onBegin: ""
+  money: 80
+  xp: 300
+  reputation: 8
+  rewardItem: "medicine"
+  rewardCount: 2
+  onStart: ""
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

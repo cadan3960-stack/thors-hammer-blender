@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66a95dd3a18dc0ba3709a7be1ddbee59, type: 3}
+  m_Name: enc_gun3
+  m_EditorClassIdentifier: 
+  id: "enc_gun3"
+  script: "Thorn: Nathaniel Rook. I have walked behind you for nine days, and you have not once looked back. I find that either brave or rude.\n* Let's find out which. -> duel\n* Keep walking. -> no\n:duel\n!duel roadside\n-> end\n:no\n!event met\nThorn: Rude, then."

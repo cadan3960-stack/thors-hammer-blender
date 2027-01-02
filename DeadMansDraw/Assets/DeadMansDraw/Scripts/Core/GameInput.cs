@@ -1,23 +1,23 @@
 using UnityEngine;
 namespace DeadMansDraw
 {
-    public enum Act { Left, Right, Up, Down, Jump, Crouch, Dodge, Fire, Aim, Reload, Interact, NextWeapon, PrevWeapon, Throw, Use, Draw, Horse, Inventory, Map, Journal, Pause, Accept, Back, Run, TabL, TabR }
+    public enum Act { Left, Right, Up, Down, Jump, Crouch, Dodge, Fire, Aim, Reload, Interact, NextWeapon, PrevWeapon, Throw, Use, Draw, Horse, Inventory, Map, Journal, Pause, Accept, Back, Run, TabL, TabR, Sight }
 
     /// <summary>Maps devices to actions. Reads keyboard, mouse and XInput-style pads through the built-in Input Manager.
     /// "Inject" lets touch overlays and automated playtests press actions without a device.</summary>
     public static class GameInput
     {
-        static readonly KeyCode[] keys = new KeyCode[26], defaults = {
+        static readonly KeyCode[] keys = new KeyCode[27], defaults = {
             KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.Space, KeyCode.S, KeyCode.LeftShift, KeyCode.Mouse0, KeyCode.Mouse1, KeyCode.R, KeyCode.E, KeyCode.Q, KeyCode.Z,
-            KeyCode.G, KeyCode.F, KeyCode.X, KeyCode.H, KeyCode.I, KeyCode.M, KeyCode.J, KeyCode.Escape, KeyCode.Return, KeyCode.Backspace, KeyCode.LeftControl, KeyCode.Q, KeyCode.E };
+            KeyCode.G, KeyCode.F, KeyCode.X, KeyCode.H, KeyCode.I, KeyCode.M, KeyCode.J, KeyCode.Escape, KeyCode.Return, KeyCode.Backspace, KeyCode.LeftControl, KeyCode.Q, KeyCode.E, KeyCode.C };
         static readonly KeyCode[] alt = {
             KeyCode.LeftArrow, KeyCode.RightArrow, KeyCode.UpArrow, KeyCode.DownArrow, KeyCode.None, KeyCode.DownArrow, KeyCode.None, KeyCode.K, KeyCode.L, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None,
-            KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.Tab, KeyCode.None, KeyCode.None, KeyCode.P, KeyCode.Space, KeyCode.Escape, KeyCode.None, KeyCode.None, KeyCode.None };
+            KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.Tab, KeyCode.None, KeyCode.None, KeyCode.P, KeyCode.Space, KeyCode.Escape, KeyCode.None, KeyCode.None, KeyCode.None, KeyCode.V };
         // A0 B1 X2 Y3 LB4 RB5 Back6 Start7 LS8 RS9
-        static readonly int[] pad = { -1, -1, -1, -1, 0, -1, 1, -1, -1, 2, 3, 5, -1, -1, -1, 9, 8, -1, 6, -1, 7, 0, 1, -1, 4, 5 };
-        static readonly bool[] held = new bool[26], prev = new bool[26], inj = new bool[26];
-        static readonly float[] repeat = new float[26];
-        public static bool UsingPad, UsingInjectedAim; public static Vector2 InjectedAim;
+        static readonly int[] pad = { -1, -1, -1, -1, 0, -1, 1, -1, -1, 2, 3, 5, -1, -1, -1, -1, 8, -1, 6, -1, 7, 0, 1, -1, 4, 5, 9 };
+        static readonly bool[] held = new bool[27], prev = new bool[27], inj = new bool[27];
+        static readonly float[] repeat = new float[27];
+        public static int Count { get { return keys.Length; } } public static bool UsingPad, UsingInjectedAim; public static Vector2 InjectedAim;
         public static Vector2 Stick, RStick, MouseScreen; static Vector2 lastMouse; public static float MouseIdle = 99;
 
         public static void Inject(Act a, bool down) { inj[(int)a] = down; }
@@ -25,7 +25,7 @@ namespace DeadMansDraw
         public static KeyCode Key(Act a) { return keys[(int)a]; }
         public static void Rebind(Act a, KeyCode k) { keys[(int)a] = k; }
         public static void ResetBindings() { defaults.CopyTo(keys, 0); }
-        public static void LoadBindings(int[] k) { ResetBindings(); if (k != null && k.Length == keys.Length) for (int i = 0; i < k.Length; i++) keys[i] = (KeyCode)k[i]; }
+        public static void LoadBindings(int[] k) { ResetBindings(); if (k != null && k.Length <= keys.Length) for (int i = 0; i < k.Length; i++) keys[i] = (KeyCode)k[i]; }
         public static int[] DumpBindings() { var o = new int[keys.Length]; for (int i = 0; i < o.Length; i++) o[i] = (int)keys[i]; return o; }
 
         static float Axis(string n) { try { return Input.GetAxisRaw(n); } catch { return 0; } }
@@ -68,9 +68,9 @@ namespace DeadMansDraw
         public static bool Repeat(Act a) { if (Down(a)) return true; float r = repeat[(int)a]; if (r > .42f) { repeat[(int)a] = .34f; return true; } return false; }
         public static void Consume(Act a) { prev[(int)a] = true; }
         public static float MoveX { get { float s = Mathf.Abs(Stick.x) > .25f ? Stick.x : 0; return Mathf.Clamp(s + (Held(Act.Right) && s == 0 ? 1 : 0) - (Held(Act.Left) && s == 0 ? 1 : 0), -1, 1); } }
-        static readonly string[] padNames = { "", "", "", "", "A", "Stick down", "B", "RT", "LT", "X", "Y", "RB", "", "LB", "D-pad up", "RS click", "LS click", "", "Back", "", "Start", "A", "B", "", "LB", "RB" };
+        static readonly string[] padNames = { "", "", "", "", "A", "Stick down", "B", "RT", "LT", "X", "Y", "RB", "", "LB", "D-pad up", "", "LS click", "", "Back", "", "Start", "A", "B", "", "LB", "RB", "RS click" };
         /// <summary>Set by a touch overlay, so hints name its buttons.</summary>
-        public static bool UsingTouch; static readonly string[] touchNames = { "Left", "Right", "Up", "Down", "Jump", "Down", "Roll", "Fire", "Fire", "Load", "Use", "Gun", "Gun", "Throw", "Heal", "Draw", "Horse", "Bag", "Map", "Journal", "Menu", "Tap", "Back", "Run", "<", ">" };
+        public static bool UsingTouch; static readonly string[] touchNames = { "Left", "Right", "Up", "Down", "Jump", "Down", "Roll", "Fire", "Fire", "Load", "Use", "Gun", "Gun", "Throw", "Heal", "Draw", "Horse", "Bag", "Map", "Journal", "Menu", "Tap", "Back", "Run", "<", ">", "Eye" };
         public static string Label(Act a) { if (UsingTouch) return touchNames[(int)a]; if (UsingPad && padNames[(int)a] != "") return padNames[(int)a]; return KeyName(keys[(int)a]); }
         public static string KeyName(KeyCode k)
         {

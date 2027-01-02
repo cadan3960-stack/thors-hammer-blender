@@ -1,0 +1,628 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: bandit_mesa
+  m_EditorClassIdentifier: 
+  id: "bandit_mesa"
+  displayName: "Bandit Mesa"
+  region: "Deadman's Canyon"
+  sky: "warm"
+  ground: "red"
+  music: "mus_canyon"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 2700
+  darkness: 0
+  layers:
+  - "bg_red_far:.06:72"
+  - "bg_red_mid:.17:64"
+  - "bg_red_near:.36:50"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 520, y: 0}
+  - {x: 600, y: 54}
+  - {x: 900, y: 54}
+  - {x: 910, y: 108}
+  - {x: 1260, y: 108}
+  - {x: 1270, y: -400}
+  - {x: 1390, y: -400}
+  - {x: 1400, y: 108}
+  - {x: 1760, y: 108}
+  - {x: 1770, y: 162}
+  - {x: 2700, y: 162}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "deadmans_canyon|east"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "bandit_mesa"
+    x: 420
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "Bandit Mesa"
+    cond: ""
+  - type: "prop"
+    id: "signpost"
+    x: 160
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 360
+    y: 0
+    w: 60
+    h: 32
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 470
+    y: 0
+    w: 70
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 680
+    y: 54
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "cutthroat"
+    x: 740
+    y: 54
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "platform"
+    id: "plat_red_96"
+    x: 820
+    y: 112
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 860
+    y: 54
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "prop"
+    id: "tower"
+    x: 1090
+    y: 108
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "ladder"
+    id: ""
+    x: 1090
+    y: 108
+    w: 0
+    h: 99
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: ""
+    x: 1090
+    y: 207
+    w: 66
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 1090
+    y: 207
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "rock1"
+    x: 990
+    y: 108
+    w: 46
+    h: 24
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw2"
+    x: 1040
+    y: 108
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "enemy"
+    id: "bomber"
+    x: 1180
+    y: 108
+    w: 30
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "platform"
+    id: "bridge"
+    x: 1330
+    y: 108
+    w: 262
+    h: 0
+    flip: 0
+    order: 2
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 1480
+    y: 108
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "gunslinger"
+    x: 1540
+    y: 108
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "tntcrate"
+    x: 1620
+    y: 108
+    w: 22
+    h: 34
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "cutthroat"
+    x: 1680
+    y: 108
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "platform"
+    id: "plat_red_96"
+    x: 1700
+    y: 166
+    w: 96
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "palisade"
+    x: 1880
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: -46
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "palisade"
+    x: 2002
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: -46
+    data: ""
+    cond: ""
+  - type: "gatling"
+    id: ""
+    x: 1960
+    y: 162
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 1960
+    y: 162
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "prop"
+    id: "fire_0"
+    x: 2080
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: 5
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent_red"
+    x: 2160
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "cutthroat"
+    x: 2140
+    y: 162
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 2220
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "gunslinger"
+    x: 2280
+    y: 162
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "prop"
+    id: "banner"
+    x: 2330
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: -44
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "banner"
+    x: 2480
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: -44
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "captain"
+    x: 2400
+    y: 162
+    w: 30
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp chief"
+    cond: ""
+  - type: "prop"
+    id: "goldbars"
+    x: 2530
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: 12
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "goldbars"
+    x: 2556
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: 12
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 2500
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Crack King Callum's safe|crack money:320,gold_bar:3 mesa_safe|safe"
+    cond: "!f:mesa_safe"
+  - type: "chest"
+    id: ""
+    x: 2610
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "money:110,bigtonic:1,dynamite:3"
+    cond: ""
+  - type: "landmark"
+    id: "mesa_top"
+    x: 2450
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "The Top of the World"
+    cond: ""
+  - type: "prop"
+    id: "cactus0"
+    x: 108.3
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 233.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 286.6
+    y: -2
+    w: 0
+    h: 0
+    flip: 0
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 520
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 571.1
+    y: 34.5
+    w: 0
+    h: 0
+    flip: 0
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 710.3
+    y: 54
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 850.9
+    y: 54
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 921.8
+    y: 108
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus1"
+    x: 1051.8
+    y: 108
+    w: 0
+    h: 0
+    flip: 1
+    order: -81
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 1127.4
+    y: 108
+    w: 0
+    h: 0
+    flip: 0
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 1208.9
+    y: 108
+    w: 0
+    h: 0
+    flip: 0
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 1532.7
+    y: 108
+    w: 0
+    h: 0
+    flip: 1
+    order: -89
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1651.2
+    y: 106
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 1729.6
+    y: 108
+    w: 0
+    h: 0
+    flip: 0
+    order: -84
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1802.8
+    y: 160
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 1954.4
+    y: 162
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 2439
+    y: 162
+    w: 0
+    h: 0
+    flip: 1
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 2635.1
+    y: 162
+    w: 0
+    h: 0
+    flip: 0
+    order: -88
+    data: ""
+    cond: ""

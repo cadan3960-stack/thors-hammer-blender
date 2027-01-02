@@ -9,6 +9,7 @@ Rook: I believe you have something of mine in that strongbox.
 !tip {Draw} to draw, {Fire} to shoot, {Reload} to reload. The gun points the way you face. {Crouch} behind a crate for cover. || Face him and your gun does the shooting. Keep moving, and roll out of the way.
 !fight q_diggers
 === odalys
+? mo:stake:1 -> toast
 ? mo:dead_man:0 -> first
 ? mo:whiskey:1 -> crate
 ? f:beat_undertaker -> after
@@ -27,6 +28,7 @@ Odalys: To the living. There's more of them than there were.
 :menu
 * What are you pouring? -> shop
 * Any work going? | ms:whiskey -> work
+* You look like you want something. | ms:stake -> stake
 * What do you hear? -> rumour
 * Nothing. -> end
 :shop
@@ -65,7 +67,21 @@ Odalys: Ezekiel Moss keeps a book. If your name goes in, you're dead. Doesn't ma
 Odalys: Then somebody else owns your water, or your silver. It's very legal. It's the legalest thing in the territory.
 Rook: I never owned a thing.
 Odalys: No. But you can read, and you read something. Show Amos Bell that page. He's honest. It's made him terribly lonely.
+-> end
+:stake
+Odalys: You're dead, Rook. Dead men don't own things. I think you should own something. I'd like to see Moss's face.
+Odalys: A quarter of this house, if you've got it. Or Ruth's yard, or Gus's hole in the ground. It pays every morning.
+!start stake
+-> end
+:toast
+Odalys: So it's true. A dead man with a bank book.
+Rook: How does it look?
+Odalys: Overdue. Drink up, partner.
+-> end
+
 === sheriff
+? mo:hornets:2 -> hornets2
+? mo:mesa:2 -> mesa2
 ? mo:dead_man:1 -> first
 ? mo:raid:0 -> raid
 ? mo:raid:1 -> again
@@ -75,6 +91,8 @@ Sheriff Bell: Rook. Still breathing, I see. I'll amend the file.
 :menu
 * I want to see the board. -> board
 * Any work? | ms:paper -> paper
+* You said hornets. | ms:hornets -> hornets
+* And this king? | ms:mesa -> mesa
 * About this fine. ($ {fine}) | wanted -> fine
 * What about Pike? | m:pike -> pike
 * Just passing. -> end
@@ -124,6 +142,26 @@ Sheriff Bell: Stay near the wagon. They'll come from both ends. Say when.
 :cards
 Sheriff Bell: They took Webb, Rook. Straight out of his surgery. Left a playing card in the desk.
 Sheriff Bell: Canyon road, past the stable. Mercer's camp is on the far side, if the bridge still likes people.
+-> end
+:hornets
+Sheriff Bell: Dutch Hornet. Gulch off the Red Rock road, past the dry wash. Nine or ten guns, and a tower.
+Sheriff Bell: Go in quiet and you'll thin them before they know. Go in loud and I'll need a bigger churchyard.
+!start hornets
+-> end
+:hornets2
+Rook: The gulch is empty.
+Sheriff Bell: They'll drift back. They always do. But they'll drift back without Dutch. This was his. Try not to enjoy it.
+-> end
+:mesa
+Sheriff Bell: King Callum. He put a crown on a rock in the canyon country and sat down next to it.
+Sheriff Bell: He has a gatling gun. I'd get behind it, if I were you, instead of the other thing.
+!start mesa
+-> end
+:mesa2
+Rook: The king's dead.
+Sheriff Bell: Long live nobody. Here. It came off a pale fellow who rode in last winter and didn't ride out.
+-> end
+
 === gunsmith
 ? mo:dead_man:2 -> first
 ? ms:proper_tool -> tool
@@ -157,14 +195,26 @@ Hollis: That gun of yours. It fits everybody. You know what fits everybody? A ba
 Hollis: Come to the bench. New grip, a bit of blue on the steel. You'll shoot better for it, and I'll sleep.
 -> menu
 === storekeep
+? mo:roads:1 -> safe
 Pruitt: Mister Rook! For you, the living rate.
 * Let's trade. -> shop
+* Something wrong? | ms:roads -> roads
 * What's the dead rate? -> dead
 * Another time. -> end
 :dead
 Pruitt: The same, but you can't argue.
 :shop
 !shop store
+-> end
+:roads
+Pruitt: My deliveries arrive, Mister Rook. It is only that the goods do not. The horse knows the way.
+Pruitt: If a man happened to be out on the roads, and something happened to happen... three times would be plenty.
+!start roads
+-> end
+:safe
+Pruitt: A whole wagon. With a driver in it. I had forgotten they came with drivers.
+-> end
+
 === doctor
 ? mo:doc_orders:1 -> delivered
 ? md:cards -> late
@@ -233,10 +283,12 @@ Wren: You were short of a horse. Hundred and twenty for the bay, and he won't fl
 !start legs
 -> menu
 === hotelier
+? mo:fortune:1 -> found
 ? mo:maps:1 -> mapdone
 Agnes: Mister Rook. I had you down as checked out.
 :menu
 * A room. ($2) | money>1 -> sleep
+* You found something. | ms:fortune -> fortune
 * You're drawing a map. | ms:maps -> map
 * Is Calloway staying here? | mo:crane_case:1 -> call
 * Good day. -> end
@@ -257,6 +309,18 @@ Agnes: Ten places, Mister Rook. Go and stand in them, and tell me what is there.
 Rook: Ten places. Most of them tried to kill me.
 Agnes: Describe them slowly. ...The bridge. The pass. Yes. He always said there was nothing up there.
 Agnes: There. No margins. He'd be furious. Thank you.
+-> end
+:fortune
+Agnes: In the lining of his good coat. I thought, well. I thought it was a letter.
+Agnes: It is a cross and a windmill. You dig, Mister Rook. I have the wrong shoes.
+!start fortune
+-> end
+:found
+Agnes: Well? What did he bury?
+Rook: Savings. And a watch. It says A.T. inside the lid.
+Agnes: ...The old fool. I thought he'd sold it. Keep the money. Give me that.
+-> end
+
 === register
 Rook: Perfect handwriting. Room two, B. Calloway. Room five...
 ? f:read_voss -> old
@@ -267,10 +331,12 @@ Rook: P. VOSS, CLERK. Left without paying. Forwarding address: Salt Flats, care 
 :old
 Rook: Voss still hasn't paid.
 === preacher
+? mo:stand:2 -> stood
 Reverend Cole: I read your service, son. I said you were at peace.
 Rook: I was getting there.
 Reverend Cole: I have buried nineteen people for Mister Moss this year, and seen inside two of the boxes. I did not ask. I will be asked about that.
 * Say one for the others. -> bless
+* You look tired, Reverend. | ms:stand -> stand
 * You could still ask. -> ask
 :bless
 !honor 1
@@ -278,13 +344,37 @@ Reverend Cole: Every night. By name.
 -> end
 :ask
 Reverend Cole: Mercy. The church there. I rang that bell for eleven years. Somebody else rings it now.
+-> end
+:stand
+Reverend Cole: They go up to Boot Hill at night and ring the old bell, and then somebody answers it. I dig in the mornings.
+Reverend Cole: If one man stood up there and would not fall, perhaps they would be ashamed to come. Four waves. I have counted. Nobody has seen a fifth.
+!start stand
+-> end
+:stood
+Reverend Cole: I heard it from here. It went quiet, and then the bell rang again. It was you ringing it.
+Reverend Cole: I have left nineteen holes open up there out of habit. I believe I will fill them in.
+-> end
+
 === townsman
+? mo:deposit:2 -> deeds
+? ms:deposit -> deposit
 ? f:beat_undertaker -> after
 Virgil: My north pasture belonged to my brother. Then there was a paper that said he'd died, and it belonged to a bank in St. Louis.
 Virgil: He's at home. He's got a cold. Far as the county's concerned, he's a ghost with a cold.
 -> end
 :after
 Virgil: Got the pasture back. My brother's alive again. He's insufferable about it.
+-> end
+:deposit
+Virgil: They're all in there, you know. Every deed. Under the Land Office, behind a door as thick as my leg.
+Virgil: My brother's is on top, I bet. He always was pushy. If somebody went in at night, I wouldn't have seen it. I've got terrible eyes at night.
+!start deposit
+-> end
+:deeds
+Rook: Forty-one of them. Yours is on top.
+Virgil: Ha! Pushy. I'll take these round myself. There's forty doors I want to be standing at when they open.
+-> end
+
 === townsman2
 Dutch: Table's open. Two dollars to sit. Five cards, one draw, no crying.
 Dutch: Watch Mrs. Vane. She sighs when she's got nothing. She also sighs when she's got everything.
@@ -369,6 +459,7 @@ Rook: Quiet. Too quiet, and here come the horses.
 :go
 !waves mine 50 2 9 outlaw,deputy,brute 1200,2330
 === trapper
+? mo:powder:3 -> powder2
 ? item:pell_medicine -> parcel
 ? mo:widow_trail:1 -> widow
 ? mo:winter_meat:2 -> meat
@@ -376,6 +467,7 @@ Rook: Quiet. Too quiet, and here come the horses.
 Old Pell: You walk loud, for a dead fella.
 :menu
 * What have you got to trade? -> shop
+* What about the old fort? | ms:powder -> powder
 * Anyone else up here? -> who
 * Be seeing you. -> end
 :shop
@@ -410,6 +502,17 @@ Rook: Did she say who she was after?
 Old Pell: Didn't have to. She's been walking in your boot prints, son. Right in them. I watched her do it.
 Old Pell: East of here, past the rocks. Look for where she's been, and you'll see where she's going. That'll be the High Pass. Nothing up there but a grave.
 Rook: I know. I dug it.
+-> end
+:powder
+Old Pell: Fort Comfort. Army built it in a hole and the lake came up to have a look. They left the powder. Left the big gun, too.
+Old Pell: Man called Sorrow has it now. When you've had him out, light the signal. His friends will come running, and you'll be stood behind that gun.
+!start powder
+-> end
+:powder2
+Old Pell: I watched it from the porch. Better than the Fourth of July.
+Old Pell: I saw you fall over once. I won't tell anybody.
+-> end
+
 === after_iron_deputy
 Rook: Ninety pounds of iron. And there was just a man in there.
 Rook: He had my page. Same hand, same ink. And a letter from Jack Mercer, asking if I'd stayed put.
@@ -484,12 +587,15 @@ Tully: Back for more? I've been telling everyone. I've been telling them twice.
 Rook: Wait for the bell, and the word. Not before.
 !duel tully
 === ruth
+? mo:ladder:1 -> ladder2
 ? f:duel_ruth -> after
 ? ms:quick_list -> list
 Ruth: Shoulders down. What do you want to work on?
 :menu
 * A lesson. Wax bullets. -> wax
 * The real thing. | !f:duel_ruth rating>1000 -> real
+* Who are all these names? | ms:ladder -> ladder
+* The circuit. | m:ladder -> board
 * How do duels work? -> how
 * Nothing. -> end
 :list
@@ -513,6 +619,20 @@ Ruth: Best of three. Not wax.
 :after
 Ruth: You don't lean any more. I liked beating you better when you leaned.
 -> menu
+:ladder
+Ruth: The circuit. Everybody on it thinks they're the one above. I left when it stopped being a contest and started being a queue.
+Ruth: Start at the bottom. Three names, and then tell me if you still like it.
+!start ladder
+-> end
+:board
+!circuit
+-> end
+:ladder2
+Ruth: Well? Do you still like it?
+Rook: I like that they stop talking.
+Ruth: That's what I liked. That's why I left.
+-> end
+
 === calloway
 ? mo:crane_case:3 -> call
 Calloway: I don't believe we've been introduced. Calloway. Cards, mostly.
@@ -558,6 +678,7 @@ Silas: He was going to be a teacher. Take this. It stopped when he did.
 Silas: Ruth sent you. She would. Help me up.
 !duel silas
 === townswoman2
+? mo:night_train:3 -> bonds
 ? mo:flats:1 -> result
 ? ms:flats -> offer
 Lupe: Twenty to ride. Ninety if you win. I lend the horse, I don't lend the nerve.
@@ -567,6 +688,7 @@ Lupe: Dead man! Everybody's been betting on whether you'd show. Ride for me. Twe
 !start flats
 :menu
 * I'll ride. | money>19 -> ride
+* You keep looking at the rails. | ms:night_train -> train
 * How does it go? -> how
 * Not today. -> end
 :how
@@ -581,3 +703,79 @@ Lupe: You ate a great deal of dust out there. Here's something for the trouble. 
 -> end
 :won
 Lupe: I lost money on you. I've never been so happy about it.
+-> end
+:train
+Lupe: The Night Express. She slows for the curve, right here. Safe in the last car before the coal. Guess whose names are on the bonds?
+Rook: Dead men's.
+Lupe: Forty-one dead men, and they all invested in the railway. Jump on the tail, run to the front, don't look down. Simple.
+!start night_train
+-> end
+:bonds
+Lupe: Look at that. Every one signed the same hand. Your Mister Moss has never been on a train in his life.
+Lupe: You pulled the brake? I heard it from here. All my horses are in Mexico.
+-> end
+=== fort_signal
+Rook: One match, and every friend Sorrow ever had comes up that road. Gatling's greased. Powder's dry.
+* Light it. -> go
+* Not yet. -> end
+:go
+!waves fort 70 3 9 outlaw,cutthroat,outlaw2,bomber 120,2120
+=== enc_thanks
+Traveller: I had eleven dollars and a good hat. I've still got the hat. God bless you.
+=== enc_thanks2
+Pilgrim: Eleven days on this road, and you are the first person who was not trying to rob me of it. God bless you.
+=== enc_trader
+Barnaby: Customer! Two in one year! Look, don't touch. Alright, touch.
+* Show me. -> shop
+* Keep well. -> end
+:shop
+!event met
+!shop trader
+=== enc_pedlar
+Crooked Abe: Psst. Real treasure, real map, real cross on it. Forty dollars. I'd dig it myself, but I've a bad back and a worse reputation.
+* Forty dollars. Here. | money>39 -> buy
+* If it's real, why sell it? -> why
+* No. -> no
+:why
+Crooked Abe: Because the last fella who dug one up had company before he'd put the shovel down. I like my company indoors.
+* Forty dollars, then. | money>39 -> buy
+* No. -> no
+:buy
+!money -40
+!map
+!event met
+-> end
+:no
+!event met
+=== enc_gun1
+Lacey: ...
+Rook: You want something?
+Lacey: ...You.
+* Then draw. -> duel
+* Not today. -> no
+:duel
+!duel roadside
+-> end
+:no
+!event met
+Lacey: ...Hm.
+=== enc_gun2
+Pony: It IS you. My cousin bet me a saddle you weren't real. I'm going to need something to show him.
+* Show him this. -> duel
+* Take an autograph. -> no
+:duel
+!duel roadside
+-> end
+:no
+!event met
+Pony: An auto-what?
+=== enc_gun3
+Thorn: Nathaniel Rook. I have walked behind you for nine days, and you have not once looked back. I find that either brave or rude.
+* Let's find out which. -> duel
+* Keep walking. -> no
+:duel
+!duel roadside
+-> end
+:no
+!event met
+Thorn: Rude, then.

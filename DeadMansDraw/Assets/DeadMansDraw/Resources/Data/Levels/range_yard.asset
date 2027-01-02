@@ -118,6 +118,16 @@ MonoBehaviour:
     cond: ""
   - type: "use"
     id: ""
+    x: 520
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "The circuit board|circuit|poster"
+    cond: ""
+  - type: "use"
+    id: ""
     x: 345
     y: 0
     w: 0

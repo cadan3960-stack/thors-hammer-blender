@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e30aec199982d38f5168e9e792fb114a, type: 3}
+  m_Name: fortune
+  m_EditorClassIdentifier: 
+  id: "fortune"
+  title: "X Marks the Spot"
+  giver: "hotelier"
+  giverLevel: "hotel"
+  description: "Agnes found a page in her husband's coat. It is not a love letter. It is a map, and there is a cross on it."
+  type: 7
+  requires: "md:dead_man"
+  objectives:
+  - kind: 8
+    target: "dug"
+    text: "Follow the map in your saddlebag and dig"
+    level: "dusty_outskirts"
+    count: 1
+    optional: 0
+    x: 1930
+    bonusMoney: 0
+    onBegin: ""
+  - kind: 0
+    target: "hotelier"
+    text: "Tell Agnes what he buried"
+    level: "hotel"
+    count: 1
+    optional: 0
+    x: 180
+    bonusMoney: 0
+    onBegin: ""
+  money: 30
+  xp: 180
+  reputation: 4
+  rewardItem: ""
+  rewardCount: 0
+  onStart: "map t1"
+  onComplete: ""
+  completeText: ""
+  timeLimit: 0
+  failOnDeath: 0
+  hidden: 0

@@ -45,6 +45,10 @@ namespace DeadMansDraw
         public float playSeconds, clock = 16.6f; public int day = 1;
         public string weather = "clear"; public float weatherLeft = 90;
         public string outfit = "";
+        public float sight = .5f; public int bestChain, arenaBest, circuit, freshNext = 1, freshDay;
+        /// <summary>Feats: how much has been done, and the medals earned. Hideouts: the day each was last cleared. Fresh: generated posters on the board (count = danger).</summary>
+        public List<ItemStack> feats = new List<ItemStack>(), featRanks = new List<ItemStack>(), hideouts = new List<ItemStack>(), fresh = new List<ItemStack>();
+        public List<HoldingState> holdings = new List<HoldingState>();
 
         public bool Has(string f) { return flags.Contains(f); }
         public int Count(string id) { foreach (var s in items) if (s.id == id) return s.count; return 0; }
@@ -52,7 +56,10 @@ namespace DeadMansDraw
         public MissionProgress Mission(string id) { foreach (var m in missions) if (m.id == id) return m; return null; }
         public BountyState Bounty(string id) { foreach (var b in bounties) if (b.id == id) return b; var n = new BountyState { id = id }; bounties.Add(n); return n; }
         public int SkillRank(Skill s) { return skills[(int)s]; }
-        public float MaxHp { get { return 100 + SkillRank(Skill.Health) * 15; } }
+        public float MaxHp { get { return 100 + SkillRank(Skill.Health) * 15 + (Gold("hunt") ? 20 : 0) + (Gold("road") ? 20 : 0); } }
+        bool Gold(string id) { foreach (var f in featRanks) if (f.id == id) return f.count >= 3; return false; }
+        /// <summary>The character sheet that goes with the coat he is wearing.</summary>
+        public string Look { get { return outfit == "coat_pale" ? "rook2" : outfit == "coat_green" ? "rook3" : "rook"; } }
         public WeaponInstance Equipped { get { return weapons.Count == 0 ? null : weapons[Mathf.Clamp(equipped, 0, weapons.Count - 1)]; } }
         public bool Night { get { return clock < 5.6f || clock > 19.6f; } }
     }

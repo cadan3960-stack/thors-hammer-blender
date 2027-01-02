@@ -1,0 +1,532 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: hornet_gulch
+  m_EditorClassIdentifier: 
+  id: "hornet_gulch"
+  displayName: "Hornet Gulch"
+  region: "Red Rock Desert"
+  sky: "warm"
+  ground: "canyon"
+  music: "mus_canyon"
+  ambience: "amb_wind"
+  room: ""
+  interior: 0
+  safe: 0
+  left: 0
+  right: 2400
+  darkness: 0
+  layers:
+  - "bg_canyon_far:.06:66"
+  - "bg_canyon_mid:.18:56"
+  - "bg_canyon_near:.38:40"
+  weather:
+  - "clear"
+  - "wind"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 980, y: 0}
+  - {x: 1080, y: 54}
+  - {x: 1520, y: 54}
+  - {x: 1640, y: 0}
+  - {x: 2400, y: 0}
+  objects:
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "red_rock|east"
+    cond: ""
+  - type: "spawn"
+    id: "west"
+    x: 90
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "landmark"
+    id: "hornet_gulch"
+    x: 500
+    y: 0
+    w: 160
+    h: 0
+    flip: 0
+    order: 0
+    data: "Hornet Gulch"
+    cond: ""
+  - type: "prop"
+    id: "skull"
+    x: 240
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "inspect"
+    id: "hornet_sign"
+    x: 300
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "A painted board|PRIVATE. HORNETS STING.~Under it, a great many hats, nailed up in a row.|signpost"
+    cond: ""
+  - type: "prop"
+    id: "palisade"
+    x: 470
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -46
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "palisade"
+    x: 600
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -46
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "rock2"
+    x: 420
+    y: 0
+    w: 60
+    h: 32
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "outlaw"
+    x: 640
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "crate"
+    x: 700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 728
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent"
+    x: 800
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "cutthroat"
+    x: 830
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "prop"
+    id: "fire_0"
+    x: 880
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 5
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tower"
+    x: 940
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "ladder"
+    id: ""
+    x: 940
+    y: 0
+    w: 0
+    h: 99
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "platform"
+    id: ""
+    x: 940
+    y: 99
+    w: 66
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 940
+    y: 99
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "enemy"
+    id: "outlaw2"
+    x: 1130
+    y: 54
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 1190
+    y: 54
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "tntcrate"
+    x: 1230
+    y: 54
+    w: 22
+    h: 34
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "cutthroat"
+    x: 1290
+    y: 54
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "platform"
+    id: "plat_red_144"
+    x: 1380
+    y: 118
+    w: 144
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "rifleman"
+    x: 1390
+    y: 118
+    w: 0
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "cover"
+    id: "hay"
+    x: 1440
+    y: 54
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "bomber"
+    x: 1480
+    y: 54
+    w: 40
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "prop"
+    id: "banner"
+    x: 1700
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "banner"
+    x: 1940
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -60
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "tent_red"
+    x: 1800
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "wagon"
+    x: 1700
+    y: 0
+    w: 110
+    h: 40
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "gunslinger"
+    x: 1780
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp"
+    cond: ""
+  - type: "enemy"
+    id: "captain"
+    x: 1880
+    y: 0
+    w: 30
+    h: 0
+    flip: 1
+    order: 0
+    data: "camp chief"
+    cond: ""
+  - type: "prop"
+    id: "tent"
+    x: 2060
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -70
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "barrel"
+    x: 1990
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "goldbars"
+    x: 2180
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 12
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 2150
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Crack the gang's safe|crack money:150,gold_bar:1,dynamite:2 hornet_safe|safe"
+    cond: "!f:hornet_safe"
+  - type: "chest"
+    id: ""
+    x: 2250
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "money:60,tonic:2,ammo_rifle:12"
+    cond: ""
+  - type: "prop"
+    id: "rock1"
+    x: 119.8
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass2"
+    x: 204
+    y: -2
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 365.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "deadtree0"
+    x: 1027.4
+    y: 25.6
+    w: 0
+    h: 0
+    flip: 1
+    order: -91
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1147.4
+    y: 54
+    w: 0
+    h: 0
+    flip: 1
+    order: -90
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1261.4
+    y: 52
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus1"
+    x: 1341.3
+    y: 54
+    w: 0
+    h: 0
+    flip: 0
+    order: -80
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass0"
+    x: 1478.4
+    y: 54
+    w: 0
+    h: 0
+    flip: 1
+    order: -87
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "grass1"
+    x: 1531.7
+    y: 46.7
+    w: 0
+    h: 0
+    flip: 1
+    order: 150
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "rock0"
+    x: 1901.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -88
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus0"
+    x: 2257.9
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -85
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cactus2"
+    x: 2376.7
+    y: 0
+    w: 0
+    h: 0
+    flip: 1
+    order: -84
+    data: ""
+    cond: ""

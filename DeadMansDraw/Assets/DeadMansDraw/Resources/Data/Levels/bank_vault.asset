@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b261169c65cdadbdffb8d1a5d6c3408, type: 3}
+  m_Name: bank_vault
+  m_EditorClassIdentifier: 
+  id: "bank_vault"
+  displayName: "The Vault"
+  region: "Dusty Creek"
+  sky: "none"
+  ground: "dirt"
+  music: "mus_ghost"
+  ambience: ""
+  room: "room_bank"
+  interior: 1
+  safe: 0
+  left: 0
+  right: 700
+  darkness: 0.55
+  layers: []
+  weather:
+  - "clear"
+  terrain:
+  - {x: 0, y: 0}
+  - {x: 700, y: 0}
+  objects:
+  - type: "spawn"
+    id: "door"
+    x: 64
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "exit"
+    id: ""
+    x: 18
+    y: 0
+    w: 44
+    h: 0
+    flip: 0
+    order: 0
+    data: "dusty_creek|d_bank"
+    cond: ""
+  - type: "light"
+    id: "warm"
+    x: 14
+    y: 40
+    w: 90
+    h: 0
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "desk"
+    x: 170
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -20
+    data: ""
+    cond: ""
+  - type: "cover"
+    id: "desk"
+    x: 300
+    y: 0
+    w: 60
+    h: 30
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "ledgerman"
+    x: 260
+    y: 0
+    w: 60
+    h: 0
+    flip: 1
+    order: 0
+    data: "vault"
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 240
+    y: 120
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "cabinet"
+    x: 380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -40
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "ledgerman"
+    x: 430
+    y: 0
+    w: 50
+    h: 0
+    flip: 1
+    order: 0
+    data: "vault"
+    cond: ""
+  - type: "cover"
+    id: "crate_big"
+    x: 480
+    y: 0
+    w: 0
+    h: 42
+    flip: 0
+    order: 0
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 470
+    y: 120
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "enemy"
+    id: "brute"
+    x: 560
+    y: 0
+    w: 30
+    h: 0
+    flip: 1
+    order: 0
+    data: "vault"
+    cond: ""
+  - type: "prop"
+    id: "vault"
+    x: 610
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -35
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "goldbars"
+    x: 650
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: -10
+    data: ""
+    cond: ""
+  - type: "prop"
+    id: "lantern"
+    x: 640
+    y: 120
+    w: 0
+    h: 0
+    flip: 0
+    order: -50
+    data: ""
+    cond: ""
+  - type: "use"
+    id: ""
+    x: 610
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "Crack the vault|crack land_deeds:1,money:160,gold_bar:2 vault_open"
+    cond: "!f:vault_open"
+  - type: "inspect"
+    id: "vault_book"
+    x: 380
+    y: 0
+    w: 0
+    h: 0
+    flip: 0
+    order: 0
+    data: "The land register|Every parcel in the county. Every second one crossed out in the same black ink."
+    cond: ""
