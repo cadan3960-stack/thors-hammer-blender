@@ -94,7 +94,7 @@
   };
   const mono = a => { if (a.ch.length < 2) return a.ch[0]; if (a.mono) return a.mono; const o = new Float32Array(a.ch[0].length); for (let i = 0; i < o.length; i++) o[i] = (a.ch[0][i] + a.ch[1][i]) / 2; if (o.length < 60 * a.sr) a.mono = o; return o; }; // a long one is not worth keeping in memory
   const analysis = id => { const a = audio.get(id); if (!a) return Promise.reject(new Error('missing audio')); return a.anP || (a.anP = Svc.call('analyze', { x: mono(a), sr: a.sr }).then(r => a.an = r)); };
-  const fitEdits = (c, an) => { if (c.ev === 2) return; if (Object.keys(c.edits || {}).length) c.edits = Tune.renumber(an, c.edits); c.ev = 2; };
+  const fitEdits = (c, an) => { if (c.ev === 2 || !Object.keys(c.edits || {}).length) return; c.edits = Tune.renumber(an, c.edits); c.ev = 2; }; // only clips with moved notes: just listening must not change the project
   const tuned = new Map();
   /* c.move: semitones a clip was moved with its song's key. It was sung in the old key, so that is the key it is tuned in, then it is shifted */
   const tuneOpts = (p, t, c) => { const u = t.tune, mv = c && c.move || 0, k = u.key ?? ((p.key - mv) % 12 + 12) % 12, pcs = u.notes?.length ? u.notes.map(n => ((n - mv) % 12 + 12) % 12) : M.pcs(k, u.scale || p.scale); return u.on ? { amount: u.amount, speed: u.speed, ...(u.keep && { keep: u.keep }), ...(u.clean && { clean: u.clean }), shift: u.shift + mv, formant: u.formant, vib: u.vib, harm: u.harm, harmVol: u.harmVol, pcs } : { amount: 0, speed: 0, ...(u.clean && { clean: u.clean }), shift: mv, formant: 0, vib: 0, harm: [], harmVol: 0, pcs }; };
