@@ -47,7 +47,7 @@ class Model:
     def cloth(s,a,b,mat,fwd,r0,r1,mid=(0,0,0),th=.35,amp=0,n=9,ph=0,open0=0,open1=0,hem=0,solid=0,back=0,**k): s._add(5,mat,(a,b,mid,fwd,r0,r1,th,amp,n,ph,open0,open1,hem,solid,back),**k)
     def arc(s,c,R,r,half,mat,b=I3,sq=1,**k): s._add(6,mat,(c,*b,R,r,half,sq),**k)
     def poly(s,c,pts,depth,mat,b=I3,ro=.2,**k): assert len(pts)<=8,len(pts); s._add(7,mat,(c,*b,depth,ro,len(pts),np.array(pts,float).ravel()),**k)
-LIGHT=dict(l=(.34,.60,.72),amb=.25,key=.66,fill=.14,rimk=1.0,rim=(255,168,96),outline=1,dither=.22,shadow=.62,ao=.8,edge=.62,ink=(10,6,14))
+LIGHT=dict(l=(.34,.60,.72),amb=.25,key=.66,fill=.14,rimk=1.0,rim=(255,168,96),outline=1,dither=.10,shadow=.62,ao=.8,edge=.62,ink=(10,6,14))
 def bake(m,w,h,ox,oy,pitch=.05,ppu=None,ss=3,ids=False,**lt):
     """w,h and the origin are in units; returns an RGBA image w*ppu by h*ppu."""
     global LIB

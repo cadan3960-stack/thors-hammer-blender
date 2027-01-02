@@ -456,27 +456,59 @@ def crow(n):
     for s in(-1,1): m.part(); [m.limb((1.4-k*1.1,1,s*1.6),(-.5-k*2.4,1+wy*(1-k*.09),s*(7.5-abs(wy)*.45)),1.2,.35,b,blend=.2) for k in range(5)]
     return m,26,24,13,9,dict(pitch=.12)
 def quad(n):
-    """Deer and wolves, built on one four-legged rig."""
-    k,p,f=n.rsplit('_',2) if n.count('_')==2 else (n.split('_')[0],n.split('_')[1],0); f=int(f); dr=k=='deer'; m=Model(); fur=M('#a56a3a' if dr else '#6f6b78','hide',.25,.06,light=1.6); lt=M('#e4d2ac' if dr else '#a8a4ac','hide',.2,light=1.3); dk=M('#4a2e1e' if dr else '#3a3742','hide',.15); N=dict(idle=4,walk=6,run=6,bite=2).get(p,1); ph=6.283*f/N; run=p=='run'; still=p in('idle','bite'); LN=20 if dr else 13; top=LN+ (7 if dr else 5)
+    """Deer and wolves on one skeleton: shoulder blade, elbow, wrist and hip, stifle, hock all where a real animal has them, under one skin."""
+    k,p,f=n.rsplit('_',2) if n.count('_')==2 else (n.split('_')[0],n.split('_')[1],0); f=int(f); dr=k=='deer'; m=Model(); Z_=A_((0,0,1.)); R=R_(7)
+    fur=M('#7d5032' if dr else '#605b6a','hair',.17 if dr else .30,.05,light=1.55); lt=M('#ead9b8' if dr else '#c9c2c0','hair',.25,light=1.2); dk=M('#5c3822' if dr else '#37333f','hide' if dr else 'hair',.12 if dr else .3,light=1.6); hoof=M('#241a20','none',0,.4); nose=M('#1a1218','none',0,.7)
+    tuft=lambda a,d,l,r,mt,bl=.5: m.limb(a,A_(a)+nrm(d)*l,r,r*.16,mt,blend=bl)
     if p=='dead':
-        m.ball((0,6.5,0),(16,6.4,7),fur); m.ball((11,6.4,1),(7,5.6,6),fur,blend=2); m.limb((14,7,2),(24,4.4,4),4,2.7,fur,blend=1.5); m.ball((27,4,4),(4.4,2.6,2.6),fur,blend=1); m.limb((29,3.6,4),(32.6,3,4.4),1.9,1.2,fur,blend=.6); m.ball((28,5,6.3),(.5,.3,.3),INK); [(m.part(),m.limb((x,5,5),(x+6,2.4,11),2.2,1.3,fur),m.limb((x+6,2.4,11),(x+14,1.6,13),1.2,.9,dk)) for x in(-12,-7,6,11)]; m.limb((-15,7,0),(-26,3.6,2),2 if dr else 3,1,lt if dr else fur); 
-        if dr: [m.limb((25,6,z),(21,15,z*2),.8,.4,BN_) for z in(3,6)]
+        m.ball((-1,6.6,0),(15,6.2,7),fur); m.ball((-10,7,0),(8,6.6,6.6),fur,blend=3); m.ball((10,6.6,1),(8.4,6.4,6.6),fur,blend=3); m.ball((0,3.6,3),(12,3.2,5),lt,blend=2)
+        m.limb((14,7,2),(24,4.4,4),4.6 if dr else 5.4,2.8 if dr else 4,fur,blend=2.5); m.ball((26,4.2,4),(3.8,3,3),fur,blend=1.5); m.limb((28,3.9,4.4),(33,2.8,5),2.1,1.3,fur,blend=1); m.ball((33.8,2.9,5.2),(1,.9,1),nose); m.limb((26.6,4.9,6.4),(28.2,4.5,6.8),.3,.2,INK); m.limb((23.6,6.4,4.4),(20,8.6,6),1.5,.4,fur,blend=.6)
+        for x,y in((-12,0),(-8,2),(6,1),(10.5,3)): m.part(); b=(x+6,2.6,10+y*.4); m.limb((x,5.4,5),b,3.0,1.6,fur,blend=2); m.limb(b,(x+13,1.5,12+y*.4),1.3,.9,fur if not dr else dk,blend=.6); m.ball((x+14.4,1.3,12.2+y*.4),(1.5,1,1.1),hoof if dr else fur,blend=.3)
+        if dr:
+            tuft((-15,8,0),(-1,-.3,.1),6,2,lt)
+            for z in(3,6): m.part(); a=A_((24.5,6.4,z)); b=a+A_((-5,7.4,z*.5-1)); m.limb(a,b,.85,.7,BN_); m.limb(b,b+A_((3.4,5,1)),.7,.25,BN_); m.limb(a+(b-a)*.4,a+(b-a)*.4+A_((3.6,2.6,0)),.6,.2,BN_)
+        else:
+            m.limb((-15,7.4,0),(-25,4,2),2.6,3.4,fur,blend=1.5); m.limb((-25,4,2),(-33,2.2,3),3.3,.6,dk,blend=1.5); [tuft((x,11.4+R.uniform(-.6,.4),R.uniform(-2,3)),(-1,.45,0),R.uniform(3,5),1.1,dk) for x in np.linspace(-10,16,11)]
         return m,76,26,38,2
-    bob=(math.sin(ph*2)*2.2 if run else 0)+(.3*(f%2) if still else 0); pt=(math.sin(ph)*.10 if run else 0); B=lambda x,y,z=0:A_((x*math.cos(pt)-(y-top)*math.sin(pt),top+bob+x*math.sin(pt)+(y-top)*math.cos(pt),z))
+    N=dict(idle=4,walk=6,run=6,bite=2).get(p,1); ph=6.283*f/N; run=p=='run'; still=p in('idle','bite'); bt=p=='bite'; LN=21 if dr else 15.5; top=LN+(6.5 if dr else 4.2)
+    bob=(math.sin(ph*2)*2.0 if run else math.sin(ph*2)*.35 if not still else .3*(f%2)); pt=(math.sin(ph)*.11 if run else 0)-(.07 if bt else 0); ar=math.sin(ph+.6)*1.6 if run else 0; RB=rotb(pt)
+    B=lambda x,y,z=0:A_((x*math.cos(pt)-(y-top)*math.sin(pt),top+bob+x*math.sin(pt)+(y-top)*math.cos(pt),z)); bg=[0]
+    th=1.0 if dr else .98
     def lg(x,z,o,hind):
-        a=0 if still else math.cos(ph+o)*(15 if run else 6.5); l=0 if still else max(0,math.sin(ph+o))*(9 if run else 3.6); h=B(x,top,z); ft=(x+a-(2 if hind else 0),2+l); kn,ft=ik((h[0],h[1]),ft,LN*.56,LN*.56,-1 if hind else 1); g=-1 if z<0 else 1; zz=z*1.05; m.part(); m.limb(h,(kn[0],kn[1],zz),(5 if hind else 3.9) if dr else (4.3 if hind else 3.5),1.9,fur,blend=1.5); m.limb((kn[0],kn[1],zz),(ft[0],ft[1],zz),1.75,1.25,fur,blend=.6); m.limb((ft[0],ft[1]+.4,zz),(ft[0]+1.6,ft[1]-1.1,zz),1.5,1.2,dk if dr else fur,blend=.3)
-    lg(-12,-3.6,1.6 if not run else .5,True); lg(11,-3.4,4.7 if not run else 3.4,False); m.part()
-    m.ball(B(0,top+2.5),(15,6.2 if dr else 5.6,5.4),fur,rotb(pt)); m.ball(B(9.5,top+2.6),(7.4,7.4 if dr else 7,5.6),fur,rotb(pt),blend=2); m.ball(B(-10,top+2.8),(7.4,6.8 if dr else 5.6,5.4),fur,rotb(pt),blend=2); m.ball(B(0,top-1.8),(13,3.4,4.2),lt,rotb(pt),blend=1)
+        a=0 if still else math.cos(ph+o)*(15 if run else 6.5); l=0 if still else max(0,math.sin(ph+o))*(9 if run else 3.8); far=z<0; h=B(x,top+(1.5 if hind else .5),z*.72); ft=A_((x+a-(3.2 if hind else -.4)+((3.4 if hind else -3.0) if far and still else 0),1.5+l)); tl=max(-.9,min(.9,-a*.035-l*.05)); c0=LN*(.40 if hind else .36); up2=A_((math.sin(tl)*-1-(.20 if hind else -.03)-(l*.05 if hind else -l*.02),1.)); up2=up2/np.linalg.norm(up2); hk=ft+up2*c0
+        kn,hk2=ik((h[0],h[1]),(hk[0],hk[1]),LN*.44,LN*.40,1 if hind else -1); H_=A_((h[0],h[1],z*.72)); K=A_((*kn,z*.95)); J=A_((*hk2,z)); F=A_((ft[0],ft[1],z)); ml=dk if far and not dr else fur; m.part()
+        if not far: m.grp=bg[0]
+        if hind: m.ball(H_+A_((-.6,-.5,0)),(6.6*th,7.2*th,3.9),fur,RB,blend=2.6); m.limb(H_+A_((0,-1,0)),K,5.4*th,2.9*th,fur,blend=2.6); m.limb(K,J,2.7*th,1.35,fur,blend=1.6); m.limb(K-A_((1.2,0,0)),J-A_((.5,0,0)),1.6,.7,fur,blend=1.2); m.ball(J+A_((-.5,.2,0)),(1.5,1.7,1.25),fur,blend=.8)
+        else: m.ball(H_+A_((0,1.5,0)),(5.0*th,7.4*th,3.5),fur,RB,blend=2.6); m.limb(H_+A_((0,-1,0)),K,4.1*th,2.3*th,fur,blend=2.2); m.limb(K,J,2.1*th,1.4,fur,blend=1.4); m.ball(J,(1.45,1.7,1.3),fur,blend=.7)
+        m.limb(J,F+A_((0,1.3,0)),1.25 if dr else 1.45,.95 if dr else 1.25,fur,blend=.7)
+        if dr: m.ball(F+A_((.1,1.5,0)),(1.25,1.2,1.1),dk,blend=.4); m.part(); m.rod(F+A_((.3,1.0,0)),F+A_((1.1,-1.3,0)),1.05,1.5,hoof,x=(1,0,0),ro=.3)
+        else: m.ball(F+A_((1.1,-.2,0)),(2.4,1.25,1.6),fur,blend=.8); [m.limb(F+A_((2.0,-.5,e)),F+A_((3.3,-.9,e)),.55,.35,fur,blend=.3) for e in(-.8,0,.8)]; [tuft(K+(J-K)*t+A_((-1.2,0,0)),(-1,-.8,0),2.4,.8,fur) for t in(0,.35)]
+    lg(-13 if dr else -12.5,-3.4,1.6 if not run else .5,True); lg(11.5,-3.2,4.7 if not run else 3.4,False); bg[0]=m.part()
+    # one continuous trunk: deep chest, tucked waist, muscled croup
+    m.ball(B(8,top+2.4),(9.6,8.0 if dr else 7.0,5.4),fur,RB); m.ball(B(-1,top+3.4+ar*.5),(12,5.8 if dr else 5.0,4.9),fur,RB,blend=4); m.ball(B(-11.5,top+3.3),(7.8,6.9 if dr else 5.8,4.9),fur,RB,blend=4); m.ball(B(12.5,top+4.6),(5.6,6.4 if dr else 5.8,4.5),fur,RB,blend=3); m.ball(B(7,top+7.4),(6,2.4,2.6),fur,RB,blend=2.5)
+    m.ball(B(1.5,top-3.9),(15,3.3,7),lt,RB,op=2,on=fur); m.ball(B(-1,top+(10.4 if dr else 8.4)),(20,(3.6 if dr else 3.5),9),dk,RB,op=2,on=fur)
     if dr:
-        gz=p=='idle' and f in(2,3); nk=B(21,top-7,0) if gz else B(21,top+21,0); m.part(); m.limb(B(12,top+5),nk,5,3,fur,blend=2); hd=nrm((.5,-.86,0)) if gz else nrm((.93,-.36,0)); up=A_((-hd[1],hd[0],0)); q=lambda a,b,c=0:nk+hd*a+up*b+A_((0,0,c)); m.ball(q(1,1),(4,3.3,3),fur,(hd,up,A_((0,0,1))),blend=1); m.limb(q(3,.4),q(8.4,-.6),2.5,1.6,fur,blend=.8); m.ball(q(9.6,-.5),(1,1,1.1),INK); m.ball(q(8,-1.6),(1.6,.9,1.3),lt,blend=.3); m.ball(q(2.6,1.5,2.7),(.75,.75,.4),INK); m.ball(q(2.9,1.8,3),.22,WHITE)
+        gz=p=='idle' and f in(2,3); nk=B(23,top-9,0) if gz else B(20.5,top+19.5,0); nb=B(12.5,top+6); mid=(nb+nk)/2+(A_((1.5,1.8,0)) if gz else A_((1.6,-1.2,0))); m.limb(nb,mid,5.4,3.9,fur,blend=3); m.limb(mid,nk,3.9,2.7,fur,blend=2); hd=nrm((.42,-.9,0)) if gz else nrm((.90,-.42,0)); up=A_((-hd[1],hd[0],0)); hb=(hd,up,Z_); q=lambda a,b,c=0:nk+hd*a+up*b+Z_*c
+        m.ball(q(1,.9),(3.9,3.3,2.8),fur,hb,blend=1.6); m.ball(q(1.6,-1.3),(2.7,2.3,2.1),fur,hb,blend=1); m.limb(q(3.4,.7),q(8.6,-.9),2.3,1.45,fur,blend=1.2); m.ball(q(9.3,-1.0),(1.3,1.25,1.2),fur,hb,blend=.5); m.ball(q(8.2,-2.4),(2.4,1.0,2.2),lt,hb,op=2,on=fur); m.ball(mid+A_((1.6,-2,0)),(1.6,4.4,3.4),lt,(nrm(nk-nb),nrm(A_((-(nk-nb)[1],(nk-nb)[0],0))),Z_),op=2,on=fur); m.part(); m.ball(q(10.2,-.5),(.85,.8,.95),nose)
+        m.ball(q(3.3,1.6,2.35),(1.15,1.0,.6),INK,hb); m.ball(q(3.6,2.0,2.9),.28,WHITE); m.limb(q(5.4,-2.2,1.2),q(9,-2.0,1.0),.18,.15,INK)
         for z in(-1,1):
-            m.part(); m.ball(q(-2.6,3.4,z*3.4),(3.4,1.2,1.1),fur,(nrm(-hd*.7+up*.5+A_((0,0,z*.7))),up,A_((0,0,1)))); bn=BN_; a=q(-.6,3.4,z*1.4); b=a+up*8-hd*3.4+A_((0,0,z*3)); c=b+up*7+hd*2+A_((0,0,z*1.6)); m.part(); m.limb(a,b,.95,.8,bn); m.limb(b,c,.8,.35,bn); m.limb(a+(b-a)*.35,a+(b-a)*.35+hd*4.4+up*3.4,.65,.25,bn); m.limb(b,b+hd*5+up*4,.65,.25,bn); m.limb(b+(c-b)*.5,b+(c-b)*.5-hd*3.4+up*3,.55,.2,bn)
-        m.part(); m.limb(B(-16,top+6),B(-20,top+3.4),2.3,1.2,lt,blend=1); [m.ball(B(x,top+5.5+y,4.7),(.9,.7,.7),lt,op=2) for x,y in((-9,0),(-5,1.6),(-1,0),(3,1.4),(-12,2),(-6,-2),(1,-2))]
+            m.part(); ed=nrm(-hd*.75+up*.55+Z_*z*.75); e0=q(-1.6,2.6,z*2.0); m.limb(e0,e0+ed*3.0,.9,1.5,fur,blend=.3); m.limb(e0+ed*3.0,e0+ed*6.0,1.5,.3,fur,blend=.5); m.limb(e0+ed*1.5+Z_*.9*z+hd*.3,e0+ed*4.6+Z_*.9*z+hd*.3,.6,.3,lt)
+            bn=BN_; a=q(-.4,3.2,z*1.2); pts=[a,a+up*5-hd*3.4+Z_*z*2.2,a+up*10.5-hd*4.0+Z_*z*4.2,a+up*15-hd*.4+Z_*z*4.6]; m.part(); [m.limb(x_,y_,r1,r2,bn,blend=.2) for x_,y_,r1,r2 in zip(pts,pts[1:],(1.0,.85,.65),(.85,.65,.22))]
+            for t_,(u_,v_),l_ in((pts[0]+(pts[1]-pts[0])*.3,(.9,.55),4.4),(pts[1],(.85,.75),6.2),(pts[1]+(pts[2]-pts[1])*.75,(.8,.9),5.6)): m.limb(t_,t_+nrm(hd*u_+up*v_)*l_,.62,.18,bn,blend=.2)
+        m.part(); tuft(B(-18,top+6.4),(-.75,.35 if run else -.8,0),6,2.0,lt)
     else:
-        bt=p=='bite'; nk=B(19,top+(6 if not run else 4)+(-1.5 if bt else 0)); m.part(); m.limb(B(10,top+4.5),nk,6,4.4,fur,blend=2); [m.limb(B(8+k*2,top+9-k*.2,z),B(4+k*2,top+11.5,z),1.4,.3,dk,blend=.4) for k in range(4) for z in(-1.5,1.5)]; hd=nrm((.97,-.22,0)); up=A_((-hd[1],hd[0],0)); q=lambda a,b,c=0:nk+hd*a+up*b+A_((0,0,c)); m.ball(q(2,.6),(4.4,3.8,3.9),fur,(hd,up,A_((0,0,1))),blend=1); m.limb(q(4.6,.2),q(10.4,-.1),2.3,1.4,fur,blend=.7); m.ball(q(11.6,.4),(.9,.8,.9),INK); op=.5 if bt and f else .12; m.part(); m.limb(q(4,-1.8),q(4,-1.8)+(hd*math.cos(op)-up*math.sin(op))*5.6,1.5,.9,lt)
-        if bt: m.ball(q(6.4,-1.6),(3,1,1.2),M('#8a2028','none',0)); [m.limb(q(5.4+j*1.5,-.9,1.1),q(5.5+j*1.5,-2.5,1.1),.35,.1,WHITE) for j in range(4)]
-        m.ball(q(4.6,1.6,2.5),(.9,.55,.5),Mat(np.tile(A_((255,206,80.)),(3,1)),emit=1)); [(m.part(),m.limb(q(-.6,3,z*2.2),q(-2.2,7.4,z*2.6),1.5,.3,fur)) for z in(-1,1)]; ty=8 if run else (1 if not bt else 6); m.part(); m.limb(B(-15,top+4.5),B(-22,top+ty*.6),2.2,3,fur,blend=1); m.limb(B(-22,top+ty*.6),B(-31,top+ty-3),3,.7,dk,blend=1)
-    lg(-13,4,0,True); lg(10.5,4,3.1 if not run else 2.9,False); return m,80,64 if dr else 36,40,2
+        nk=B(20,top+(7.6 if not run else 5.2)+(-4.4 if bt else 0)); nb=B(12,top+4.6); m.limb(nb,nk,6.4,4.8,fur,blend=3.5); hd=nrm((.96,-.20-(.12 if bt else 0),0)); up=A_((-hd[1],hd[0],0)); hb=(hd,up,Z_); q=lambda a,b,c=0:nk+hd*a+up*b+Z_*c
+        for a_ in range(9):      # ruff
+            t=a_/8; c=nb+(nk-nb)*(.15+.8*t); m.part() if a_%3==2 else None; tuft(c+A_((-1,-4.6+t*.8,2.0)),(-.75,-1,.35),4.6,1.5,fur,1.0); tuft(c+A_((-2,-.6,4.0)),(-1,-.55,.3),4.8,1.5,fur if a_%2 else lt,1.0); tuft(c+A_((-1,4.6-t*.4,0)),(-1,.55,0),4.4,1.4,dk,.9)
+        m.part(); m.ball(q(2,.7),(4.5,4.0,3.9),fur,hb,blend=1.5); m.ball(q(3.0,-1.0,0),(3.2,2.6,3.5),fur,hb,blend=1); m.limb(q(4.8,.5),q(11.0,-.2),2.35,1.35,fur,blend=1.1); m.ball(q(2,-2.6),(5,2.0,4.4),lt,hb,op=2,on=fur); m.limb(q(5.5,-.9,0),q(11.5,-1.2,0),1.35,1.0,lt,op=2,on=fur); m.limb(q(1,4.4),q(8,1.9),1.5,.7,dk,op=2,on=fur); m.part(); m.ball(q(12.1,.3),(1.05,.95,1.05),nose)
+        op=.62 if bt and f else .30 if bt else .06; jd=nrm(hd*math.cos(op)-up*math.sin(op)); jb=q(4.2,-1.9); m.part(); m.limb(jb,jb+jd*6.2,1.45,.8,lt,blend=.3)
+        if bt: m.part(); m.limb(q(5.4,-1.5),q(9.6,-1.7),1.1,.7,M('#7a1a24','none',0,.3)); [m.limb(q(6.0+t_*1.35,-.7,1.25),q(6.1+t_*1.35,-2.4-(t_==3)*1.0,1.25),.38,.08,WHITE) for t_ in range(4)]; [m.limb(jb+jd*(2.6+t_*1.2)+up*.7+Z_*.8,jb+jd*(2.7+t_*1.2)+up*2.2+Z_*.8,.32,.08,WHITE) for t_ in range(3)]; [m.limb(q(6.2+t_*1.2,1.6,1.4),q(5.6+t_*1.3,2.5,1.5),.22,.1,INK) for t_ in range(2)]
+        else: m.limb(q(5.0,-1.3,2.0),q(10.6,-1.1,1.0),.2,.15,INK)
+        m.ball(q(4.9,1.5,2.35),(1.15,.6,.5),INK,hb); m.ball(q(5.05,1.5,2.75),(.62,.45,.35),Mat(np.tile(A_((255,200,70.)),(3,1)),emit=1)); m.limb(q(3.6,2.5,2.5),q(6.0,1.9,2.3),.5,.35,fur,blend=.3)
+        for z in(-1,1): m.part(); e0=q(-.4,3.3,z*2.3); ed=nrm(up*1.0-hd*(.75 if bt or run else .15)+Z_*z*.18); m.limb(e0,e0+ed*5.4,1.9,.25,fur,blend=.8); m.limb(e0+ed*.8+Z_*1.3+hd*.5,e0+ed*3.8+Z_*.7+hd*.3,.8,.15,dk)
+        m.part(); [tuft(B(x,top+8.0-abs(x-4)*.06+(.8 if x>2 else 0),R.uniform(-1.6,2.2)),(-1,.34,0),R.uniform(3.2,5.2)+(1.6 if bt else 0),1.25,dk,.9) for x in np.linspace(-14,14,17)]; [tuft(B(x,top-3.0+abs(x)*.10,2.2),(-.8,-1,0),R.uniform(2.4,4),1.1,lt,.8) for x in np.linspace(-6,12,9)]; [tuft(B(x,top+y_,4.4),(-1,-.35,.2),3.4,.9,fur,.7) for x,y_ in((-10,4),(-5,2),(0,4.4),(4,1.6),(9,3.6),(-13,1),(6,-1))]
+        ty=6 if run else (-9 if not bt else 3); m.part(); a=B(-17.5,top+5); b=a+A_((-7,ty*.55-1,0)); c=b+A_((-8,ty*.5,0)); m.limb(a,b,2.0,3.2,fur,blend=1.5); m.limb(b,c,3.2,.7,fur,blend=1.5); [tuft(a+(c-a)*t+A_((0,-1.0+(k_%2)*2.0,1.2)),nrm(c-a)*1.0+A_((0,-.30+(k_%2)*.5,.1)),4.6,1.4,(fur,dk)[k_%2] if t<.75 else dk,.8) for k_,t in enumerate(np.linspace(.15,.95,9))]
+    lg(-13.5 if dr else -13,3.7,0,True); lg(11,3.6,3.1 if not run else 2.9,False); return m,80,66 if dr else 38,40,2
 def rotb(a): return (A_((math.cos(a),math.sin(a),0)),A_((-math.sin(a),math.cos(a),0)),A_((0,0,1)))
 BN_=M('#cdb88c','wood',.15,.1,light=1.35)
 for p,n_ in(('idle',4),('walk',6),('run',6)): [P.__setitem__(f'{k}_{p}_{f}',quad) for k in('deer','wolf') for f in range(n_)]

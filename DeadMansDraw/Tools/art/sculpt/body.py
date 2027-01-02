@@ -29,7 +29,7 @@ def cloth(c,**k): return M(c,'cloth',k.pop('bump',.34),k.pop('spec',.02),**k)
 def leather(c,**k): return M(c,'leather',.12,.34,**k)
 def metal(c,**k): return M(c,'metal',.03,.9,contrast=1.5,light=2.1,**k)
 def hairm(c,**k): return M(c,'hair',.22,.22,**k)
-def skinm(c): return M(c,'skin',.05,.10,dark=.20,light=1.5,cool=(70,18,40),warm=(255,214,160),n=9)
+def skinm(c): return M(c,'skin',.05,.10,dark=.30,light=1.62,cool=(70,18,40),warm=(255,214,160),n=9)
 GOLD=metal('#c8902e'); STEEL=metal('#8d97a6'); IRON=M('#566072','metal',.05,.55,contrast=1.15,light=1.55); BRASS=metal('#b07a34'); SILVER=metal('#b9bfca')
 INK=M('#120c14','none',0,0,.2); WHITE=M('#eee4ce','none',0,.2,0,dark=.55,light=1.1,contrast=.7); LIP=M('#7e3a30','skin',.03); GLOW=Mat(np.tile(A_((190,255,232.)),(3,1)),emit=1); EMBER=Mat(np.tile(A_((255,170,70.)),(3,1)),emit=1)
 LEATH='#6b3d22'; LDARK='#3a2219'; RED='#b3181c'
@@ -69,7 +69,7 @@ def head(m,L,c,F,P):
     m.part()
     for z in(-1,1):
         if 'patch' in X and z>0: continue
-        WH=M('#a8927e','none',0,0,0,dark=.6,light=1.1,contrast=.6) if P.get('small') else WHITE; e=q(2.95+(.30 if P.get('open') else 0),.62,z*1.72); nar=.10+P['mood']*.25+(0 if fem else .18)+((.34 if not fem else -.02) if P.get('open') else 0)
+        WH=M('#8c7060','none',0,0,0,dark=.5,light=1.05,contrast=.6) if P.get('small') else WHITE; e=q(2.95+(.30 if P.get('open') else 0),.62,z*1.72); nar=.10+P['mood']*.25+(0 if fem else .18)+((.34 if not fem else -.02) if P.get('open') else 0)
         if not P['blink']: m.ball(e+f*.02+u*.02,1.40,sk,B); m.box(e+f*.9+u*(.0-P['mood']*.05),(1.1,.78-nar*.5,1.35),sk,(nrm(f),u,s),op=1,ro=.25)   # lids first: a shell with a slit, then the eye set into it
         m.ball(e,1.26,GLOW if 'glow' in X else WH,B)
         if P['blink']: m.ball(e+f*.05,1.34,sk,B)
@@ -79,7 +79,7 @@ def head(m,L,c,F,P):
             if 'glow' not in X: [m.ball(e+lk*1.2,(.4,.31,.31),INK,(lk,u,np.cross(lk,u)),op=2,on=o_) for o_ in(WH,ir)]
             m.limb(e+f*1.16+u*(.72-nar*.5)-s*.95,e+f*1.16+u*(.72-nar*.5)+s*.95,.20 if lady else .15 if fem else .11,.17 if lady else .13 if fem else .11,INK)
             if lady: m.limb(e+f*1.05+u*(.70-nar*.5)+s*z*.9,e+f*.75+u*(1.0-nar*.5)+s*z*1.35,.14,.05,INK)   # lashes
-        if not P['blink'] and 'glow' not in X: m.ball(e+nrm(f+u*.35+s*.35)*1.24,(.2,.16,.16),Mat(np.tile(A_((255,250,236.)),(3,1)),emit=1),B)
+        if not P['blink'] and 'glow' not in X and not P.get('small'): m.ball(e+nrm(f+u*.35+s*.35)*1.24,(.2,.16,.16),Mat(np.tile(A_((255,250,236.)),(3,1)),emit=1),B)
     # brows
     hr=hairm(L['beardc'] if L['hair'] is None else L['hair'],); m.part()
     for z in(-1,1): bo=.52 if P.get('open') else 0; [m.limb(q(4.0,2.55-P['mood']*.5,z*.62),q(3.75,3.0-P['mood']*.2,z*1.75),.17,.17,hr),m.limb(q(3.75,3.0-P['mood']*.2,z*1.75),q(3.1,2.62,z*2.75),.17,.07,hr)] if lady else m.limb(q(4.1,1.75+bo-P['mood']*.2+(.2 if fem else 0),z*.65),q(3.55,2.15+bo+(.15 if fem else 0),z*2.6),.24 if fem else .40,.16 if fem else .26,hr)
@@ -155,14 +155,14 @@ def head(m,L,c,F,P):
         for j,z in enumerate((-.6,.7)): m.cloth(kn,kn-f*(3.6-sw*.10)+u*(-3.4-j*1.2-sw*.1)+s*z,mk,u,(.55,.5),(1.3,.4),th=.3,amp=.3,n=4,solid=1,blend=.3)
 def rgbhex(c): return '#%02x%02x%02x'%tuple(int(min(255,max(0,v))) for v in c)
 def hat(m,L,c,F,P):
-    f,u,s=F; B=(f,u,s); hx=L['hat']; h=M(L['hatc'],'cloth',.14,.06); bd=leather(L['band']) if L['band'] else leather(LEATH); q=lambda x,y,z=0:c+f*x+u*y+s*z; b=L['brim']; X=L['extra']
+    f,u,s=F; B=(f,u,s); hx=L['hat']; h=M(L['hatc'],'cloth',.05,.06); bd=leather(L['band']) if L['band'] else leather(LEATH); q=lambda x,y,z=0:c+f*x+u*y+s*z; b=L['brim']; X=L['extra']
     if hx=='none': return
     m.part()
     if hx in('cowboy','gambler'):
-        cr=6.4 if hx=='cowboy' else 5.6; m.tube(q(-.2,3.1+cr/2),(5.15,4.75),(4.25,3.5),cr/2+.5,h,B,ro=1.3); m.ball(q(1.0,10.6),(4.0,1.9,1.0),h,(f,u,s),op=1,blend=1.1)
-        for z in(-1,1): m.ball(q(3.3,8.3,z*3.7),(2.1,2.3,1.25),h,B,op=1,blend=1.2)
+        cr=7.3 if hx=='cowboy' else 6.2; m.tube(q(-.2,3.0+cr/2),(5.2,4.85),(4.5,3.7),cr/2+.5,h,B,ro=1.0,sq=.35); m.ball(q(.9,4.2+cr),(4.4,2.3,1.15),h,(f,u,s),op=1,blend=.9)
+        for z in(-1,1): m.ball(q(3.1,2.3+cr*.9,z*3.95),(2.2,2.6,1.35),h,B,op=1,blend=1.0)
         m.part(); m.tube(q(-.15,3.95),(5.35,4.95),(5.2,4.75),.85,bd,B,ro=.25); m.box(q(1.6,4.0,4.75),(.8,.7,.3),SILVER,B); 
-        m.part(); m.brim(q(0,2.75),b*.90,b*.86,.42,2.3 if hx=='cowboy' else 1.3,1.0,h,B,wob=.55); 
+        m.part(); m.brim(q(.1,2.75),b*.86,b*.84,.46,2.7 if hx=='cowboy' else 1.5,1.25,h,B,wob=.45); 
         m.arc(q(0,2.9),0.1,.1,.1,h,B)
         if 'notch' in X: m.ball(q(2.6,7.7,3.9),.62,INK,B,op=2); m.ball(q(-b*.72,3.0,b*.5),(1.3,2,.9),h,B,op=1)
         if 'quill' in X:
@@ -184,7 +184,7 @@ def hat(m,L,c,F,P):
         m.ball(ce+s*.5,.95,ro,B); lf=M('#2e4a34','leaf',.2); m.ball(ce-f*2.4-u*.6,(1.5,.6,.5),lf,B); m.ball(ce+f*2.2-u*1.0,(1.4,.6,.5),lf,B)
         for k in range(3): m.cloth(q(-2.5,5,2.6),q(-8.5-k*1.4,8.5+k*1.6,2.0+k*.5),M('#2a2230','hair',.3),u,(.5,.3),(1.2,.3),mid=u*1.8,th=.2,solid=1)
         vm=M('#3b3148','none',0,0,.3)
-        for i in range(11):      # lace veil: a diagonal net hung from the brim
+        for i in range(0,11,3 if P.get('small') else 1):      # lace veil: a diagonal net hung from the brim
             for d in(-1,1): a=-1.5+i*.3; a2=a+d*.55; m.limb(q(6.0*math.cos(a),2.6,5.6*math.sin(a)),q(5.5*math.cos(a2),-4.2,5.1*math.sin(a2)),.10,.10,vm)
     elif hx=='bonnet':
         m.ball(q(-2.5,1.5),(4.5,5.6,5.3),h,B); m.part(); m.arc(q(1.5,.9),5.0,.85,2.45,M(L['hatc'],'cloth',.5),(s,u,-f)); m.arc(q(2.5,.9),5.5,.6,2.4,M(L['hatc'],'cloth',.5),(s,u,-f)); m.limb(q(1.8,-3.6,2.6),q(3.2,-5.6,0),.4,.5,cloth(L['band'])); m.ball(q(3.6,-5.9),(.8,.9,1.6),cloth(L['band']),B)
@@ -206,18 +206,18 @@ def hand(m,w,d,bend,F,mat,pose='relax',k=1.0):
     th=q(.9,.35,-1.25); m.limb(th,th+(d*.9+b*(.35+c*.4)-t*.35)*1.35*k,.5*k,.38*k,mat,blend=.25)
 def arm(m,L,sh,e,w,sl,F,gl,near,pose='relax',bend=None,B=1.0):
     f,u,s=F; X=L['extra']; r=2.62*(.5+.5*B)*(.86 if L['fem'] else 1); m.part()
-    m.ball(sh,(r*1.12,r*1.08,r*1.06),sl,(f,u,s)); m.limb(sh,e,r*1.02,r*.86,sl,blend=.9); m.limb(e,w-nrm(w-e)*.4,r*.88,r*.70,sl,blend=.5)
+    coated=L['coat'] in('duster','tail','jacket'); g_=1.10 if coated else 1.0; inn=-s*(1 if near else -1); up_=nrm(e-sh); m.ball(sh+A_((0,.35,0)),(r*1.22*g_,r*1.10*g_,r*1.12*g_),sl,(f,u,s),blend=1.6); m.limb(sh+inn*1.9+A_((0,1.0,0)),sh,r*.95,r*1.08*g_,sl,blend=1.8); m.limb(sh,e,r*1.12*g_,r*.84*g_,sl,blend=1.1); m.ball(sh+(e-sh)*.45+f*.35,(r*1.10*g_,r*1.5,r*1.06*g_),sl,basis(up_,f),blend=.9); m.ball(e-nrm(w-sh)*.1,(r*.95*g_,)*3,sl,blend=.7); m.limb(e,w-nrm(w-e)*.5,r*.92*g_,r*(.86 if coated else .70),sl,blend=.6)
     d=nrm(w-e); b0=basis(d,f)
     for k in range(3): c=e+d*(k*1.3-1.0); m.arc(c,r*.86,.2,1.3,sl,(np.cross(d,b0[2]),b0[2],d) if near else (b0[2],b0[0],d),blend=.3)    # sleeve creases at the elbow
     if L['coat'] in('duster','tail','jacket'):
-        m.part(); m.rod(w-d*3.2,w-d*.1,r*.86,r*.98,sl,x=f,ro=.3); 
+        m.part(); m.rod(w-d*3.5,w-d*.1,r*1.0,r*1.16,sl,x=f,ro=.35); 
         for k in(0,1): m.ball(w-d*(1.1+k*1.1)+nrm(s*(1 if near else -1)+f*.5)*r*.95,.32,BRASS,(f,u,s))
     elif L['coat'] in('shirt','apron','vestonly'): m.part(); m.rod(w-d*1.9,w-d*.2,r*.78,r*.8,sl,x=f,ro=.25)
     m.part(); mt=leather(L['glove']) if L['glove'] else skinm(L['skin'])
     if L['glove']: m.rod(w-d*.9,w+d*.5,1.55,1.25,mt,x=f,ro=.2,blend=.2)
     hand(m,w+d*.1,d,bend if bend is not None else f*.8+A_((0,.2,0)),F,mt,pose,1.02 if not L['fem'] else .86)
 def leg(m,L,h,k,a,fa,F,B):
-    f,u,s=F; p=M(L['pants'],'cloth',.34); m.part(); g=(.5+.5*B); m.limb(h,k,3.75*g,2.75*g,p); m.limb(k,a,2.75*g,2.15*g,p,blend=.9); d=nrm(a-k); n=nrm(f-d*np.dot(f,d))
+    f,u,s=F; p=M(L['pants'],'cloth',.24); m.part(); g=(.5+.5*B); m.limb(h,k,3.75*g,2.75*g,p); m.limb(k,a,2.75*g,2.15*g,p,blend=.9); d=nrm(a-k); n=nrm(f-d*np.dot(f,d))
     for j in range(2): m.arc(k+d*(j*1.5-.6),2.7*g,.26,1.2,p,(np.cross(n,d),n,-d),blend=.4)   # knee folds
     # boot
     bt=leather(L['boots']); m.part(); ra=D(fa); ff=f*math.cos(ra)+A_((0,1,0))*math.sin(ra); uu=nrm(A_((0,1,0))-ff*ff[1]); ss=np.cross(ff,uu); R=(ff,uu,ss); q=lambda x,y,z=0:a+ff*x+uu*y+ss*z
@@ -233,7 +233,7 @@ def figure(look,pose,anim=''):
     L=dict(DEF);L.update(look);P=dict(P0);P.update(pose); m=Model(); B=L['bulk']; X=L['extra']; le=D(P['lean']); H=A_((P['hip'][0],P['hip'][1],0.)); lie=abs(P['lean'])>70
     F=frame(L['yaw'] if not lie else 20,le); f,u,s=F; fl=frame(30); sw1,sw2=P['swing']; fem=L['fem']; br=P['breath']; coat=L['coat']; G=(.5+.5*B)
     T=lambda x,y,z=0:H+f*x+u*(y+br*y/20)+s*z
-    shirt=M(L['shirt'],L['shirtx'],.2); vest=M(L['vest'],'cloth',.16,.05); cm=M(L['coatc'],'leather' if 'hide' in X else 'cloth',.46,.16 if 'hide' in X else .03,light=1.32,ck=.34,wk=.16); lin=cloth(L['lining'],contrast=.9); sw=8.3*(.9 if fem else 1)*G; cyc=anim in('walk','run','cwalk')
+    shirt=M(L['shirt'],L['shirtx'],.24,light=1.5); vest=M(L['vest'],'cloth',.16,.05); cm=M(L['coatc'],'leather' if 'hide' in X else 'cloth',.22,.16 if 'hide' in X else .03,light=1.45,ck=.34,wk=.16); lin=cloth(L['lining'],contrast=.9); sw=8.3*(.9 if fem else 1)*G; cyc=anim in('walk','run','cwalk')
     # ---- legs
     nf,ff_=(P['ff'],P['bf']) if (cyc or not P['swap']) else (P['bf'],P['ff']); na,fa_=(P['ffa'],P['bfa']) if (cyc or not P['swap']) else (P['bfa'],P['ffa'])
     if coat!='dress':
@@ -265,7 +265,7 @@ def figure(look,pose,anim=''):
         if 'brace' in X:
             for z in(-1,1): m.cloth(T(1.5*G,19.6,z*3.6),T(4.6*G*belly,3,z*2.9),leather(LEATH),s,(.75,.3),(.7,.3),mid=f*2.6*G*belly,th=.3,solid=1)
     if coat=='apron':
-        ap=M(L['coatc'],'leather' if 'hide' in X else 'cloth',.3,.05); m.part(); m.cloth(T(1.0*G,16),T(1.2*G,2),ap,f,(4.5*G*belly,sw*.62),(5.0*G*belly,6.1*G),th=.4,open0=0,amp=.2,n=7); m.ball(T(-5.8*G,9),(5.2*G,14,12),ap,F,op=1)
+        ap=M(L['coatc'],'leather' if 'hide' in X else 'cloth',.08,.05); m.part(); m.cloth(T(1.0*G,16),T(1.2*G,2),ap,f,(4.5*G*belly,sw*.62),(5.0*G*belly,6.1*G),th=.4,open0=0,amp=.2,n=7); m.ball(T(-5.8*G,9),(5.2*G,14,12),ap,F,op=1)
         m.cloth(T(.8,2.5),A_((H[0]+2.5+sw1*.3,13.5,1.2)),ap,f,(5.4*G*belly,6.5*G),(6.2*G,7.3*G),th=.4,amp=.5,n=8,open0=0)
         for z in(-1,1): m.limb(T(4.5*G,15.5,z*3.4),T(.5,20.3,z*3.0),.5,.5,ap)
         m.part(); m.box(T(5.4*G*belly,6.3,0),(.4,1.5,2.4),ap,F)
@@ -278,7 +278,7 @@ def figure(look,pose,anim=''):
     # ---- neck, scarf
     hc=T(1.5,26.6); ha=le*.35+D(P['head']); hl=le if lie else ha; HF=frame(L['hyaw'] if not lie else 10,hl); m.part(); m.limb(T(.2,19),hc-HF[1]*2.6-HF[0]*.9,2.35 if not fem else 1.75,2.3 if not fem else 1.7,skinm(L['skin']))
     def scarf(c):
-        nk=M(c,'cloth',.42,.04,contrast=1.25,light=1.9); m.part(); R=frame(L['yaw'],le-.16); m.ball(T(.9,20.5),(5.5*G,1.9,5.9*G),nk,R); m.ball(T(1.2,22.0),(4.5,1.5,4.7),nk,R,blend=.45)
+        nk=M(c,'cloth',.20,.05,contrast=1.1,light=1.9,dark=.34); m.part(); R=frame(L['yaw'],le-.16); m.ball(T(.9,20.5),(5.5*G,1.9,5.9*G),nk,R); m.ball(T(1.2,22.0),(4.5,1.5,4.7),nk,R,blend=.45)
         m.cloth(T(4.7*G,20.8),T(6.5*G,13.0),nk,s,(5.2,1.8),(.6,.5),mid=f*1.2,th=.4,amp=.6,n=7,ph=.7,solid=1,blend=1.0)
         m.limb(T(4.9,20.4,-3.2),T(6.5,17.0,0),.3,.2,nk,op=1,blend=.5); m.limb(T(4.9,20.4,3.2),T(6.5,17.4,0),.3,.2,nk,op=1,blend=.5)
         for j,z in enumerate((.9,-.5)):
@@ -286,14 +286,14 @@ def figure(look,pose,anim=''):
     # ---- coat
     swing=lambda x,y,k:A_((H[0]+x+k,y,0.))
     if coat in('duster','tail','jacket'):
-        m.part(); m.cloth(T(-.5,20.2),T(-.3,1.2),cm,f,(4.3*G,sw*.86),(5.6*G*belly,6.9*G*belly),mid=u*0,th=.55,amp=.38,n=9,ph=.5,open0=.50,open1=.62)
-        m.ball(T(-1.1,18.6),(4.5*G,2.7,sw*.98),cm,F,blend=1.2); m.ball(T(5.2*G,20.2,0),(4.6*G,6.5,2.5),cm,F,op=1,blend=.4) if False else None
+        m.part(); m.cloth(T(-.5,20.2),T(-.3,1.2),cm,f,(4.5*G,sw*.92),(5.5*G*belly,6.8*G*belly),mid=u*0,th=.55,amp=.38,n=9,ph=.5,open0=.50,open1=.66)
+        m.ball(T(-1.1,18.7),(4.7*G,2.9,sw*1.06),cm,F,blend=1.4); [m.limb(T(-.6,21.6,z*2.6),T(-.7,18.9,z*sw*.92),1.7*G,2.2*G,cm,blend=1.5) for z in(-1,1)]; m.ball(T(5.2*G,20.2,0),(4.6*G,6.5,2.5),cm,F,op=1,blend=.4) if False else None
         if coat!='jacket':
-            hem=6.3 if coat=='duster' else 9.5; dr=-sw2; lift=max(0,-sw2)*.34; bot=swing(-1.6+sw2*.62,hem+lift+br*.3,0)+A_(P.get('wind',(0,0,0)),float); rag=2.2 if 'rag' in X else .9; fs=frame(L['yaw'])[0] if not lie else f
+            hem=6.3 if coat=='duster' else 9.5; dr=-sw2; lift=max(0,-sw2)*.34; bot=swing(-1.6+sw2*.62,hem+lift+br*.3,0)+A_(P.get('wind',(0,0,0)),float); rag=2.8 if 'rag' in X else 1.3; fs=frame(L['yaw'])[0] if not lie else f
             if lie: bot=T(-1.2,-17.5)
             lk=0 if lie else 1
-            m.part(); m.cloth(T(-.3,2.6),bot,cm,fs,(5.5*G,6.8*G),(7.4*G if not lie else 3.4*G,11.0*G if not lie else 8.6*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.5,amp=1.25,n=11,ph=.8+sw1*.10,open0=.50,open1=1.02,hem=rag,back=(3.4+max(0,-sw2)*.42)*lk)
-            m.part(); m.cloth(T(-.3,2.9),bot+(A_((0,.6,0)) if not lie else u*.6+f*.3),lin,fs,(4.8*G,6.1*G),(6.7*G if not lie else 2.9*G,10.3*G if not lie else 8.0*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.3,amp=1.25,n=11,ph=.8+sw1*.10,open0=.56,open1=1.06,back=(3.3+max(0,-sw2)*.42)*lk)
+            m.part(); m.cloth(T(-.3,2.6),bot,cm,fs,(5.5*G,6.8*G),(9.0*G if not lie else 3.4*G,13.2*G if not lie else 8.6*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.5,amp=1.7,n=9,ph=.8+sw1*.10,open0=.50,open1=1.02,hem=rag,back=(3.4+max(0,-sw2)*.42)*lk)
+            m.part(); m.cloth(T(-.3,2.9),bot+(A_((0,.6,0)) if not lie else u*.6+f*.3),lin,fs,(4.8*G,6.1*G),(8.3*G if not lie else 2.9*G,12.5*G if not lie else 8.0*G),mid=(-abs(sw2)*.10-.6,-.8,0),th=.3,amp=1.7,n=9,ph=.8+sw1*.10,open0=.56,open1=1.06,back=(3.3+max(0,-sw2)*.42)*lk)
         else: m.part(); m.cloth(T(-.3,2.4),T(-.5+sw1*.1,-3.0),cm,f,(5.6*G*belly,6.9*G*belly),(6.1*G*belly,7.5*G*belly),th=.5,amp=.45,n=9,open0=.62,open1=.85)
         m.part() # lapels and collar
         for z in(-1,1):
@@ -318,7 +318,7 @@ def figure(look,pose,anim=''):
     if 'tie' in X: tm=cloth('#1c161e'); m.part(); [m.poly(T(4.5,18.2,z*1.3),[(-1.3,.5),(1.3,1.0),(1.3,-1.0),(-1.3,-.5)],.5,tm,(s*z,u,np.cross(s*z,u))) for z in(-1,1)]; m.ball(T(4.9,18.2),.55,tm,F)
     # ---- belts
     if L['belt'] and coat not in('dress','poncho'):
-        bl=leather(L['belt']); m.part(); r=(5.0*G*belly,6.1*G*belly); m.tube(T(.1,2.6),r,r,1.05,bl,F,ro=.25); m.part(); m.box(T(r[0]+.15,2.6),(.45,1.35,1.6),GOLD,F,ro=.25); m.box(T(r[0]+.5,2.6),(.5,.7,.9),bl,F,op=2,on=GOLD)
+        bl=leather(L['belt']); m.part(); r=(5.0*G*belly,6.1*G*belly); m.tube(T(.1,2.6),r,r,1.05,bl,F,ro=.25); m.part(); m.box(T(r[0]+.25,2.6),(.5,1.7,2.0),GOLD,F,ro=.3); m.box(T(r[0]+.7,2.6),(.5,.85,1.1),INK,F,op=2,on=GOLD)
         if L['holster']: # cartridge belt slung over the near hip
             g=leather(LEATH if L['belt']==LEATH else L['belt']); m.part(); gb=frame(L['yaw'],le); tilt=nrm(u+s*.20); ss=nrm(np.cross(f,tilt)); m.tube(T(.1,.6),(5.4*G*belly,6.7*G*belly),(5.3*G*belly,6.6*G*belly),1.15,g,(f,tilt,ss),ro=.25)
             for k in range(13):

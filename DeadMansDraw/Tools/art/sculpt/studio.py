@@ -14,7 +14,7 @@ def paste(o,i,x,y): x,y=int(round(x)),int(round(y)); q=Image.new('RGBA',o.size);
 ARM=[-90+7.5*k for k in range(25)]
 def arms(name):
     """arm: straight pistol arm, hand centre 19.5 units out. arm2: bent trigger arm for long guns, 13 out. armf: supporting arm."""
-    L=dict(DEF);L.update(LOOKS[name]); h=L['h']; B=L['bulk']; coat=L['coat']; sl=M(L['coatc'],'leather' if 'hide' in L['extra'] else 'cloth',.42,.03,light=1.5,ck=.34) if coat in('duster','tail','jacket','dress') else M(L['shirt'],L['shirtx'],.2); O={}; gl=leather(L['glove']) if L['glove'] else None
+    L=dict(DEF);L.update(LOOKS[name]); h=L['h']; B=L['bulk']; coat=L['coat']; sl=M(L['coatc'],'leather' if 'hide' in L['extra'] else 'cloth',.22,.16 if 'hide' in L['extra'] else .03,light=1.45,ck=.34,wk=.16) if coat in('duster','tail','jacket','dress') else M(L['shirt'],L['shirtx'],.24,light=1.5); O={}; gl=leather(L['glove']) if L['glove'] else None
     for kind,reach in(('arm',19.5),('arm2',13.),('armf',19.5)):
         for k,a in enumerate(ARM):
             a=D(a); d=A_((math.cos(a),math.sin(a),0)); n=A_((-d[1],d[0],0)); R=reach/h-2.0; w=d*R+A_((0,0,1.2 if kind!='armf' else -.6)); bend=.9 if kind!='arm2' else 0; l1,l2=9.6,8.6
