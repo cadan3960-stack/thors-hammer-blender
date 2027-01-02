@@ -1,7 +1,7 @@
 /* The front door: home screen, song covers, song list, version history, song settings, clip menu and touch gestures. */
 (function (root) {
   'use strict';
-  const { $, $$, esc, clamp, copy, uid, icon, paint, COLORS } = App, M = Music, E = Eng, eng = App.eng, F = App.fns, INK = '#2a0d1b';
+  const { $, $$, esc, clamp, copy, uid, icon, paint, COLORS } = App, M = Music, E = Eng, eng = App.eng, F = App.fns, INK = '#2a0d1b', LIVE = App.native ? 'Songs live in this app on this phone. Removing the app removes them.' : 'Songs live in this browser on this device.';
   const ls = (k, v) => { try { if (v === undefined) return localStorage[k]; localStorage[k] = v; } catch { } };
 
   /* ---- covers: every song gets its own picture, drawn from its id ---- */
@@ -51,7 +51,7 @@
       ${was ? `<section class="now"><canvas data-art="${esc(artKey(p))}"></canvas><div><h2>${esc(p.name)}</h2><p class="dim">${length(p)}, ${Math.round(p.bpm)} BPM, ${M.NAMES[p.key]} ${M.SCALE_NAMES[p.scale]}</p><div class="grp"><button class="cta" data-s="close">Keep going</button><button class="soft ic" data-s="play" aria-label="Play ${esc(p.name)}">${icon('pl')}</button></div></div></section>` : ''}<button class="lyb" data-s="words">${icon('lyrics')}<b>${p.lyrics ? 'Read the lyrics' : 'Add song lyrics'}</b><small>${p.lyrics ? 'They follow the song while it plays' : 'Paste them and read along'}</small></button>
       <h3>Start something</h3><div class="tiles">${START.map(([k, i, n, d, c]) => `<button data-s="${k}" style="--c:${COLORS[c]}">${icon(i)}<b>${n}</b><small>${d}</small></button>`).join('')}</div>
       <h3>Your songs</h3><div class="songs" id="hsongs"></div><div class="two"><button class="soft" data-s="open">Open a song file</button><button class="soft" data-s="save">Save this song as a file</button></div>
-      <label class="sw">Show this screen when I open Bouncehouse<input type="checkbox" id="hmon" ${ls('bh_home') === '0' ? '' : 'checked'}></label><p class="dim">Songs live in this browser on this device. Save a file to back one up.</p></div>`;
+      <label class="sw">Show this screen when I open Bouncehouse<input type="checkbox" id="hmon" ${ls('bh_home') === '0' ? '' : 'checked'}></label><p class="dim">${LIVE} Save a file to back one up.</p></div>`;
     H.hidden = false; H.scrollTop = 0; $('#app').inert = true; App.art(H); const redo = () => { if (!H.hidden) list($('#hsongs')); }; redo(); if (boot) setTimeout(redo, 1000); else $('[data-s=close]', H).focus({ preventScroll: true });
   };
   F.shutHome = () => { if (H.hidden) return; H.hidden = true; H.innerHTML = ''; $('#app').inert = false; App.fit(); App.render(); App.renderPanel(); };
@@ -74,7 +74,7 @@
     el.onclick = e => { const b = e.target.closest('button')?.dataset; if (!b) return; if (b.r === 'lyrics') return F.sing(); if (b.r) return panel(b.r); const k = b.x; if (innerWidth < 940) panel(null); if (k === 'moves') { App.dock = 'moves'; $('#dock').classList.remove('shut'); return App.renderDock(); } ({ jam: F.jam, hum: F.hum, chords: F.chords, sampler: F.sampler, fix: F.fixMix, tuner: F.tuner, video: F.video, export: F.exportDlg, sets: F.settings })[k](); };
   };
   App.PANEL.songs = el => {
-    el.innerHTML = `<h2>Songs</h2><div class="two"><button class="cta" data-x="home">New song</button><button class="soft" data-x="copy">Save a copy</button></div><div class="songs" id="sgs"></div><hr><div class="two"><button class="soft" data-x="file">Save file</button><button class="soft" data-x="open">Open file</button></div><p class="dim">Songs live in this browser on this device. Save a file to back one up or move it. It holds your recordings too.</p><p class="dim">Sampled instruments: FluidR3 GM by Frank Wen (MIT). MP3 export: LAME, through lamejs (LGPL), lame.sourceforge.net. Rhymes: CMU Pronouncing Dictionary and SCOWL word lists.</p>`;
+    el.innerHTML = `<h2>Songs</h2><div class="two"><button class="cta" data-x="home">New song</button><button class="soft" data-x="copy">Save a copy</button></div><div class="songs" id="sgs"></div><hr><div class="two"><button class="soft" data-x="file">Save file</button><button class="soft" data-x="open">Open file</button></div><p class="dim">${LIVE} Save a file to back one up or move it. It holds your recordings too.</p><p class="dim">Sampled instruments: FluidR3 GM by Frank Wen (MIT). MP3 export: LAME, through lamejs (LGPL), lame.sourceforge.net. Rhymes: CMU Pronouncing Dictionary and SCOWL word lists.</p>`;
     const redo = () => { const b = $('#sgs'); if (b) list(b); }; redo(); el.onclick = async e => { if (listClick(e, redo, redo)) return; const x = e.target.closest('[data-x]')?.dataset.x; if (x === 'home') F.home(); if (x === 'file') F.saveFile(); if (x === 'open') $('#pfile').click(); if (x === 'copy') { await App.saveNow(); const p = copy(App.p); p.id = uid(); p.name = (p.name + ' copy').slice(0, 60); await App.openSong(p); App.toast('Now working on the copy.'); } };
   };
 
