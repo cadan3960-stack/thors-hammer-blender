@@ -28,7 +28,7 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 - Guitar and ukulele tuner
 - Editors: drum grid with rolls and triplets, piano roll with velocity and chords, vocal pitch editor
 - Playable keys, chord pads, a fretboard with a strum pad, and 16 drum pads (mouse, touch or computer keyboard)
-- Auto-Tune: live while you sing, or afterwards on a recording. Presets, harmonies, voice size, note-by-note edits
+- Auto-Tune: live while you sing, or afterwards on a recording. It picks notes from the shape of the whole melody, so a singer who is always a bit flat still lands on the right ones, and it can keep your own vibrato. Twelve presets, one-tap "Make my voice sound good", background noise removal, pick which notes it may use, harmonies, voice size, note-by-note edits
 - Arpeggio and hold-to-roll while you play
 - Mixer with one-tap balance and a loudness readout, 14 effects per track, mastering styles
 - Export to MP3, 24-bit WAV, stems, MIDI, a project file, or a video with moving cover and lyrics
@@ -67,7 +67,7 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
     node tests/warp.test.js
     node tests/gallery.test.js                                      # needs ffmpeg
     node tests/ui.shot.js <outdir> <sound1|sound2|sound3|instruments|edit|files|phone|claude>   # needs Playwright
-    node tests/more.ui.js <outdir> <sound|make|jam|song|words|video>       # everything from Home to the share video
+    node tests/more.ui.js <outdir> <sound|make|jam|song|words|tune|video>       # everything from Home to the share video
     node tests/ask.ui.js <outdir>                                   # Edit with AI, with a stand-in for Claude
     node tests/split.ui.js <outdir> [song.wav]                      # splits a song for real, about a minute
     node tests/small.ui.js <outdir> <song>                          # the phone route: light splitter, memory, recovery after a crash

@@ -94,14 +94,15 @@
   };
   const mono = a => { if (a.ch.length < 2) return a.ch[0]; if (a.mono) return a.mono; const o = new Float32Array(a.ch[0].length); for (let i = 0; i < o.length; i++) o[i] = (a.ch[0][i] + a.ch[1][i]) / 2; if (o.length < 60 * a.sr) a.mono = o; return o; }; // a long one is not worth keeping in memory
   const analysis = id => { const a = audio.get(id); if (!a) return Promise.reject(new Error('missing audio')); return a.anP || (a.anP = Svc.call('analyze', { x: mono(a), sr: a.sr }).then(r => a.an = r)); };
+  const fitEdits = (c, an) => { if (c.ev === 2) return; if (Object.keys(c.edits || {}).length) c.edits = Tune.renumber(an, c.edits); c.ev = 2; };
   const tuned = new Map();
   /* c.move: semitones a clip was moved with its song's key. It was sung in the old key, so that is the key it is tuned in, then it is shifted */
-  const tuneOpts = (p, t, c) => { const u = t.tune, mv = c && c.move || 0, k = u.key ?? ((p.key - mv) % 12 + 12) % 12, pcs = M.pcs(k, u.scale || p.scale); return u.on || !mv ? { amount: u.amount, speed: u.speed, shift: u.shift + mv, formant: u.formant, vib: u.vib, harm: u.harm, harmVol: u.harmVol, pcs } : { amount: 0, speed: 0, shift: mv, formant: 0, vib: 0, harm: [], harmVol: 0, pcs }; };
+  const tuneOpts = (p, t, c) => { const u = t.tune, mv = c && c.move || 0, k = u.key ?? ((p.key - mv) % 12 + 12) % 12, pcs = u.notes?.length ? u.notes.map(n => ((n - mv) % 12 + 12) % 12) : M.pcs(k, u.scale || p.scale); return u.on ? { amount: u.amount, speed: u.speed, ...(u.keep && { keep: u.keep }), ...(u.clean && { clean: u.clean }), shift: u.shift + mv, formant: u.formant, vib: u.vib, harm: u.harm, harmVol: u.harmVol, pcs } : { amount: 0, speed: 0, ...(u.clean && { clean: u.clean }), shift: mv, formant: 0, vib: 0, harm: [], harmVol: 0, pcs }; };
   function clipBuffer(p, t, c, cb) {
-    const a = audio.get(c.audio); if (!a) return null; if (!t.tune || !t.tune.on && !c.move) return a.buf;
+    const a = audio.get(c.audio); if (!a) return null; if (!t.tune || !t.tune.on && !c.move && !t.tune.clean) return a.buf;
     const o = tuneOpts(p, t, c), key = c.audio + JSON.stringify(o) + JSON.stringify(t.tune.on && c.edits || {}), hit = tuned.get(key); if (hit && hit.buf) return hit.buf;
     if (!hit) { const h = {}; tuned.set(key, h); if (tuned.size > 24) for (const k of tuned.keys()) { if (tuned.size <= 16) break; if (k !== key && tuned.get(k).buf) tuned.delete(k); }
-      h.p = analysis(c.audio).then(an => Svc.call('retune', { x: mono(a), sr: a.sr, an, opts: o, edits: t.tune.on && c.edits || {} })).then(ch => { const b = new AudioBuffer({ length: ch[0].length, numberOfChannels: ch.length, sampleRate: a.sr }); ch.forEach((d, i) => b.copyToChannel(d, i)); return h.buf = b; }).catch(e => { tuned.delete(key); throw e; }); }
+      h.p = analysis(c.audio).then(an => { fitEdits(c, an); return Svc.call('retune', { x: mono(a), sr: a.sr, an, opts: o, edits: t.tune.on && c.edits || {} }); }).then(ch => { const b = new AudioBuffer({ length: ch[0].length, numberOfChannels: ch.length, sampleRate: a.sr }); ch.forEach((d, i) => b.copyToChannel(d, i)); return h.buf = b; }).catch(e => { tuned.delete(key); throw e; }); }
     if (cb) (tuned.get(key).p).then(cb, () => { }); return null;
   }
   const tuneReady = (p, t, c) => new Promise(r => { const b = clipBuffer(p, t, c, r); if (b) r(b); });
@@ -185,7 +186,7 @@
       }
       this.route(track); return this.mic;
     }
-    route(t) { const m = this.mic; if (!m) return; this.update(); try { m.mon.disconnect(); } catch { } const s = this.mix.strips[t.id]; if (s) m.mon.connect(s.in); m.mon.gain.value = this.monitor ? 1 : 0; const o = tuneOpts(this.p, t); m.port({ set: { on: t.tune.on, amount: o.amount, speed: o.speed, pcs: o.pcs, shift: o.shift || 0 } }); }
+    route(t) { const m = this.mic; if (!m) return; this.update(); try { m.mon.disconnect(); } catch { } const s = this.mix.strips[t.id]; if (s) m.mon.connect(s.in); m.mon.gain.value = this.monitor ? 1 : 0; const o = tuneOpts(this.p, t); m.port({ set: { on: t.tune.on, amount: o.amount, speed: o.speed, keep: o.keep || 0, pcs: o.pcs, shift: o.shift || 0 } }); }
     closeMic() { if (!this.mic) return; this.mic.st.getTracks().forEach(t => t.stop()); this.mic.src.disconnect(); this.mic.node.disconnect(); this.mic.mon.disconnect(); this.mic.sink.disconnect(); this.mic = null; this.heard = null; }
     async recordVoice(track, countIn) { await this.openMic(track); this.cap = []; this.mic.port({ rec: true }); await this.play(null, { countIn, record: true }); this.recT = this.seg[0].t; }
     /* returns mono samples aligned so sample 0 is the beat where recording began */
@@ -223,5 +224,5 @@
     for (const { name, data } of files) { let c = -1; for (let i = 0; i < data.length; i++) c = tb[(c ^ data[i]) & 255] ^ c >>> 8; c = (c ^ -1) >>> 0; const nm = new TextEncoder().encode(name), h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 2048, true); h.setUint16(12, 33, true); h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true); parts.push(h.buffer, nm, data); const e = new DataView(new ArrayBuffer(46)); e.setUint32(0, 0x02014b50, true); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(8, 2048, true); e.setUint16(14, 33, true); e.setUint32(16, c, true); e.setUint32(20, data.length, true); e.setUint32(24, data.length, true); e.setUint16(28, nm.length, true); e.setUint32(42, off, true); cen.push(e.buffer, nm); off += 30 + nm.length + data.length; }
     const cl = cen.reduce((a, b) => a + b.byteLength, 0), z = new DataView(new ArrayBuffer(22)); z.setUint32(0, 0x06054b50, true); z.setUint16(8, files.length, true); z.setUint16(10, files.length, true); z.setUint32(12, cl, true); z.setUint32(16, off, true); return new Blob([...parts, ...cen, z.buffer], { type: 'application/zip' });
   }
-  root.Eng = { Engine, Mixer, FX0, AUTO, autoAt, MASTERS, audio, addAudio, analysis, mono, clipBuffer, tuneReady, tuneOpts, clipLen, sig, realSet, songEnd, eachNote, spb, wav, mp3, midi, zip };
+  root.Eng = { Engine, Mixer, FX0, AUTO, autoAt, MASTERS, audio, addAudio, analysis, mono, clipBuffer, tuneReady, fitEdits, tuneOpts, clipLen, sig, realSet, songEnd, eachNote, spb, wav, mp3, midi, zip };
 })(window);

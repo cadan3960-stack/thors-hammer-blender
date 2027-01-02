@@ -33,7 +33,7 @@ Edits you can use (bars count from 1 and "to" is included; leave out "from" and 
 {"op":"beat","t":n,"from":a,"to":b,"hits":{"kick":"x...x...x...x...", ...}}   drum pattern, 16 characters a bar and any number of bars, x hard, o soft, . nothing. Names: ${Object.keys(HIT).join(' ')}
 {"op":"add","id":"instrument id","name":"..","vol":0-1.1,"pan":..,"fx":{..}}   new empty track; its number is the next free one, then use write or beat on it
 {"op":"transpose","t":n,"by":semitones,"from":a,"to":b}
-{"op":"vocal","t":n,"preset":"natural|pop|hard|trap|robot|choir|deep|chip|off"}   Auto-Tune style for a recorded voice. "harmony":[scale steps such as 2,4,-3] adds sung harmonies
+{"op":"vocal","t":n,"preset":"studio|natural|pop|rnb|hard|trap|robot|duet|choir|angels|deep|chip|off"}   Auto-Tune style for a recorded voice. "harmony":[scale steps such as 2,4,-3] adds sung harmonies
 {"op":"arrange","order":[section numbers]}   rebuilds the song from its sections in this order; repeat or leave out numbers. Use it last: bar numbers in other edits mean the song as it is now
 {"op":"swing","v":0-0.6}
 {"op":"master","preset":"clean|loud|warm|bright|bass|flat"}
