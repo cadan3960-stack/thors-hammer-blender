@@ -27,7 +27,7 @@ namespace DeadMansDraw
             {
                 case ObjectiveKind.Collect: foreach (var t in o.target.Split(',')) { if (t.EndsWith("*")) { foreach (var i in S.items) if (Match(t, i.id)) n += i.count; } else if (Database.Weapons.ContainsKey(t)) n += S.weapons.Exists(w => w.id == t) ? 1 : 0; else n += S.Count(t); } return n;
                 case ObjectiveKind.Inspect: foreach (var f in S.flags) if (f.StartsWith("i:") && Match(o.target, f.Substring(2))) n++; return n;
-                case ObjectiveKind.Event: foreach (var f in S.flags) if (f.StartsWith("e:") && Match(o.target, f.Substring(2))) n++; return n;
+                case ObjectiveKind.Event: if (o.count > 1 && !o.target.EndsWith("*")) return -1; foreach (var f in S.flags) if (f.StartsWith("e:") && Match(o.target, f.Substring(2))) n++; return n;
                 case ObjectiveKind.Boss: return S.Has("beat_" + o.target) ? 1 : 0; case ObjectiveKind.Duel: foreach (var t in o.target.Split(',')) if (S.Has("duel_" + t)) n++; return n;
                 case ObjectiveKind.Reach: return WorldManager.I.level != null && Match(o.target, WorldManager.I.level.id) ? 1 : 0;
                 case ObjectiveKind.Kill: foreach (var t in S.tally) if (t.id.StartsWith("q_") && Match(o.target, t.id)) n += t.count; return n;

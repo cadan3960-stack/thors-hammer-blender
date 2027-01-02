@@ -24,7 +24,7 @@ namespace DeadMansDraw
             else puppet.Play("idle", 5); body.vel.x = Mathf.MoveTowards(body.vel.x, want, 700 * dt); Physics(dt); puppet.Tick(dt); it.pos = body.pos;
         }
         void Greet() { var s = State; string[] b = s.Rep(W.level.region) <= -20 || s.wanted > 1 ? who.fearBarks : s.Rep(W.level.region) >= 30 && who.respectBarks != null && who.respectBarks.Length > 0 && Rng.Chance(.6f) ? who.respectBarks : s.Night && who.nightBarks != null && who.nightBarks.Length > 0 ? who.nightBarks : who.barks; if (b != null && b.Length > 0) Say(Rng.Pick(b)); }
-        public override void TakeHit(Hit h) { if (wounded || h.source != W.player && h.source != null) return; base.TakeHit(h); if (h.source == W.player) ReputationManager.Crime("shooting " + displayName, 2, body.pos, true); scare = 7; }
+        public override void TakeHit(Hit h) { if (wounded || W.Trouble && h.source == W.player || h.source != W.player && h.source != null) return; base.TakeHit(h); if (h.source == W.player) ReputationManager.Crime("shooting " + displayName, 2, body.pos, true); scare = 7; }
         // Named townsfolk are wounded rather than killed, so a stray bullet can never break the story.
         public override void Die(Hit h) { hp = 1; wounded = true; Say("I'm shot... somebody fetch the doctor!", 5); AudioManager.I.PlayAt("hurt", body.pos); ReputationManager.Change(W.level.region, -25); State.honor -= 10; }
     }

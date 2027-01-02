@@ -142,7 +142,7 @@ Sheriff Bell: Stay near the wagon. They'll come from both ends. Say when.
 :cards
 Sheriff Bell: They took Webb, Rook. Straight out of his surgery. Left a playing card in the desk.
 Sheriff Bell: Canyon road, past the stable. Mercer's camp is on the far side, if the bridge still likes people.
--> end
+-> menu
 :hornets
 Sheriff Bell: Dutch Hornet. Gulch off the Red Rock road, past the dry wash. Nine or ten guns, and a tower.
 Sheriff Bell: Go in quiet and you'll thin them before they know. Go in loud and I'll need a bigger churchyard.

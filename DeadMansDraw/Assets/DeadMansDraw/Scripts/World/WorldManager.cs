@@ -14,7 +14,7 @@ namespace DeadMansDraw
         public readonly List<TriggerZone> exits = new List<TriggerZone>(), triggers = new List<TriggerZone>(); public readonly List<Sway> sway = new List<Sway>(); public readonly List<PropAnim> anims = new List<PropAnim>(); public readonly List<Vector2> smokes = new List<Vector2>(); public readonly List<ConditionalActor> conditional = new List<ConditionalActor>(); public readonly List<SpriteRenderer> nightGlows = new List<SpriteRenderer>(); readonly List<NightGlow> glows = new List<NightGlow>();
         public WeatherSystem weather; public Backdrop backdrop; public PlayerController player; public Horse horse; Transform root; float condT, smokeT; public Rect? arena; public float combatT; readonly Dictionary<string, int> cleared = new Dictionary<string, int>(); public float threat;
         public GameState State { get { return GameManager.I.state; } }
-        public void Init() { I = this; backdrop = gameObject.AddComponent<Backdrop>(); weather = new WeatherSystem(); Particles.I.ExtraDraw = (w, g, s) => { if (level == null) return; Telegraphs(w, g, s); shots.Draw(w, g, s); weather.Draw(w, g, s); }; GameEvents.FlagSet += f => condT = 0; GameEvents.Noise += OnNoise; }
+        public void Init() { I = this; backdrop = gameObject.AddComponent<Backdrop>(); weather = new WeatherSystem(); shade = new QuadBatch("Shade", Art.WorldMat, CameraManager.LWorld, 252, transform); Particles.I.ExtraDraw = (w, g, s) => { if (level == null) return; Shade(s); Telegraphs(w, g, s); shots.Draw(w, g, s); weather.Draw(w, g, s); }; GameEvents.FlagSet += f => condT = 0; GameEvents.Noise += OnNoise; }
         public void ResetCleared(GameState gs) { cleared.Clear(); foreach (var t in gs.taken) if (t.StartsWith("k:")) { int at = t.LastIndexOf('@'); if (int.TryParse(t.Substring(at + 1), out int d)) cleared[t.Substring(2, at - 2)] = d; } }
         public bool Cleared(string key) { return cleared.TryGetValue(key, out int d) && (d < 0 || State.day - d < 2); }
         public void MarkCleared(string key, bool forever) { if (string.IsNullOrEmpty(key)) return; State.taken.RemoveAll(t => t.StartsWith("k:" + key + "@")); int d = forever ? -1 : State.day; cleared[key] = d; State.taken.Add("k:" + key + "@" + d); }
@@ -70,7 +70,7 @@ namespace DeadMansDraw
         public void Explode(Vector2 p, float r, float damage, Actor by)
         {
             Particles.I.Explosion(p); CameraManager.I.AddShake(.75f); AudioManager.I.PlayAt("explosion", p); GameEvents.RaiseNoise(p, 700);
-            foreach (var a in actors.ToArray()) { if (a.dead) continue; var c = a.Hitbox.center; float d = Vector2.Distance(c, p); if (d > r) continue; float k = 1 - d / r * .7f; if (a == by) k *= .6f; a.TakeHit(new Hit { damage = damage * k, dir = (c - p).normalized + Vector2.up * .6f, point = c, source = by, explosive = true, kind = "explosion", knock = 220 * k }); }
+            bool spare = Trouble; foreach (var a in actors.ToArray()) { if (a.dead || spare && a is NPCController) continue; var c = a.Hitbox.center; float d = Vector2.Distance(c, p); if (d > r) continue; float k = 1 - d / r * .7f; if (a == by) k *= .6f; a.TakeHit(new Hit { damage = damage * k, dir = (c - p).normalized + Vector2.up * .6f, point = c, source = by, explosive = true, kind = "explosion", knock = 220 * k }); }
             foreach (var b in col.boxes.ToArray()) if (b.hp > 0 && Vector2.Distance(b.r.center, p) < r) DamageBox(b, damage * 2, by); GameEvents.RaiseProgress("event", "explosion");
         }
         // ------------------------------------------------------------ tick
@@ -81,11 +81,14 @@ namespace DeadMansDraw
         /// <summary>True when somebody standing at x would be in the way of a door.</summary>
         public bool DoorAt(float x) { foreach (var i in interact) if (i.priority == 1 && Mathf.Abs(i.pos.x - x) < 34) return true; return false; }
         public bool InCombat { get { return combatT > 0; } }
+        /// <summary>A fight is on, has only just ended, or is about to start: a stray bullet now is nobody's crime, so bystanders are left out of it.</summary>
+        public bool Trouble { get { if (InCombat || Time.time < calmAt) return true; foreach (var a in actors) if (a is EnemyActor e && !e.dead && !e.surrendered && e.team == Team.Outlaw && CameraManager.I.Visible(e.body.pos.x, 80)) { calmAt = Time.time + 4; return true; } return false; } }
+        float calmAt;
         /// <summary>Everything but the player runs at dt; he runs at mine, which is quicker while the Sight is open.</summary>
         public void Tick(float dt, float mine)
         {
             condT -= dt; if (condT <= 0) { condT = .5f; UpdateConditional(false); }
-            combatT = Mathf.Max(0, combatT - dt); threat = 0; for (int i = 0; i < actors.Count; i++) { var a = actors[i]; bool near = Mathf.Abs(a.body.pos.x - player.body.pos.x) < 900; if (near || a == player) a.Tick(a == player ? mine : dt); if (a is EnemyActor e && !e.dead && e.Engaged && near) { combatT = 3; threat++; } }
+            if (combatT > 0) calmAt = Time.time + 4; combatT = Mathf.Max(0, combatT - dt); threat = 0; for (int i = 0; i < actors.Count; i++) { var a = actors[i]; bool near = Mathf.Abs(a.body.pos.x - player.body.pos.x) < 900; if (near || a == player) a.Tick(a == player ? mine : dt); if (a is EnemyActor e && !e.dead && e.Engaged && near) { combatT = 3; threat++; } }
             for (int i = actors.Count - 1; i >= 0; i--) if (actors[i].expired) { var a = actors[i]; actors.RemoveAt(i); Destroy(a.gameObject); } shots.Tick(dt, this, dt > 0 ? mine / dt : 1); weather.Tick(dt, State, level); if (Moving) Roll(dt);
             for (int i = pickups.Count - 1; i >= 0; i--)
             {
@@ -111,6 +114,12 @@ namespace DeadMansDraw
             run += TrainSpeed * dt; float off = Mathf.Repeat(run, 256); foreach (var t in track) t.position = new Vector3(-off, 0, 0); float c = CameraManager.I.center.x; foreach (var q in pass) { float x = Mathf.Repeat(q.x - run * q.k - c + q.wrap / 2, q.wrap) + c - q.wrap / 2; q.t.position = new Vector3(Mathf.Round(x), q.t.position.y, 0); }
             foreach (var a in actors) if (!a.expired && a.body.pos.y < 6 && a.body.grounded && a.body.ledge == null) { if (a == player) { if (player.dead) continue; player.TakeHit(new Hit { damage = 14, dir = Vector2.up, point = a.body.pos, kind = "fall" }); player.body.pos = player.lastSafe; player.body.vel = Vector2.zero; } else if (!a.dead) { a.hp = 0; a.Die(new Hit { dir = Vector2.left, source = player, kind = "fall" }); } else { a.body.pos.x -= TrainSpeed * dt; if (a.body.pos.x < c - 700) a.expired = true; } }
         }
-        void Telegraphs(QuadBatch w, QuadBatch g, Sprite white) { if (Moving) { float l = CameraManager.I.center.x - CameraManager.I.ViewW / 2 - 20, n = CameraManager.I.ViewW + 40, o = Mathf.Repeat(run + l, 18); for (float x = l - o; x < l + n; x += 18) w.Line(new Vector2(x, -1), new Vector2(x + 9, -1), 4, white, new Color(.2f, .12f, .12f)); w.Line(new Vector2(l, 3), new Vector2(l + n, 3), 2.4f, white, new Color(.34f, .33f, .4f)); w.Line(new Vector2(l, 4), new Vector2(l + n, 4), .8f, white, new Color(.85f, .8f, .78f)); } foreach (var a in actors) a.DrawFx(w, g, white); }
+        QuadBatch shade;
+        /// <summary>Soft dark under everybody's boots, and the rails under the train.</summary>
+        void Shade(Sprite white)
+        {
+            shade.Begin(); if (Moving) { float l = CameraManager.I.center.x - CameraManager.I.ViewW / 2 - 20, n = CameraManager.I.ViewW + 40, o = Mathf.Repeat(run + l, 18); for (float x = l - o; x < l + n; x += 18) shade.Line(new Vector2(x, -1), new Vector2(x + 9, -1), 4, white, new Color(.2f, .12f, .12f)); shade.Line(new Vector2(l, 3), new Vector2(l + n, 3), 2.4f, white, new Color(.34f, .33f, .4f)); shade.Line(new Vector2(l, 4), new Vector2(l + n, 4), .8f, white, new Color(.85f, .8f, .78f)); } var soft = Art.Get("glow"); foreach (var a in actors) { if (a.expired || a is TargetActor || !CameraManager.I.Visible(a.body.pos.x, 40)) continue; float g = a.body.grounded ? a.body.pos.y : col.GroundY(a.body.pos.x), up = Mathf.Clamp01(1 - (a.body.pos.y - g) / 90); if (up <= 0) continue; float w = a is Horse ? .8f : a.dead ? .52f : .36f; shade.Sprite(soft, new Vector2(a.body.pos.x, g - 1.5f), 0, w * (.6f + up * .4f), .07f, new Color(.03f, .01f, .05f, .62f * up)); } shade.End();
+        }
+        void Telegraphs(QuadBatch w, QuadBatch g, Sprite white) { foreach (var a in actors) a.DrawFx(w, g, white); }
     }
 }

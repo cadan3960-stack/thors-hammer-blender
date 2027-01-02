@@ -18,7 +18,7 @@ MonoBehaviour:
   giverLevel: "sheriff"
   description: "Dutch Hornet and his gang hold a gulch off the Red Rock road. Bell has one good knee and no deputies. You have a gun."
   type: 6
-  requires: "md:pike"
+  requires: "md:raid"
   objectives:
   - kind: 1
     target: "hornet_gulch"

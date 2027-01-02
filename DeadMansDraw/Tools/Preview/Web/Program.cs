@@ -43,7 +43,7 @@ static partial class Program
 }
 static class WebRenderer
 {
-    [StructLayout(LayoutKind.Sequential)] struct V { public float x, y, u, v; public uint c; } static V[] vb = new V[65536]; static int n; static readonly List<int> cmd = new(); static readonly HashSet<int> known = new(); static readonly double[] grade = new double[21]; static void Vec(Material m, string n, int i) { var v = m.vec.TryGetValue(n, out var q) ? q : default; grade[i] = v.x; grade[i + 1] = v.y; grade[i + 2] = v.z; grade[i + 3] = v.w; } static readonly List<Renderer> list = new();
+    [StructLayout(LayoutKind.Sequential)] struct V { public float x, y, u, v; public uint c; } static V[] vb = new V[65536]; static int n; static readonly List<int> cmd = new(); static readonly HashSet<int> known = new(); static readonly double[] grade = new double[25]; static void Vec(Material m, string n, int i) { var v = m.vec.TryGetValue(n, out var q) ? q : default; grade[i] = v.x; grade[i + 1] = v.y; grade[i + 2] = v.z; grade[i + 3] = v.w; } static readonly List<Renderer> list = new();
     static int ShaderId(Material m) => m.shader.name switch { "DMDAdd" => 1, "DMDFlash" => 2, "DMDComposite" => 3, _ => 0 };
     static int Tex(Texture t) { if (t is null) return 0; if (known.Add(t.hid)) { var t2 = t as Texture2D; Js.Texture(t.hid, t2?.path, t.width, t.height, t.wrapMode == TextureWrapMode.Repeat); } return t.hid; }
     static uint Pack(Color c) { static uint B(float f) => (uint)(Math.Clamp(f, 0, 1) * 255 + .5f); return B(c.r) | B(c.g) << 8 | B(c.b) << 16 | B(c.a) << 24; }
@@ -66,7 +66,7 @@ static class WebRenderer
                 }
                 else if (r is MeshRenderer)
                 {
-                    var me = r.GetComponent<MeshFilter>()?.sharedMesh; if (me is null || me.t.Count == 0) continue; var mat = r.sharedMaterial; int sh = ShaderId(mat), tx = Tex(mat.mainTexture); if (sh != ls || tx != lt) { Flush(); ls = sh; lt = tx; } if (sh == 3) { Vec(mat, "_Grade", 0); grade[4] = Time.time; Vec(mat, "_View", 5); Vec(mat, "_Buf", 9); Vec(mat, "_Low", 13); Vec(mat, "_High", 17); cmd.Add(2); cmd.Add(Tex(mat.tex["_LightTex"])); cmd.Add(Tex(mat.tex["_GlowTex"])); cmd.Add(0); }
+                    var me = r.GetComponent<MeshFilter>()?.sharedMesh; if (me is null || me.t.Count == 0) continue; var mat = r.sharedMaterial; int sh = ShaderId(mat), tx = Tex(mat.mainTexture); if (sh != ls || tx != lt) { Flush(); ls = sh; lt = tx; } if (sh == 3) { Vec(mat, "_Grade", 0); grade[4] = Time.time; Vec(mat, "_View", 5); Vec(mat, "_Buf", 9); Vec(mat, "_Low", 13); Vec(mat, "_High", 17); Vec(mat, "_Fx", 21); cmd.Add(2); cmd.Add(Tex(mat.tex["_LightTex"])); cmd.Add(Tex(mat.tex["_GlowTex"])); cmd.Add(0); }
                     var m = r.transform.Matrix; Room(me.t.Count); bool hasC = me.c.Count == me.v.Count; foreach (int i in me.t) { var w = m.P(me.v[i].x, me.v[i].y); var uv = me.u[i]; ref var q = ref vb[n++]; q.x = (w.x - cp.x) / hw; q.y = (w.y - cp.y) / hh; q.u = uv.x; q.v = uv.y; if (hasC) { var c = me.c[i]; q.c = (uint)(c.r | c.g << 8 | c.b << 16 | c.a << 24); } else q.c = 0xffffffff; }
                 }
             }

@@ -9,18 +9,22 @@ window.addEventListener('unhandledrejection', e => fail('The game could not star
 const VS = `#version 300 es
 in vec2 p; in vec2 uv; in vec4 c; out vec2 t; out vec4 k; void main(){ gl_Position=vec4(p,0.,1.); t=uv; k=c; }`;
 const FS = body => `#version 300 es
-precision highp float; uniform sampler2D tex,lit,glo; uniform vec4 g,V,T,lo,hi; uniform float time; in vec2 t; in vec4 k; out vec4 o; void main(){ ${body} }`;
+precision highp float; uniform sampler2D tex,lit,glo; uniform vec4 g,V,T,lo,hi,fx; uniform float time; in vec2 t; in vec4 k; out vec4 o; void main(){ ${body} }`;
 const bodies = ['o=texture(tex,t)*k;', 'o=texture(tex,t)*k;', 'o=vec4(k.rgb,texture(tex,t).a*k.a);',
   `vec2 u=V.zw+t*V.xy; if(g.w>0.) u.x+=sin(floor(u.y*T.y)*.175+time*4.)*g.w*clamp(.55-abs(t.y-.35),0.,1.)/T.x;
    vec2 p=u*T.xy,r=fract(p)-.5; float q=.5-.5/T.z; vec2 s=(floor(p)+.5+(r-clamp(r,-q,q))*T.z)/T.xy; vec3 L=texture(lit,u).rgb*2.;
-   vec3 c=textureLod(tex,s,0.).rgb*L+textureLod(glo,s,0.).rgb, b=vec3(0.); b=(textureLod(tex,u,2.5).rgb+textureLod(tex,u,4.5).rgb)*L+textureLod(glo,u,2.5).rgb+textureLod(glo,u,4.5).rgb; c+=max(b*.5-.46,0.)*T.w;
-   float l=dot(c,vec3(.3,.59,.11)); c=mix(c,c*hi.rgb,clamp(l*1.4,0.,1.))+lo.rgb*lo.a*(1.-smoothstep(0.,.5,l)); c=mix(vec3(l),c,g.y);
-   vec2 d=t-.5; c*=1.-g.x*smoothstep(.16,.62,dot(d,d)*1.7); o=vec4(c*g.z,1.);`];
+   vec3 c=textureLod(tex,s,0.).rgb*L+textureLod(glo,s,0.).rgb, b=vec3(0.); b=(textureLod(tex,u,2.5).rgb+textureLod(tex,u,4.5).rgb)*L+textureLod(glo,u,2.5).rgb+textureLod(glo,u,4.5).rgb; c+=max(b*.5-.42,0.)*T.w;
+   if(fx.z>0.){ vec2 j=(V.zw+fx.xy*V.xy-u)/9.; vec3 a=vec3(0.); for(int n=1;n<9;n++) a+=max(textureLod(tex,u+j*float(n),3.).rgb*L-.8,0.)*(1.-float(n)*.06); c+=a*fx.z*.125*hi.rgb; }
+   float l=dot(c,vec3(.3,.59,.11)); c=mix(c,c*hi.rgb,clamp(l*1.4,0.,1.))+lo.rgb*lo.a*(1.-smoothstep(0.,.5,l)); 
+   c=clamp(c,0.,1.); c=mix(c,c*c*(3.-2.*c),.42); l=dot(c,vec3(.3,.59,.11)); float m=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b)); c=mix(vec3(l),c,g.y*(1.12-.24*m));
+   vec2 d=t-.5; float e=dot(d,d)*1.7;
+   if(fx.w>0.){ vec3 w=mix(vec3(.10,.02,.05),vec3(1.25,.72,.34),smoothstep(.02,.9,l)); float keep=clamp(c.r*1.6-c.g-c.b*.6,0.,1.)*.8; c=mix(c,mix(w,c*vec3(1.3,.9,.7),keep),fx.w*.82)*(1.-fx.w*smoothstep(.12,.6,e)*.75); }
+   c*=1.-g.x*smoothstep(.16,.62,e); o=vec4(c*g.z,1.);`];
 let progs, vbuf, cap = 0; const tex = new Map(), images = new Map();
 function initGl() {
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
   const vs = sh(gl.VERTEX_SHADER, VS);
-  progs = bodies.map(b => { const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS(b))); ['p', 'uv', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); gl.useProgram(p); ['tex', 'lit', 'glo'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); for (const n of ['g', 'V', 'T', 'lo', 'hi']) p[n] = gl.getUniformLocation(p, n); p.time = gl.getUniformLocation(p, 'time'); return p; });
+  progs = bodies.map(b => { const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS(b))); ['p', 'uv', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); gl.useProgram(p); ['tex', 'lit', 'glo'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); for (const n of ['g', 'V', 'T', 'lo', 'hi', 'fx']) p[n] = gl.getUniformLocation(p, n); p.time = gl.getUniformLocation(p, 'time'); return p; });
   vbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbuf);
   [[2, gl.FLOAT, false, 0], [2, gl.FLOAT, false, 8], [4, gl.UNSIGNED_BYTE, true, 16]].forEach(([n, t, norm, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, norm, 20, off); });
   gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
@@ -44,7 +48,7 @@ function draw(vv, cc, gg) {
     if (op === 0) { const r = a ? tex.get(a) : null; gl.bindFramebuffer(gl.FRAMEBUFFER, r ? r.fb : null); gl.viewport(0, 0, r ? r.w : W, r ? r.h : H); gl.clearColor((b & 255) / 255, (b >> 8 & 255) / 255, (b >> 16 & 255) / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
     else if (op === 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.get(a).t); gl.activeTexture(gl.TEXTURE2); mips(tex.get(b).t); }
     else {
-      const t = tex.get(b); if (t?.ready) { const p = progs[a]; gl.useProgram(p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.t); if (a === 3) { mips(t.t); gl.disable(gl.BLEND); [['g', 0], ['V', 5], ['T', 9], ['lo', 13], ['hi', 17]].forEach(([n, k]) => gl.uniform4f(p[n], g[k], g[k + 1], g[k + 2], g[k + 3])); gl.uniform1f(p.time, g[4]); } else { gl.enable(gl.BLEND); if (a === 1) gl.blendFunc(gl.SRC_ALPHA, gl.ONE); else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } gl.drawArrays(gl.TRIANGLES, first, n); calls++; }
+      const t = tex.get(b); if (t?.ready) { const p = progs[a]; gl.useProgram(p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.t); if (a === 3) { mips(t.t); gl.disable(gl.BLEND); [['g', 0], ['V', 5], ['T', 9], ['lo', 13], ['hi', 17], ['fx', 21]].forEach(([n, k]) => gl.uniform4f(p[n], g[k], g[k + 1], g[k + 2], g[k + 3])); gl.uniform1f(p.time, g[4]); } else { gl.enable(gl.BLEND); if (a === 1) gl.blendFunc(gl.SRC_ALPHA, gl.ONE); else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } gl.drawArrays(gl.TRIANGLES, first, n); calls++; }
       first += n;
     }
   }
@@ -126,7 +130,7 @@ function pads() {
 }
 
 // ---- touch controls ----
-const acts = { Jump: 4, Dodge: 6, Fire: 7, Reload: 9, Interact: 10, NextWeapon: 11, Throw: 13, Use: 14, Horse: 16, Inventory: 17, Map: 18, Pause: 20 };
+const acts = { Jump: 4, Dodge: 6, Fire: 7, Reload: 9, Interact: 10, NextWeapon: 11, Throw: 13, Use: 14, Horse: 16, Inventory: 17, Map: 18, Pause: 20, Sight: 26 };
 { // walking: put a thumb anywhere on the left side and push
   const zone = $('zone'), ring = $('move'), knob = ring.firstElementChild; let id = null, ox, oy; const R = 46;
   const move = e => { const [lx, ly] = local(e); let x = (lx - ox) / R, y = (ly - oy) / R; const l = Math.hypot(x, y); if (l > 1) { if (l > 1.5) { ox = lx - x / l * R * 1.5; oy = ly - y / l * R * 1.5; ring.style.left = ox + 'px'; ring.style.top = oy + 'px'; } x /= l; y /= l; } knob.style.transform = `translate(${x * 34}px,${y * 34}px)`; touch.x = Math.abs(x) > .22 ? Math.sign(x) * Math.max(.5, Math.min(1, Math.abs(x) * 1.25)) : 0; touch.y = Math.abs(y) > .62 && Math.abs(y) > Math.abs(x) * 1.1 ? -y : 0; };

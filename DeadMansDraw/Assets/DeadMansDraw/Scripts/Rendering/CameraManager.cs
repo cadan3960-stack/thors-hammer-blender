@@ -47,7 +47,7 @@ namespace DeadMansDraw
         public void Cinematic(Vector2 target, float z, float speed = 3) { cinematic = true; cineTarget = target; targetZoom = z; cineSpeed = speed; targetLetterbox = 1; }
         public void EndCinematic() { cinematic = false; targetZoom = Base; targetLetterbox = 0; satT = 1; }
         /// <summary>How close the ordinary view sits: near on foot, drawn back on horseback and in big fights.</summary>
-        public float frame = Base; const float Rise = 48;
+        public float frame = Base; const float Rise = 62;
         public void Desaturate(float s) { satT = s; }
         float talk; // while people speak the view drops, so the box sits over the ground and not over their boots
         Vector2 ClampView(Vector2 c)
@@ -73,10 +73,10 @@ namespace DeadMansDraw
             // the cameras sit on whole pixels; the part of a pixel that is left over moves the cut instead
             var c = center + sh; rig.position = new Vector3(Mathf.Round(c.x * Art.PPU) / Art.PPU, Mathf.Round(c.y * Art.PPU) / Art.PPU, 0); world.orthographicSize = light_.orthographicSize = glow.orthographicSize = BufH / 2f; float vw = ViewW / BufW, vh = ViewH / BufH; var m = Art.CompositeMat;
             m.SetVector("_View", new Vector4(vw, vh, .5f - vw / 2 + (c.x - rig.position.x) / BufW, .5f - vh / 2 + (c.y - rig.position.y) / BufH)); m.SetVector("_Buf", new Vector4(BufW * Art.PPU, BufH * Art.PPU, Mathf.Max(1, shh * screen.rect.height / (ViewH * Art.PPU)), bloom));
-            m.SetVector("_Grade", new Vector4(vignette, saturation, SettingsManager.S.brightness, heat)); m.SetVector("_Low", low); m.SetVector("_High", high);
+            m.SetVector("_Grade", new Vector4(vignette, saturation, SettingsManager.S.brightness, heat)); m.SetVector("_Low", low); var sp = (sun - c) * zoom; m.SetVector("_Fx", new Vector4(sp.x / W + .5f, sp.y / H + .5f, rays, GameManager.I != null ? GameManager.I.sight.glow : 0)); m.SetVector("_High", high);
         }
         /// <summary>Mood of the picture: colour pushed into the dark parts (a = how much), colour of the lit parts, and strength of the glow around bright things. LightManager sets these through the day.</summary>
-        public float bloom = .5f; public Vector4 low = new Vector4(.1f, .03f, .16f, .3f), high = new Vector4(1.06f, .98f, .88f, 1);
+        public float bloom = .5f, rays; public Vector2 sun; public Vector4 low = new Vector4(.1f, .03f, .16f, .3f), high = new Vector4(1.06f, .98f, .88f, 1);
         /// <summary>Screen pixels to UI space: y down from the top, x with 320 in the middle of the screen whatever its width.</summary>
         public Vector2 ScreenToUi(Vector2 p) { var r = screen.rect; return new Vector2(((p.x / Mathf.Max(1, Screen.width) - r.x) / r.width - .5f) * W + 320, (1 - (p.y / Mathf.Max(1, Screen.height) - r.y) / r.height) * H); }
         public Vector2 UiToWorld(Vector2 u) { return new Vector2(center.x + (u.x - 320) / zoom, center.y - (u.y - H / 2f) / zoom); }

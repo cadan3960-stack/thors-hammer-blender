@@ -20,7 +20,7 @@ namespace DeadMansDraw
         {
             shotT -= dt; if (shotT <= 0) shots = 0; if (S.wanted <= 0) return; var w = WorldManager.I; bool seen = false; foreach (var a in w.actors) if (a is EnemyActor e && e.HasTag("posse") && e.Engaged) seen = true;
             if (!seen) S.wantedHeat -= dt; if (S.wantedHeat <= 0) { S.wanted--; S.wantedHeat = 45; if (S.wanted == 0) { GameEvents.RaiseToast("The trail goes cold", "They have stopped looking, but the fine still stands."); } }
-            if (w.level.interior || w.arena != null || w.level.darkness > .5f || GameManager.I.waves.Active) return; patrolT -= dt; if (patrolT > 0) return; patrolT = 26 - S.wanted * 3; if (w.CountEnemies("posse") >= 1 + S.wanted / 2) return; int n = S.wanted >= 3 ? 2 : 1;
+            if (w.level.interior || w.arena != null || w.level.darkness > .5f || GameManager.I.waves.Active || w.Moving || Hideouts.Is(w.level.id)) return; patrolT -= dt; if (patrolT > 0) return; patrolT = 26 - S.wanted * 3; if (w.CountEnemies("posse") >= 1 + S.wanted / 2) return; int n = S.wanted >= 3 ? 2 : 1;
             for (int i = 0; i < n; i++) { float side = Rng.Sign, x = CameraManager.I.center.x + side * (380 + i * 40); if (x < w.level.left + 20 || x > w.level.right - 20) x = CameraManager.I.center.x - side * (380 + i * 40); if (x < w.level.left + 20 || x > w.level.right - 20) continue; var e = w.SpawnEnemy(S.wanted >= 4 ? "bounty_hunter" : "deputy_law", new Vector2(x, w.col.GroundY(x)), "posse", true); if (i == 0) e.Say(S.wanted >= 4 ? "Dead or alive. I'm not particular." : "You there! Hands where I can see 'em!"); }
         }
         public static void Reset() { patrolT = 8; shots = 0; }

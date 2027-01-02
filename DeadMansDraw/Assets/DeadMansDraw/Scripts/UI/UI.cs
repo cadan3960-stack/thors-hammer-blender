@@ -110,7 +110,7 @@ namespace DeadMansDraw
             Puppet.Layers(w, "big", out var g, out var m, out var e, out var d); var c = new Color(1, 1, 1, a); void L(Sprite s, Color t) { if (s != null) { t.a = a; var z = Art.Size(s) * scale; var pv = s.pivot / s.pixelsPerUnit * scale; Q(x + 55 * scale - pv.x, y + 43 * scale - z.y + pv.y, z.x, z.y, QuadBatch.UV(s), t); } } L(g, Puppet.Tint(w, PartSlot.Grip)); L(m, Puppet.Tint(w, PartSlot.Finish)); L(e, Puppet.Tint(w, PartSlot.Engraving)); L(d, Puppet.Tint(w, PartSlot.Stock));
         }
         /// <summary>A key cap with its letter. Returns its width.</summary>
-        public static float Key(float x, float y, string k, float a = 1) { float kw = Mathf.Max(16, Width("body", k) + 10); Strip("k_key", x, y, kw, 8, new Color(1, 1, 1, a), 16); Text("body", k, x + kw / 2, y - 1.5f, new Color(.2f, .12f, .1f, a), Al.C, false); return kw; }
+        public static float Key(float x, float y, string k, float a = 1) { float kw = Mathf.Max(16, Width("body", k) + 10); Strip("k_key", x, y, kw, 8, new Color(1, 1, 1, a), 16); Text("body", k, x + kw / 2, y - 2.5f, new Color(1, .86f, .6f, a), Al.C, false); return kw; }
         public static void Hint(float x, float y, Act a, string what, Al al = Al.L) { string k = GameInput.Label(a); float kw = Mathf.Max(16, Width("body", k) + 10), tw = what == "" ? 0 : Width("body", what) + 5; if (al == Al.R) x -= kw + tw; if (al == Al.C) x -= (kw + tw) / 2; Key(x, y, k); if (what != "") Text("body", what, x + kw + 5, y - 1, Cream); }
     }
 }

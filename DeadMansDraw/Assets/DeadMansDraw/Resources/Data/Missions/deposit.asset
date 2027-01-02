@@ -18,7 +18,7 @@ MonoBehaviour:
   giverLevel: "dusty_creek"
   description: "The deeds to half the county sit in the Land Office vault, signed by people who were dead at the time. Virgil would like his brother's back."
   type: 5
-  requires: "md:pike"
+  requires: "md:raid"
   objectives:
   - kind: 1
     target: "bank_vault"
