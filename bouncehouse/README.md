@@ -23,7 +23,7 @@ Then open http://localhost:8000. There is no build step and nothing to install.
 - Make an instrument: any sound, played on the keys or chopped over 16 pads
 - Chord builder: chords that fit the key, nine rhythms, a bass line to match
 - Moves: draw volume, filter, pan, reverb and echo over time, or tap Fade in, Build up, Drop out
-- Lyrics: rhymes and syllable counts while you write, then sing along line by line
+- Lyrics: paste the words and read them off a big page that follows the song, also while you record. On a split song the lines go where the voice is; timed lyrics (LRC) keep their times; or tap the timing in. Rhymes and syllable counts while you write
 - Earlier versions: a copy every few minutes, and going back is undoable
 - Guitar and ukulele tuner
 - Editors: drum grid with rolls and triplets, piano roll with velocity and chords, vocal pitch editor
@@ -53,7 +53,7 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
 | `js/live.js` | The jam wall |
 | `js/make.js` | Humming, beatboxing, made instruments, chord builder, tuner |
 | `js/mix.js` | Moves and mix balance |
-| `js/words.js` | Lyrics, rhymes, sing along |
+| `js/words.js` | The lyrics page, line timing, rhymes |
 | `js/video.js` | Share a video |
 | `data/rhymes.txt`, `tools/rhymes.mjs` | Rhyme list and the script that builds it |
 | `tools/slim_demucs.py`, `tools/slim_umx.py` | Rebuild `models/split.*.bin` and `models/lite.*.bin` |
@@ -67,7 +67,7 @@ Songs are stored in the browser (IndexedDB). Use Songs, Save file to back one up
     node tests/warp.test.js
     node tests/gallery.test.js                                      # needs ffmpeg
     node tests/ui.shot.js <outdir> <sound1|sound2|sound3|instruments|edit|files|phone|claude>   # needs Playwright
-    node tests/more.ui.js <outdir> <sound|make|jam|song|video>       # everything from Home to the share video
+    node tests/more.ui.js <outdir> <sound|make|jam|song|words|video>       # everything from Home to the share video
     node tests/ask.ui.js <outdir>                                   # Edit with AI, with a stand-in for Claude
     node tests/split.ui.js <outdir> [song.wav]                      # splits a song for real, about a minute
     node tests/small.ui.js <outdir> <song>                          # the phone route: light splitter, memory, recovery after a crash

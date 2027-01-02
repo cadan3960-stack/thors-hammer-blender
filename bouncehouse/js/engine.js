@@ -149,7 +149,7 @@
     resync() { this.flags(); if (!this.playing) return; const now = this.ctx.currentTime + .03; this.hushAudio(now); const b = this.pos() + .03 / spb(this.p); this.enter(b, now); for (const q of this.sp) if (q.start >= b && q.start < this.next) { const a = startAudio(this.ctx, this.mix, this.p, q, this.timeOf(q.start), 0); if (a) this.aud.push(a); } }
     retime(fn) { if (!this.playing) return fn(); const b = this.pos(), now = this.ctx.currentTime; fn(); this.seg = [{ t: now, b }]; this.next = Math.max(b, Math.min(this.next, b + .2 / spb(this.p))); this.resync(); }
     tick() {
-      const p = this.p, L = p.loop && p.loop.on && !this.recording && p.loop.b > p.loop.a + .1 ? p.loop : null, end = songEnd(p); let guard = 0;
+      const p = this.p, L = p.loop && p.loop.on && !this.recording && !this.whole && p.loop.b > p.loop.a + .1 ? p.loop : null, end = songEnd(p); let guard = 0;
       const hz = this.ctx.currentTime + (document.hidden ? 1.4 : .16);
       while (this.timeOf(this.next) < hz && guard++ < 64) {
         const a = this.next, last = this.seg[this.seg.length - 1]; let b = last.b + (hz - last.t) / spb(p), wrap = false; if (L && a < L.b && b >= L.b) { b = L.b; wrap = true; }
