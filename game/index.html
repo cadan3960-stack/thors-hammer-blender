@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Saltline game</title>
+<meta name="claude:search" content="Saltline, an original open-world action driving game in 3D. Play as two leads, mechanic Deion Marsh and hedge-fund heir Preston Vale, in the Gulf city of Port Meridian. Drive, race, fight, lose the police, switch between characters who live their own lives, and wake up in random places.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body>
+<canvas id="gl" tabindex="0" aria-label="Saltline game view"></canvas>
+<div id="hud" hidden>
+  <div id="mapwrap"><canvas id="mini" width="420" height="420"></canvas><p id="place"></p></div>
+  <div id="stat"><div id="heat" aria-label="Police heat"></div><p id="cash"></p><p id="delta"></p><p id="wep"></p></div>
+  <p id="obj"></p><p id="timer"></p><p id="hint"></p><p id="near"></p>
+  <div id="speed"><b></b><span>mph</span></div><p id="toast"></p><p id="carname"></p>
+  <i id="dot"></i><i id="hm"></i><div id="caller"></div>
+</div>
+<div id="barks" aria-hidden="true"></div><p id="sub" aria-live="polite"></p>
+<div id="card"><h2></h2><p></p><small></small></div>
+<div id="fate"><h2></h2><p></p></div>
+<div id="wheel" hidden></div><div id="switcher"></div>
+<div id="touch" hidden><div id="lookpad"></div><div id="stick"><i></i></div><div id="tb"></div><div id="tt"></div></div>
+<div id="phone" hidden></div>
+<section id="menu"></section>
+<div id="black"></div>
+<section id="load"><div><h1 class="mark">Saltline</h1><p id="lt">Pouring a city by the water</p><div class="bar"><i></i></div></div></section>
+<script type="module" src="js/main.js"></script>
+</body></html>
