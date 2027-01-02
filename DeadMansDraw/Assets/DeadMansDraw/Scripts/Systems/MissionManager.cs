@@ -17,6 +17,11 @@ namespace DeadMansDraw
         public static void Fail(string id, string why) { var p = S.Mission(id); if (p == null || p.done || p.failed) return; p.failed = true; if (S.tracked == id) S.tracked = ""; GameEvents.RaiseToast("Mission failed", Database.Missions[id].title + ". " + why); AudioManager.I.Play("ui_error"); PickTracked(); }
         static void PickTracked() { if (Current != null) return; foreach (var m in S.missions) if (!m.done && !m.failed && Database.Missions[m.id].type == MissionType.Story) { S.tracked = m.id; return; } foreach (var m in S.missions) if (!m.done && !m.failed && !Database.Missions[m.id].hidden) { S.tracked = m.id; return; } S.tracked = ""; }
         public static MissionProgress Current { get { var m = string.IsNullOrEmpty(S.tracked) ? null : S.Mission(S.tracked); return m != null && !m.done && !m.failed ? m : null; } }
+        /// <summary>True when a chest holds something a mission is waiting for and nobody has it: older saves could lose it on the ground.</summary>
+        public static bool Lost(string spec)
+        {
+            foreach (var e in spec.Split(',')) { string item = e.Trim().Split(':')[0]; if (item == "" || S.Count(item) > 0) continue; foreach (var m in S.missions) { if (m.done || m.failed || !Database.Missions.TryGetValue(m.id, out var d) || m.stage >= d.objectives.Count) continue; var o = d.objectives[m.stage]; if (o.kind != ObjectiveKind.Collect || Database.Weapons.ContainsKey(item)) continue; foreach (var t in o.target.Split(',')) if (Match(t, item) && Known(o) < o.count) return true; } } return false;
+        }
         public static Objective CurrentObjective { get { var m = Current; if (m == null) return null; var d = Database.Missions[m.id]; return m.stage < d.objectives.Count ? d.objectives[m.stage] : null; } }
         static bool Match(string target, string id) { foreach (var t in target.Split(',')) if (t == id || (t.EndsWith("*") && id.StartsWith(t.Substring(0, t.Length - 1)))) return true; return false; }
         static void BeginStage(MissionData d, MissionProgress p) { if (p.stage >= d.objectives.Count) { Complete(d, p); return; } var o = d.objectives[p.stage]; ScriptRunner.Run(o.onBegin); Recount(d, p); }
