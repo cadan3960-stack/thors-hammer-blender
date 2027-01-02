@@ -1,6 +1,6 @@
 // Page side of the browser build: loads pictures and sounds, draws the frames the game describes, and passes input in.
 const $ = id => document.getElementById(id), canvas = $('game'), bar = $('fill'), note = $('note'), startBtn = $('start');
-const W = 1280, H = 720, KEY = 'dmd:';
+const KEY = 'dmd:', body = document.body; let W = 1280, H = 720;
 const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: location.hash === '#test' });
 const fail = m => { note.textContent = m; note.classList.add('bad'); $('cover').hidden = false; startBtn.hidden = true; $('bar').hidden = true; };
 window.addEventListener('unhandledrejection', e => fail('The game could not start: ' + (e.reason?.message || e.reason)));
@@ -9,14 +9,18 @@ window.addEventListener('unhandledrejection', e => fail('The game could not star
 const VS = `#version 300 es
 in vec2 p; in vec2 uv; in vec4 c; out vec2 t; out vec4 k; void main(){ gl_Position=vec4(p,0.,1.); t=uv; k=c; }`;
 const FS = body => `#version 300 es
-precision highp float; uniform sampler2D tex,lit,glo; uniform vec4 g; uniform float time; in vec2 t; in vec4 k; out vec4 o; void main(){ ${body} }`;
+precision highp float; uniform sampler2D tex,lit,glo; uniform vec4 g,V,T,lo,hi; uniform float time; in vec2 t; in vec4 k; out vec4 o; void main(){ ${body} }`;
 const bodies = ['o=texture(tex,t)*k;', 'o=texture(tex,t)*k;', 'o=vec4(k.rgb,texture(tex,t).a*k.a);',
-  'vec2 u=t; if(g.w>0.) u.x+=sin(floor(u.y*720.)*.175+time*4.)*g.w*clamp(.55-abs(u.y-.35),0.,1.)/640.; vec3 c=texture(tex,u).rgb*texture(lit,u).rgb*2.+texture(glo,u).rgb; float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,g.y); vec2 d=t-.5; c*=1.-g.x*smoothstep(.18,.62,dot(d,d)*1.7); o=vec4(c*g.z,1.);'];
+  `vec2 u=V.zw+t*V.xy; if(g.w>0.) u.x+=sin(floor(u.y*T.y)*.175+time*4.)*g.w*clamp(.55-abs(t.y-.35),0.,1.)/T.x;
+   vec2 p=u*T.xy,r=fract(p)-.5; float q=.5-.5/T.z; vec2 s=(floor(p)+.5+(r-clamp(r,-q,q))*T.z)/T.xy; vec3 L=texture(lit,u).rgb*2.;
+   vec3 c=textureLod(tex,s,0.).rgb*L+textureLod(glo,s,0.).rgb, b=vec3(0.); b=(textureLod(tex,u,2.5).rgb+textureLod(tex,u,4.5).rgb)*L+textureLod(glo,u,2.5).rgb+textureLod(glo,u,4.5).rgb; c+=max(b*.5-.46,0.)*T.w;
+   float l=dot(c,vec3(.3,.59,.11)); c=mix(c,c*hi.rgb,clamp(l*1.4,0.,1.))+lo.rgb*lo.a*(1.-smoothstep(0.,.5,l)); c=mix(vec3(l),c,g.y);
+   vec2 d=t-.5; c*=1.-g.x*smoothstep(.16,.62,dot(d,d)*1.7); o=vec4(c*g.z,1.);`];
 let progs, vbuf, cap = 0; const tex = new Map(), images = new Map();
 function initGl() {
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
   const vs = sh(gl.VERTEX_SHADER, VS);
-  progs = bodies.map(b => { const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS(b))); ['p', 'uv', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); gl.useProgram(p); ['tex', 'lit', 'glo'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); p.g = gl.getUniformLocation(p, 'g'); p.time = gl.getUniformLocation(p, 'time'); return p; });
+  progs = bodies.map(b => { const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS(b))); ['p', 'uv', 'c'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); gl.useProgram(p); ['tex', 'lit', 'glo'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); for (const n of ['g', 'V', 'T', 'lo', 'hi']) p[n] = gl.getUniformLocation(p, n); p.time = gl.getUniformLocation(p, 'time'); return p; });
   vbuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vbuf);
   [[2, gl.FLOAT, false, 0], [2, gl.FLOAT, false, 8], [4, gl.UNSIGNED_BYTE, true, 16]].forEach(([n, t, norm, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, norm, 20, off); });
   gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
@@ -24,10 +28,12 @@ function initGl() {
 function texture(id, path, w, h, repeat) {
   const t = gl.createTexture(), r = { t, w, h, fb: null, ready: false }; tex.set(id, r); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t);
   const wrap = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-  if (!path) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); r.fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, r.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); r.ready = true; return; }
+  if (!path) { gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(w, h))), gl.RGBA8, w, h); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); r.target = true; r.fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, r.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); r.ready = true; return; }
   const im = images.get(path); if (!im) { console.warn('picture missing', path); return; }
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); im.close?.(); images.delete(path); r.ready = true;
 }
+function free(id) { const r = tex.get(id); if (!r) return; tex.delete(id); gl.deleteFramebuffer(r.fb); gl.deleteTexture(r.t); }
+const mips = t => { gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D); };
 let drawn = { verts: 0, calls: 0 };
 function draw(vv, cc, gg) {
   const verts = vv.slice(), cmd = cc.slice(), g = gg.slice(); let first = 0, calls = 0;
@@ -36,9 +42,9 @@ function draw(vv, cc, gg) {
   for (let i = 0; i < cmd.length; i += 4) {
     const [op, a, b, n] = [cmd[i], cmd[i + 1], cmd[i + 2], cmd[i + 3]];
     if (op === 0) { const r = a ? tex.get(a) : null; gl.bindFramebuffer(gl.FRAMEBUFFER, r ? r.fb : null); gl.viewport(0, 0, r ? r.w : W, r ? r.h : H); gl.clearColor((b & 255) / 255, (b >> 8 & 255) / 255, (b >> 16 & 255) / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
-    else if (op === 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.get(a).t); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tex.get(b).t); }
+    else if (op === 2) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex.get(a).t); gl.activeTexture(gl.TEXTURE2); mips(tex.get(b).t); }
     else {
-      const t = tex.get(b); if (t?.ready) { const p = progs[a]; gl.useProgram(p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.t); if (a === 3) { gl.disable(gl.BLEND); gl.uniform4f(p.g, g[0], g[1], g[2], g[3]); gl.uniform1f(p.time, g[4]); } else { gl.enable(gl.BLEND); if (a === 1) gl.blendFunc(gl.SRC_ALPHA, gl.ONE); else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } gl.drawArrays(gl.TRIANGLES, first, n); calls++; }
+      const t = tex.get(b); if (t?.ready) { const p = progs[a]; gl.useProgram(p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.t); if (a === 3) { mips(t.t); gl.disable(gl.BLEND); [['g', 0], ['V', 5], ['T', 9], ['lo', 13], ['hi', 17]].forEach(([n, k]) => gl.uniform4f(p[n], g[k], g[k + 1], g[k + 2], g[k + 3])); gl.uniform1f(p.time, g[4]); } else { gl.enable(gl.BLEND); if (a === 1) gl.blendFunc(gl.SRC_ALPHA, gl.ONE); else gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } gl.drawArrays(gl.TRIANGLES, first, n); calls++; }
       first += n;
     }
   }
@@ -71,19 +77,20 @@ async function load() {
   initGl(); const list = await (await grab('assets.json')).json(), wasmShare = 9e6; want = list.reduce((s, a) => s + a.n, 0) + wasmShare;
   const jobs = list.slice(), worker = async () => { for (let a; a = jobs.shift();) { const r = await grab(a.f); if (a.k === 'img') images.set(a.p, await createImageBitmap(await r.blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); else raw.set(a.p, await r.arrayBuffer()); step(a.n); } };
   const code = (async () => {
-    const { dotnet } = await import('./engine/dotnet.js'); const rt = await dotnet.withConfig({ disableIntegrityCheck: true }).create(); rt.setModuleImports('dmd', { log: (l, m) => l === 'error' ? console.error(m) : console.log(m), play, stop, volume, store, texture, draw }); const cfg = rt.getConfig(); await rt.runMain(cfg.mainAssemblyName, []); step(wasmShare); return (await rt.getAssemblyExports(cfg.mainAssemblyName)).Program;
+    const { dotnet } = await import('./engine/dotnet.js'); const rt = await dotnet.withConfig({ disableIntegrityCheck: true }).create(); rt.setModuleImports('dmd', { log: (l, m) => l === 'error' ? console.error(m) : console.log(m), play, stop, volume, store, texture, free, draw }); const cfg = rt.getConfig(); await rt.runMain(cfg.mainAssemblyName, []); step(wasmShare); return (await rt.getAssemblyExports(cfg.mainAssemblyName)).Program;
   })();
   const [g] = await Promise.all([code, ...Array.from({ length: 6 }, worker)]);
   try { for (const k of Object.keys(localStorage)) if (k.startsWith(KEY)) g.Restore(k.slice(KEY.length), localStorage.getItem(k)); } catch { }
-  g.Boot(); G = g; window.dmd = { g, stats: () => ({ ...drawn, ms, fps }), step: (n, dt = 1 / 60) => { manual = true; for (let i = 0; i < n - 1; i++) g.Skip(dt); if (n > 0) g.Tick(dt); } };
+  fit(); g.Size(W, H); g.Boot(); G = g; window.dmd = { g, stats: () => ({ ...drawn, ms, fps }), step: (n, dt = 1 / 60) => { manual = true; for (let i = 0; i < n - 1; i++) g.Skip(dt); if (n > 0) g.Tick(dt); } };
   $('bar').hidden = true; note.textContent = 'Best with headphones. Progress saves in this browser.'; startBtn.hidden = false; startBtn.focus({ preventScroll: true }); requestAnimationFrame(loop);
 }
 
 // ---- frame loop ----
-let G = null, last = 0, playing = false, manual = false, ms = 0, fps = 0, state = -1;
+let G = null, last = 0, playing = false, manual = false, ms = 0, fps = 0, state = -1, near = '', slow = 0, low = false; const useBtn = document.querySelector('[data-a=Interact]');
 function loop(t) {
-  requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (manual || document.hidden) return; if (!playing) { if (G && dt > 0) G.Tick(Math.min(dt, 1 / 60)); return; }
-  pads(); const a = performance.now(); G.Tick(dt); ms += (performance.now() - a - ms) * .05; fps += (1 / Math.max(dt, .001) - fps) * .05; const s = G.State(); if (s !== state) { state = s; document.body.dataset.s = s; }
+  requestAnimationFrame(loop); const raw = t - last; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (manual || document.hidden) return; if (!playing) { if (G && dt > 0) G.Tick(Math.min(dt, 1 / 60)); return; }
+  pads(); const a = performance.now(); G.Tick(dt); ms += (performance.now() - a - ms) * .05; fps += (1 / Math.max(dt, .001) - fps) * .05; const s = G.State(); if (s !== state) { state = s; body.dataset.s = s; } if (body.classList.contains('touch')) { const n = G.Near(); if (n !== near) { near = n; useBtn.textContent = n ? n.split(' ')[0] : 'Use'; useBtn.classList.toggle('ready', !!n); } }
+  if (raw < 200) { slow = raw > 27 ? slow + 1 : Math.max(0, slow - 2); if (slow > 90 && !low) { low = true; fit(); } } // a device that can not keep up gets a smaller canvas
 }
 
 // ---- keyboard and mouse ----
@@ -91,7 +98,17 @@ const codes = { Space: 32, Enter: 13, NumpadEnter: 13, Escape: 27, Backspace: 8,
 const code = e => codes[e.code] ?? (/^Key[A-Z]$/.test(e.code) ? e.code.charCodeAt(3) + 32 : /^Digit\d$/.test(e.code) ? +e.code[5] + 48 : 0);
 addEventListener('keydown', e => { if (!playing) return; const k = code(e); if (!k) return; if (!e.metaKey) e.preventDefault(); if (e.repeat) return; audioOn(); G.Key(k, true); });
 addEventListener('keyup', e => { const k = code(e); if (k && playing) G.Key(k, false); });
-const at = e => { const r = canvas.getBoundingClientRect(); G.Mouse((e.clientX - r.left) / r.width * W, (1 - (e.clientY - r.top) / r.height) * H); };
+// The stage fills the window. On a phone held upright it is turned a quarter, so the game still gets the long side; positions are turned back here.
+const stage = $('stage'), frame = $('frame'); let turned = false;
+const spot = (x, y) => turned ? [y, innerWidth - x] : [x - stage.getBoundingClientRect().left, y - stage.getBoundingClientRect().top], local = e => spot(e.clientX, e.clientY);
+const middle = el => { const r = el.getBoundingClientRect(); return spot(r.left + r.width / 2, r.top + r.height / 2); };
+function fit() {
+  const phone = body.classList.contains('touch'); turned = phone && innerHeight > innerWidth; body.classList.toggle('turned', turned); const w = turned ? innerHeight : stage.clientWidth, h = turned ? innerWidth : stage.clientHeight; if (!w || !h) return;
+  const a = Math.min(860 / 360, Math.max(16 / 9, w / h)), ch = Math.min(h, w / a), cw = ch * a; frame.style.width = cw + 'px'; frame.style.height = ch + 'px';
+  H = low || ch * devicePixelRatio <= 760 ? 720 : phone ? 1080 : 1440; W = Math.round(H * a / (H / 180)) * (H / 180); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } G?.Size(W, H);
+}
+addEventListener('resize', fit); document.addEventListener('fullscreenchange', () => { if (!body.classList.contains('touch')) body.classList.toggle('wide', !!document.fullscreenElement); fit(); }); new ResizeObserver(fit).observe(stage);
+const at = e => { const [x, y] = local(e), cw = parseFloat(frame.style.width), ch = parseFloat(frame.style.height), sw = turned ? innerHeight : stage.clientWidth, sh = turned ? innerWidth : stage.clientHeight; G.Mouse((x - (sw - cw) / 2) / cw * W, (1 - (y - (sh - ch) / 2) / ch) * H); };
 addEventListener('pointermove', e => { if (playing && e.pointerType !== 'touch') at(e); });
 canvas.addEventListener('pointerdown', e => { if (!playing) return; audioOn(); at(e); if (e.pointerType === 'touch') { if (state > 0) { G.Key(323, true); } return; } e.preventDefault(); canvas.focus({ preventScroll: true }); if (e.button < 3) G.Key(323 + [0, 2, 1][e.button], true); });
 addEventListener('pointerup', e => { if (!playing) return; if (e.pointerType === 'touch') { if (e.target === canvas) G.Key(323, false); } else if (e.button < 3) G.Key(323 + [0, 2, 1][e.button], false); });
@@ -101,26 +118,27 @@ addEventListener('blur', () => playing && G.Blur());
 document.addEventListener('visibilitychange', () => { if (!ac) return; document.hidden ? ac.suspend() : ac.resume(); if (G) G.Blur(); });
 
 // ---- controllers ----
-const padMap = [330, 331, 332, 333, 334, 335, 0, 0, 336, 337, 338, 339], padWas = []; let padLive = false; const touch = { x: 0, y: 0, rx: 0, ry: 0 };
+const padMap = [330, 331, 332, 333, 334, 335, 0, 0, 336, 337, 338, 339], padWas = []; let padLive = false; const touch = { x: 0, y: 0 };
 function pads() {
   let p = null; try { p = [...navigator.getGamepads()].find(q => q && q.connected && q.mapping === 'standard'); } catch { }
   if (p) { padLive = true; padMap.forEach((k, i) => { const d = !!p.buttons[i]?.pressed; if (k && d !== !!padWas[i]) { padWas[i] = d; G.Key(k, d); } }); const b = i => +!!p.buttons[i]?.pressed, ax = p.axes; G.Axis('PadX', ax[0]); G.Axis('PadY', -ax[1]); G.Axis('PadRX', ax[2]); G.Axis('PadRY', -ax[3]); G.Axis('PadDX', b(15) - b(14)); G.Axis('PadDY', b(12) - b(13)); G.Axis('PadLT', p.buttons[6]?.value || 0); G.Axis('PadRT', p.buttons[7]?.value || 0); }
-  else if (padLive || document.body.classList.contains('touch')) { G.Axis('PadX', touch.x); G.Axis('PadY', touch.y); G.Axis('PadRX', touch.rx); G.Axis('PadRY', touch.ry); }
+  else if (padLive || body.classList.contains('touch')) { G.Axis('PadX', touch.x); G.Axis('PadY', touch.y); }
 }
 
 // ---- touch controls ----
-const acts = { Jump: 4, Dodge: 6, Fire: 7, Aim: 8, Reload: 9, Interact: 10, NextWeapon: 11, Throw: 13, Use: 14, Draw: 15, Horse: 16, Inventory: 17, Pause: 20 };
-function stick(el, set) { let id = null, ox, oy; const knob = el.firstElementChild, move = e => { let x = (e.clientX - ox) / 44, y = (e.clientY - oy) / 44; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } knob.style.transform = `translate(${x * 30}px,${y * 30}px)`; set(x, -y); };
-  el.addEventListener('pointerdown', e => { e.preventDefault(); audioOn(); id = e.pointerId; el.setPointerCapture(id); const r = el.getBoundingClientRect(); ox = r.left + r.width / 2; oy = r.top + r.height / 2; el.classList.add('on'); move(e); });
-  el.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); const end = e => { if (e.pointerId !== id) return; id = null; knob.style.transform = ''; el.classList.remove('on'); set(0, 0, true); }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); }
-stick($('move'), (x, y) => { touch.x = x; touch.y = y; });
-// The gun: hold to fire ahead, drag to aim.
-stick($('gun'), (x, y, up) => { const far = Math.hypot(x, y) > .35; touch.rx = far ? x : 0; touch.ry = far ? y : 0; if (playing) G.Act(acts.Fire, !up); });
+const acts = { Jump: 4, Dodge: 6, Fire: 7, Reload: 9, Interact: 10, NextWeapon: 11, Throw: 13, Use: 14, Horse: 16, Inventory: 17, Map: 18, Pause: 20 };
+{ // walking: put a thumb anywhere on the left side and push
+  const zone = $('zone'), ring = $('move'), knob = ring.firstElementChild; let id = null, ox, oy; const R = 46;
+  const move = e => { const [lx, ly] = local(e); let x = (lx - ox) / R, y = (ly - oy) / R; const l = Math.hypot(x, y); if (l > 1) { if (l > 1.5) { ox = lx - x / l * R * 1.5; oy = ly - y / l * R * 1.5; ring.style.left = ox + 'px'; ring.style.top = oy + 'px'; } x /= l; y /= l; } knob.style.transform = `translate(${x * 34}px,${y * 34}px)`; touch.x = Math.abs(x) > .22 ? Math.sign(x) * Math.max(.5, Math.min(1, Math.abs(x) * 1.25)) : 0; touch.y = Math.abs(y) > .62 && Math.abs(y) > Math.abs(x) * 1.1 ? -y : 0; };
+  zone.addEventListener('pointerdown', e => { e.preventDefault(); if (id !== null) return; audioOn(); id = e.pointerId; zone.setPointerCapture(id); [ox, oy] = local(e); ring.style.left = ox + 'px'; ring.style.top = oy + 'px'; ring.classList.add('on'); move(e); });
+  zone.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); }); const end = e => { if (e.pointerId !== id) return; id = null; knob.style.transform = ''; ring.classList.remove('on'); ring.style.left = ring.style.top = ''; touch.x = touch.y = 0; }; zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
+}
 document.querySelectorAll('[data-a]').forEach(b => { const a = acts[b.dataset.a], set = d => e => { e.preventDefault(); if (!playing) return; audioOn(); b.classList.toggle('on', d); G.Act(a, d); }; b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); set(true)(e); }); b.addEventListener('pointerup', set(false)); b.addEventListener('pointercancel', set(false)); });
-addEventListener('pointerdown', e => { const t = e.pointerType === 'touch'; if (t) document.body.classList.add('touch'); G?.Touch(t); }, true); addEventListener('keydown', () => G?.Touch(false), true); if (matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
+addEventListener('pointerdown', e => { const t = e.pointerType === 'touch'; if (t && !body.classList.contains('touch')) { body.classList.add('touch'); fit(); } G?.Touch(t); }, true); addEventListener('keydown', () => G?.Touch(false), true); if (matchMedia('(pointer:coarse)').matches) body.classList.add('touch');
 
 // ---- start and full screen ----
-function start() { audioOn(); playing = true; document.body.classList.add('on'); G.Touch(document.body.classList.contains('touch')); $('cover').hidden = true; for (const v of voices.values()) if (!v.src) begin(v); canvas.focus({ preventScroll: true }); }
+async function fullScreen() { if (document.fullscreenElement || !document.documentElement.requestFullscreen) return; try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); await screen.orientation?.lock?.('landscape'); } catch { } }
+function start() { audioOn(); playing = true; body.classList.add('on'); const t = body.classList.contains('touch'); G.Touch(t); if (t) fullScreen(); $('cover').hidden = true; for (const v of voices.values()) if (!v.src) begin(v); canvas.focus({ preventScroll: true }); }
 startBtn.addEventListener('click', start);
-const stage = $('stage'), full = $('full'); full.addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else { await stage.requestFullscreen(); await screen.orientation?.lock?.('landscape'); } } catch { if (!document.fullscreenElement) document.body.classList.toggle('wide'); } canvas.focus({ preventScroll: true }); });
+$('full').addEventListener('click', async () => { if (document.fullscreenElement) await document.exitFullscreen(); else { await fullScreen(); if (!document.fullscreenElement) body.classList.toggle('wide'); } fit(); canvas.focus({ preventScroll: true }); });
 load();

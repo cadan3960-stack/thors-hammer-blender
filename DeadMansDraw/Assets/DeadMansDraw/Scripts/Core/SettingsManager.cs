@@ -6,7 +6,7 @@ namespace DeadMansDraw
     [Serializable]
     public class GameSettings
     {
-        public float master = .8f, music = .6f, sfx = .85f, shake = 1f, aimAssist = .6f, brightness = 1f;
+        public float master = .8f, music = .6f, sfx = .85f, shake = 1f, brightness = 1f;
         public bool fullscreen = true, subtitleNames = true, highContrast, largeText, slowDuels, gamepad = true, reduceFlash;
         public int width = 1280, height = 720, quality = 2;
         public int[] keys = new int[0];

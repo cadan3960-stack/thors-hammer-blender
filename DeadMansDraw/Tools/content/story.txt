@@ -6,7 +6,7 @@ Rook: And then they gave it back. Somebody has a sense of occasion.
 === diggers
 Rook: Evening, boys.
 Rook: I believe you have something of mine in that strongbox.
-!tip {Draw} to draw. Aim with the mouse or stick, {Fire} to shoot, {Reload} to reload. {Crouch} behind a crate for cover.
+!tip {Draw} to draw, {Fire} to shoot, {Reload} to reload. The gun points the way you face. {Crouch} behind a crate for cover. || Face him and your gun does the shooting. Keep moving, and roll out of the way.
 !fight q_diggers
 === odalys
 ? mo:dead_man:0 -> first

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: "barrel_heavy"
   displayName: "Heavy barrel"
-  description: "Damage +8%, recoil -10%, handling -8%."
+  description: "Damage +8%, follow-up shots +10%, handling -8%."
   slot: 1
   index: 2
   variant: 2

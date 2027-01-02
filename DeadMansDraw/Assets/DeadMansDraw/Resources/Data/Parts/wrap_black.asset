@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: "wrap_black"
   displayName: "Black leather"
-  description: "Recoil -8%, handling +4%."
+  description: "Follow-up shots +8%, handling +4%."
   slot: 4
   index: 2
   variant: 1

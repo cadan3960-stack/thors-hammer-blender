@@ -67,7 +67,7 @@ namespace DeadMansDraw
                 else { Clock(dt); world.Tick(dt); bosses.Tick(dt); ReputationManager.Tick(dt); BountyManager.Tick(); MissionManager.Tick(dt); waves.Tick(dt); range.Tick(dt); race.Tick(dt); horses.Tick(dt); if (mode == GameMode.Playing && !Busy) Keys(); if (mode == GameMode.Playing && !DialogueManager.I.Active) ScriptRunner.Flush(); }
                 if (mode == GameMode.Dead) { deadT += real; if (deadT > 2.2f && !UIManager.I.AnyOpen) UIManager.I.Open(new GameOverScreen(deathWhy)); }
             }
-            p = world.player; var look = Vector2.zero; if (p.combat.Aiming && PlayerHasControl) look = Vector2.ClampMagnitude((p.combat.aimPoint - p.Center) * .3f, 90); if (!Paused) CameraManager.I.Tick(real, p.body.pos, p.facing, p.body.vel.x, look, p.body.grounded);
+            p = world.player; var look = Vector2.zero; if (p.combat.Aiming && PlayerHasControl) look = new Vector2(p.facing * 40, 0); CameraManager.I.frame = p.mounted ? CameraManager.Wide : world.arena != null ? 1.3f : world.InCombat && world.threat > 1 ? 1.4f : CameraManager.Base; if (!Paused) CameraManager.I.Tick(real, p.body.pos, p.facing, p.body.vel.x, look, p.body.grounded);
             LightManager.I.Tick(simDt, state, world.level, world.weather.rain * .45f + world.weather.sand * .3f + world.weather.fog * .35f); world.backdrop.Tick(simDt, state, CameraManager.I.center, world.weather.cloud); Particles.I.Tick(simDt); MusicLogic(real); AudioManager.I.Duck(DialogueManager.I.Active || Paused ? .6f : 1); AudioManager.I.Tick(real); Cursor.visible = false; UIManager.I.Draw(real);
         }
         void Clockless(float dt) { world.Ambient(dt); world.weather.Tick(dt, state, world.level); foreach (var a in world.actors) if (a is NPCController) a.Tick(dt); }

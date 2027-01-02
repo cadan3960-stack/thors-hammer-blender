@@ -40,7 +40,7 @@ namespace DeadMansDraw
             if (jumpHeld && !GameInput.Held(DeadMansDraw.Act.Jump)) { jumpHeld = false; if (body.vel.y > 120) body.vel.y *= .5f; } if (body.vel.y <= 0) jumpHeld = false; airTop = body.grounded ? body.pos.y : Mathf.Max(airTop, body.pos.y);
             Physics(dt); if (body.fell) { float fall = airTop - body.pos.y; if (fall > 10) { AudioManager.I.Play("land", Mathf.Clamp01(fall / 160) * .7f + .2f); Particles.I.Dust(body.pos, fall > 60 ? 5 : 2, 30); landT = fall > 60 ? .16f : .07f; } if (fall > 330) TakeHit(new Hit { damage = (fall - 330) * .18f, dir = Vector2.up, point = body.pos + Vector2.up * 10, kind = "fall" }); airTop = body.pos.y; }
             if (body.grounded && !W.InCombat) { safeT += dt; if (safeT > .5f && W.col.GroundY(body.pos.x) > -150) { safeT = 0; lastSafe = body.pos; } } if (body.pos.y < -230) { TakeHit(new Hit { damage = 18, dir = Vector2.up, point = body.pos, kind = "fall" }); body.pos = lastSafe; body.vel = Vector2.zero; CameraManager.I.Flash(Color.black, 1); }
-            regenT += dt; if (!W.InCombat && regenT > 1 && hp < maxHp * .35f) { regenT = 0; hp = Mathf.Min(maxHp * .35f, hp + 2); }
+            regenT += dt; if (!W.InCombat && regenT > 1 && hp < maxHp * Difficulty.RestTo) { regenT = 0; hp = Mathf.Min(maxHp * Difficulty.RestTo, hp + Difficulty.RestRate); }
             combat.Tick(dt, false); if (facing != prevFace) prevFace = facing; Animate(); Sync(); puppet.Tick(dt);
         }
         bool OnCover() { foreach (var b in W.col.boxes) if (b.cover && Mathf.Abs(body.pos.y - b.r.yMax) < 2 && body.pos.x > b.r.xMin - 8 && body.pos.x < b.r.xMax + 8) return true; return false; }
@@ -58,7 +58,7 @@ namespace DeadMansDraw
         public override bool IsHostileTo(Actor a) { return a.team == Team.Outlaw || a.team == Team.Beast; }
         public override void TakeHit(Hit h)
         {
-            if (dead || GameManager.I.GodMode) return; if (invuln > 0) { OnNearMiss(); return; } if (h.head) { h.damage /= 1.25f; } float armour = State.outfit == "coat_lined" ? .85f : 1; h.damage *= armour; if (mounted && W.horse != null && Rng.Chance(.3f)) W.horse.Dismount(); base.TakeHit(h); invuln = Mathf.Max(invuln, .28f); combat.CancelReload(); CameraManager.I.AddShake(.35f + h.damage / 90); CameraManager.I.Flash(new Color(.7f, .05f, .05f), .35f); AudioManager.I.Play("hurt", .7f); State.hp = hp;
+            if (dead || GameManager.I.GodMode) return; if (invuln > 0) { OnNearMiss(); return; } if (h.head) { h.damage /= 1.25f; } float armour = State.outfit == "coat_lined" ? .85f : 1; h.damage *= armour * Difficulty.Taken; if (mounted && W.horse != null && Rng.Chance(.3f)) W.horse.Dismount(); base.TakeHit(h); invuln = Mathf.Max(invuln, .28f); combat.CancelReload(); CameraManager.I.AddShake(.35f + h.damage / 90); CameraManager.I.Flash(new Color(.7f, .05f, .05f), .35f); AudioManager.I.Play("hurt", .7f); State.hp = hp;
         }
         public override void Die(Hit h) { base.Die(h); if (mounted && W.horse != null) W.horse.Dismount(); combat.drawn = false; puppet.armed = false; climbing = rolling = false; AudioManager.I.Play("die", .8f); State.deaths++; GameManager.I.OnPlayerDeath(h); }
         public void Heal(float n) { hp = Mathf.Min(maxHp, hp + n); State.hp = hp; for (int i = 0; i < 8; i++) Particles.I.Dot(Center + new Vector2(Rng.Range(-10, 10), Rng.Range(-16, 10)), new Vector2(0, Rng.Range(20, 50)), .7f, 1.6f, new Color(.6f, 1, .6f), -20, true, false); }

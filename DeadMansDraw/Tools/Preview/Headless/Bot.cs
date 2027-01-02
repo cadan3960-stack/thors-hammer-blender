@@ -6,7 +6,7 @@ using System; using System.Collections.Generic; using System.Linq; using System.
 /// </summary>
 class Bot
 {
-    readonly System.Random R; readonly bool mainOnly; readonly HashSet<Act> hold = new(), last = new(); long frame; readonly List<string> log = new(), assists = new(); readonly Dictionary<string, int> used = new(); readonly HashSet<string> want = new();
+    readonly System.Random R; readonly bool mainOnly; readonly bool touch = Environment.GetCommandLineArgs().Contains("-touch"); readonly HashSet<Act> hold = new(), last = new(); long frame; readonly List<string> log = new(), assists = new(); readonly Dictionary<string, int> used = new(); readonly HashSet<string> want = new();
     GameManager G => GameManager.I; GameState S => G.state; WorldManager W => WorldManager.I; PlayerController P => W.player; float T => frame * Program.Dt;
     public Bot(int seed, bool main) { R = new System.Random(seed); mainOnly = main; }
     void Say(string s) { string l = $"{(int)T / 60,3}:{(int)T % 60:00} {W.level?.id,-17} hp{(int)P.hp,3} ${S.money,-4} {s}"; log.Add(l); Console.WriteLine(l); }
@@ -27,7 +27,7 @@ class Bot
             if (stuckT > (mainOnly ? 240 : 600)) { Say("STUCK on " + stage + " at x=" + (int)P.body.pos.x + " y=" + (int)P.body.pos.y + " goal=" + goalNote + " dlg=" + DialogueManager.I.Active + " busy=" + G.Busy + " top=" + (UIManager.I.Top?.GetType().Name ?? "-") + " duel=" + G.duel.phase + " screenT=" + screenT + " combat=" + W.InCombat + " near=" + (W.Nearest()?.label ?? "-") + " P[gr=" + P.body.grounded + " climb=" + P.climbing + " roll=" + P.rolling + " ledge=" + (P.body.ledge != null) + " v=" + P.body.vel + " mounted=" + P.mounted + " ctl=" + G.PlayerHasControl + " stuckN=" + stuckN + "] path=" + (path == null ? "null" : pi + "/" + path.Count + (pi < path.Count ? " " + path[pi].k + path[pi].from + path[pi].to : "")) + " actors=" + string.Join(",", W.actors.Where(a => a != P).Select(a => a.displayName + "@" + (int)a.body.pos.x + (a.dead ? "x" : "") + (a is EnemyActor e ? e.mind.ToString()[..3] : "")))); break; }
             if (S.Has("ledger_burned") && G.mode == GameMode.Playing && doneSeen.Contains("balance")) { ended = true; if (mainOnly) break; }
             if (S.wanted > wantedWas) Say("WANTED " + S.wanted + " flags: bounty $" + S.bountyOnHead + " foe=" + (foe?.displayName ?? "-") + " combat=" + W.InCombat + " wounded near=" + string.Join(",", W.actors.Where(a => a is NPCController && F(a, "wounded") is true).Select(a => a.displayName))); wantedWas = S.wanted;
-            hold.Clear(); GameInput.UsingInjectedAim = false; Think(ref sideNow); Apply(); G.Step(Program.Dt); Host.Frame(Program.Dt); frame++;
+            hold.Clear(); GameInput.UsingTouch = touch; Think(ref sideNow); Apply(); G.Step(Program.Dt); Host.Frame(Program.Dt); frame++;
             if (ended && sideNow == "finished") break; if (UnityEngine.Debug.Errors > 0 && errSeen != UnityEngine.Debug.Errors) { errSeen = UnityEngine.Debug.Errors; Say("ERROR " + UnityEngine.Debug.ErrorLog.Last()); }
         }
         var done = S.missions.Where(m => m.done).Select(m => m.id).ToList(); var miss = Database.Missions.Keys.Except(done).ToList();
@@ -146,7 +146,7 @@ class Bot
     }
 
     // ------------------------------------------------------------ fighting
-    float noiseT, react, dodgeThink; Vector2 noise; Actor foe; bool pop;
+    float react, dodgeThink; Actor foe;
     bool See(Actor a) { var m = P.puppet.Shoulder; return W.col.Clear(m, a.Center) && (a.Center - m).magnitude < 460; }
     bool Fight()
     {
@@ -163,9 +163,10 @@ class Bot
         if (foe is Widow) { if (bs == "stance") shoot = false; if (bs == "vanish" && (float)F(foe, "st") < 1.1f) shoot = false; if (bs == "snipe" && (float)F(foe, "st") is > .93f and < 1.0f && R.Next(3) > 0) Tap(Act.Dodge); }
         float keep = Database.Weapons[P.combat.Gun_.id].kind == WeaponKind.Shotgun ? 110 : 190; if (!see) { var q = new Nav(W.col, P.body.pos, v => Mathf.Abs(v.x - foe.body.pos.x) < 60 && Mathf.Abs(v.y - foe.body.pos.y) < 90); if (frame % 6 == 0 || path == null) { } Go(foe.body.pos, 50, "close in", 90); if (ad < 60 && !see) Hold(dx > 0 ? Act.Left : Act.Right); return true; }
         if (P.combat.Gun_.loaded == 0 && !P.combat.Reloading) { if (P.combat.Reserve > 0) { if (frame % 10 == 0) Tap(Act.Reload); } else if (S.weapons.Any(w => S.Count(Database.Weapons[w.id].ammo) > 0 || w.loaded > 0)) { if (frame % 30 == 0) Tap(Act.NextWeapon); } else { assists.Add("ran dry, 12 cartridges given"); InventoryManager.Give("ammo_rev", 12); } }
-        if (shoot) Shoot(foe); if (!P.rolling) { bool rl = P.combat.Reloading; if (ad < (rl ? 200 : 70)) Hold(dx > 0 ? Act.Left : Act.Right); else if (ad > keep + 40 && !rl) Hold(dx > 0 ? Act.Right : Act.Left); else if (rl && P.body.grounded) Hold(Act.Crouch); } return true;
+        if (shoot) Shoot(foe); if (!P.rolling) { bool rl = P.combat.Reloading; if (ad < (rl ? 200 : 70)) { if (!rl && P.facing == (dx > 0 ? 1 : -1)) Hold(Act.Aim); Hold(dx > 0 ? Act.Left : Act.Right); } else if (ad > keep + 40 && !rl) Hold(dx > 0 ? Act.Right : Act.Left); else if (rl && P.body.grounded) Hold(Act.Crouch); } return true;
     }
-    void Shoot(Actor a) { if (T > noiseT) { noiseT = T + .3f; float d = (a.Center - P.Center).magnitude; float u() => (float)(R.NextDouble() + R.NextDouble() + R.NextDouble() - 1.5) / 1.5f; noise = new Vector2(u() * 6, u() * (5 + d * .07f)); } GameInput.UsingInjectedAim = true; GameInput.InjectedAim = a.Center + noise + a.body.vel * .05f; if ((a.Center - P.Center).magnitude > 120 && !(a is BossActor)) Hold(Act.Aim); if (!P.combat.drawn) { if (frame % 10 == 0) Tap(Act.Draw); return; } if (P.combat.cool <= 0 && frame % 14 == 0) Tap(Act.Fire); }
+    /// <summary>Turn to face him, then press fire once the game marks somebody ahead. There is nothing to aim.</summary>
+    void Shoot(Actor a) { int side = a.body.pos.x > P.body.pos.x ? 1 : -1; if (P.facing != side) { Hold(side > 0 ? Act.Right : Act.Left); return; } if (touch) return; /* fires by itself */ if (!P.combat.drawn) { if (frame % 10 == 0) Tap(Act.Fire); return; } if (P.combat.cool <= 0 && frame % 14 == 0 && (P.combat.Target != null || a is BossActor)) Tap(Act.Fire); }
     void Supplies() { }
 
     // ------------------------------------------------------------ everything that is not walking or shooting
@@ -178,7 +179,7 @@ class Bot
     }
     void Duel()
     {
-        var d = G.duel; if (d.phase != DuelPhase.Draw) { sawSignal = false; if (d.phase == DuelPhase.End && frame % 30 == 0) Tap(Act.Fire); return; } if (!sawSignal) { sawSignal = true; duelPressAt = .19f + (float)R.NextDouble() * .09f; aimErr = ((float)R.NextDouble() - .5f) * .16f; } if (!d.playerDrawn) { if (d.clock >= duelPressAt) Tap(Act.Fire); } else if (!d.playerFired && d.Sight01 >= .5f + aimErr) Tap(Act.Fire); else if (d.playerFired && frame % 12 == 0) Tap(Act.Fire);
+        var d = G.duel; if (d.phase != DuelPhase.Draw) { sawSignal = false; if (d.phase == DuelPhase.End && frame % 30 == 0) Tap(Act.Fire); return; } if (!sawSignal) { sawSignal = true; duelPressAt = touch ? .4f + (float)R.NextDouble() * .35f : .19f + (float)R.NextDouble() * .09f; aimErr = ((float)R.NextDouble() - .5f) * .16f; } if (!d.playerDrawn) { if (d.clock >= duelPressAt) Tap(Act.Fire); } else if (!d.playerFired && d.Sight01 >= .5f + aimErr) Tap(Act.Fire); else if (d.playerFired && frame % 12 == 0) Tap(Act.Fire);
     }
     float aimErr;
     /// <summary>How many labels away a wanted command is, following jumps and choices.</summary>

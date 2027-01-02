@@ -7,7 +7,7 @@ namespace DeadMansDraw
     /// </summary>
     public class Puppet : MonoBehaviour
     {
-        public string character; public bool armed; public float aimAngle, recoil, reloadT = -1; public int facing = 1; public Color tint = Color.white; public System.Action<string, int> OnFrame; public float alpha = 1, flash, spin, scale = 1;
+        public string character; public bool armed; public float aimAngle, reloadT = -1; public int facing = 1; public Color tint = Color.white; public System.Action<string, int> OnFrame; public float alpha = 1, flash, spin, scale = 1;
         SpriteRenderer body, armN, armF, wG, wM, wE, wD; string anim = ""; Sprite[] clip; float time, fps; bool loop; int frame; WeaponInstance gun; WeaponData gunData; bool twoHanded; public Vector2 offset;
         static Color Dark(Color c, float k) { return new Color(c.r * k, c.g * k, c.b * k, c.a); }
         SpriteRenderer R(string n, int order) { var g = new GameObject(n); g.transform.SetParent(transform, false); var r = g.AddComponent<SpriteRenderer>(); r.sharedMaterial = Art.SpriteMat; r.sortingOrder = order; return r; }
@@ -44,14 +44,14 @@ namespace DeadMansDraw
         {
             time += dt; if (clip == null) return; int n = clip.Length, f = (int)(time * fps); f = loop ? f % n : Mathf.Min(f, n - 1);
             if (f != frame) { frame = f; OnFrame?.Invoke(anim, f); }
-            recoil = Mathf.MoveTowards(recoil, 0, dt * 9); flash = Mathf.MoveTowards(flash, 0, dt * 7);
+            flash = Mathf.MoveTowards(flash, 0, dt * 7);
             var c = clip; bool arms = armed && gun != null && arm1 != null && arm2 != null && arm3 != null; if (arms) { var na = Art.Clip(character, anim + "_na"); if (na != null) c = na; else arms = false; }
             transform.localScale = new Vector3(facing * scale, scale, 1); transform.localPosition = new Vector3(Mathf.Round(offset.x * 2) * .5f, Mathf.Round(offset.y * 2) * .5f, 0); transform.localRotation = Quaternion.Euler(0, 0, spin);
             body.sprite = c[Mathf.Min(frame, c.Length - 1)]; var col = new Color(tint.r, tint.g, tint.b, tint.a * alpha); body.sharedMaterial = flash > .5f ? Art.FlashMat : Art.SpriteMat; body.color = flash > .5f ? Color.white : col;
             armN.enabled = arms; wG.enabled = wM.enabled = arms; armF.enabled = arms && twoHanded; wE.enabled = arms && wE.sprite != null; wD.enabled = arms && wD.sprite != null; if (!arms) return;
-            var j = Art.JointAt(character, anim, frame); float ang = aimAngle + recoil * 24, tilt = 0; if (reloadT >= 0) { ang = Mathf.Lerp(aimAngle, -28, Mathf.Min(1, reloadT * 6)); tilt = twoHanded ? 24 : 52; ang += Mathf.Sin(reloadT * 26) * 4; }
-            float a = ang * Mathf.Deg2Rad; var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a)); var hand = j.near + dir * ((twoHanded ? 13 : 19.5f) - recoil * 5);
-            Pose(armN, twoHanded ? arm2 : arm1, j.near - dir * (recoil * 5), ang); armN.color = col;
+            var j = Art.JointAt(character, anim, frame); float ang = aimAngle, tilt = 0; if (reloadT >= 0) { ang = Mathf.Lerp(aimAngle, -28, Mathf.Min(1, reloadT * 6)); tilt = twoHanded ? 24 : 52; ang += Mathf.Sin(reloadT * 26) * 4; }
+            float a = ang * Mathf.Deg2Rad; var dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a)); var hand = j.near + dir * (twoHanded ? 13 : 19.5f);
+            Pose(armN, twoHanded ? arm2 : arm1, j.near, ang); armN.color = col;
             float g = (ang + tilt) * Mathf.Deg2Rad; var gp = hand + new Vector2(3.3f * Mathf.Cos(g) - 2.3f * Mathf.Sin(g), 3.3f * Mathf.Sin(g) + 2.3f * Mathf.Cos(g)); var gr = Quaternion.Euler(0, 0, ang + tilt);
             foreach (var r in new[] { wG, wM, wE, wD }) { r.transform.localPosition = gp; r.transform.localRotation = gr; }
             wG.color = Mul(Tint(gun, PartSlot.Grip), col); wM.color = Mul(Tint(gun, PartSlot.Finish), col); if (wE.enabled) wE.color = Mul(Tint(gun, PartSlot.Engraving), col); if (wD.enabled) wD.color = Mul(Tint(gun, PartSlot.Stock), col);

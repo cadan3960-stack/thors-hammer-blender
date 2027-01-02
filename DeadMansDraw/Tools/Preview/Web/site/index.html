@@ -7,10 +7,10 @@
 :root{color-scheme:dark;--bg:#1b0f0d;--wood:#3a1f17;--ink:#f3dfbd;--dim:#c9a985;--red:#c8402a;--gold:#e8a33d}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Zilla Slab',Georgia,serif;overflow-x:clip}
-#stage{position:relative;background:#000;display:grid;place-items:center;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#frame{position:relative;width:min(100%,calc((100dvh - 64px)*16/9));aspect-ratio:16/9}
-#stage:fullscreen #frame,.wide #frame{width:min(100vw,calc(100dvh*16/9))}
-.wide #stage{position:fixed;inset:0;z-index:9}
+#stage{position:relative;background:#000;display:grid;place-items:center;width:100%;height:calc(100dvh - 64px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#frame{position:relative}
+.wide #stage,.touch #stage{position:fixed;inset:0;z-index:9;height:auto}
+.touch.turned #stage{inset:auto;top:0;left:100vw;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
 canvas{display:block;width:100%;height:100%;outline:0;cursor:none}
 #cover{position:absolute;inset:0;display:grid;align-content:end;justify-items:center;gap:10px;padding:0 16px 9%;background:linear-gradient(transparent 45%,#1b0f0dcc);text-align:center;z-index:3}
 #note{margin:0;text-shadow:0 1px 3px #000}#note.bad{background:#1b0f0d;padding:12px 16px;border:2px solid var(--red);max-width:60ch}
@@ -23,23 +23,26 @@ h1{font:400 24px/1.1 Rye,Georgia,serif;margin:0}
 main{max-width:1100px;margin:auto;padding:20px 16px 40px}h2{font:400 21px/1.2 Rye,Georgia,serif;margin:0 0 8px;color:var(--gold)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0}dt{font-weight:600}dd{margin:0;color:var(--dim)}p{max-width:68ch}
+#turn{display:none;margin:0;color:var(--dim)}.turned #turn{display:block}
 .pad{display:none}.touch.on .pad{display:block}.touch canvas{cursor:auto}
-.pad>*{position:absolute;z-index:2;touch-action:none}
-.st{width:112px;height:112px;border-radius:50%;border:2px solid #f3dfbd88;background:#0005;display:grid;place-items:center}.st i{width:48px;height:48px;border-radius:50%;background:#f3dfbd99;font:600 13px/48px 'Zilla Slab';text-align:center;color:#000}
-#move{left:12px;bottom:12px}#gun{right:12px;bottom:12px}#gun i{background:#c8402acc;color:#fff}
-.pad button{min-height:44px;min-width:52px;padding:2px 8px;font-size:14px;background:#0006;border:2px solid #f3dfbd77;border-radius:24px}.pad button.on{background:#e8a33daa}
-#menu{left:50%;top:6px;transform:translateX(-50%);display:flex;gap:8px}
-body:not([data-s="0"]):not([data-s="4"]) .pad .play{visibility:hidden}body[data-s="3"] .pad .play.duel{visibility:visible}
-@media (orientation:portrait){.touch #stage{padding-bottom:240px;place-items:start center}.touch #frame{position:static}.touch canvas{height:auto}.touch #stage:fullscreen{place-items:center}.pad [data-a=Heal],.pad [data-a=Use]{left:82px!important;bottom:132px!important}.pad [data-a=Horse]{left:142px!important;bottom:132px!important}#menu{top:auto;bottom:188px}}
-@media (max-height:420px){.st{width:96px;height:96px}}
+.pad>*,.pad button{position:absolute;touch-action:none}.pad{position:absolute;inset:0;z-index:2;pointer-events:none}.pad *{pointer-events:auto}
+#zone{left:0;bottom:0;width:42%;height:68%}
+#move{left:96px;top:calc(100% - 92px);width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:2px solid #f3dfbd66;background:radial-gradient(#0003,#0006);display:grid;place-items:center;pointer-events:none!important;opacity:.6}#move.on{opacity:1}#move i{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9c5,#c79a62);opacity:.85;pointer-events:none}
+.pad button{width:60px;height:60px;min-height:0;padding:0;border-radius:50%;font-size:14px;line-height:1;color:#fbe9c9;background:radial-gradient(circle at 35% 28%,#5a3522b3,#1b0f0db3);border:2px solid #e8a33d99;text-shadow:0 1px 2px #000;opacity:.88}.pad button.on{background:#e8a33dcc;color:#1b0f0d;text-shadow:none;transform:scale(.95)}
+#fire{right:20px;bottom:20px;width:112px!important;height:112px!important;font:400 22px Rye,Georgia,serif!important;background:radial-gradient(circle at 35% 28%,#e0553d,#8e2113)!important;border-color:#f3dfbdaa!important}#fire.on{background:#ff8a5c!important}
+#jump{right:144px;bottom:14px;width:80px;height:80px;font-size:17px}#roll{right:132px;bottom:104px;width:66px;height:66px}#use{right:40px;bottom:144px;width:72px;height:72px;font-size:15px;opacity:.45}#use.ready{opacity:1;border-color:#ffd27a;background:radial-gradient(circle at 35% 28%,#c98a2c,#6b3d12)}
+#gun{right:118px;bottom:182px;width:54px;height:54px}#heal{left:176px;bottom:14px;width:54px;height:54px}#throw{left:238px;bottom:14px;width:54px;height:54px}#horse{left:300px;bottom:14px;width:54px;height:54px}
+#menu{left:50%;top:6px;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}#menu button{position:static;width:auto;height:38px;padding:0 14px;border-radius:19px}
+body:not([data-s="0"]):not([data-s="4"]) .pad .play{visibility:hidden}body[data-s="3"] .pad .play.duel{visibility:visible}body[data-s="4"] .foot{visibility:hidden}
+body[data-s="1"] #menu{visibility:hidden}
 </style></head><body>
 <div id="stage"><div id="frame"><canvas id="game" width="1280" height="720" tabindex="0" aria-label="Dead Man's Draw, the game"></canvas>
-<div id="cover"><p id="note" role="status">Loading the game, about 32 MB</p><div id="bar"><div id="fill"></div></div><button id="start" hidden>Play</button></div></div>
-<div class="pad"><div id="move" class="st play"><i></i></div><div id="gun" class="st play duel"><i>Fire</i></div>
-<button class="play duel" data-a="Draw" style="right:132px;bottom:14px">Draw</button><button class="play" data-a="Jump" style="right:132px;bottom:70px">Jump</button><button class="play" data-a="Dodge" style="right:198px;bottom:14px">Roll</button><button class="play" data-a="Interact" style="right:198px;bottom:70px">Use</button><button class="play" data-a="Reload" style="right:14px;bottom:132px">Load</button><button class="play" data-a="NextWeapon" style="right:82px;bottom:132px">Gun</button><button class="play" data-a="Use" style="left:132px;bottom:14px">Heal</button><button class="play" data-a="Horse" style="left:132px;bottom:70px">Horse</button><button class="play" data-a="Throw" style="left:14px;bottom:132px">Throw</button>
-<div id="menu"><button class="play" data-a="Inventory">Bag</button><button data-a="Pause">Menu</button></div></div></div>
+<div id="cover"><p id="note" role="status">Loading the game, about 32 MB</p><div id="bar"><div id="fill"></div></div><p id="turn">Turn your phone sideways</p><button id="start" hidden>Play</button></div></div>
+<div class="pad"><div id="zone" class="play"></div><div id="move" class="play"><i></i></div>
+<button id="fire" class="play duel" data-a="Fire">Fire</button><button id="jump" class="play" data-a="Jump">Jump</button><button id="roll" class="play" data-a="Dodge">Roll</button><button id="use" class="play" data-a="Interact">Use</button><button id="gun" class="play foot" data-a="NextWeapon">Gun</button><button id="heal" class="play" data-a="Use">Heal</button><button id="throw" class="play foot" data-a="Throw">Throw</button><button id="horse" class="play" data-a="Horse">Horse</button>
+<div id="menu"><button class="play" data-a="Inventory">Bag</button><button class="play" data-a="Map">Map</button><button data-a="Pause">Menu</button></div></div></div>
 <header><h1>Dead Man's Draw</h1><button id="full">Full screen</button></header>
-<main><div class="cols"><section><h2>Keyboard and mouse</h2><dl><dt>A D</dt><dd>walk</dd><dt>Space</dt><dd>jump</dd><dt>S</dt><dd>crouch behind cover</dd><dt>Shift</dt><dd>dodge roll</dd><dt>C</dt><dd>run</dd><dt>Mouse</dt><dd>aim, left button fires, right button steadies</dd><dt>R</dt><dd>reload</dd><dt>E</dt><dd>talk, open, enter</dd></dl></section>
+<main><div class="cols"><section><h2>Keyboard and mouse</h2><dl><dt>A D</dt><dd>walk</dd><dt>Space</dt><dd>jump</dd><dt>S</dt><dd>crouch behind cover</dd><dt>Shift</dt><dd>dodge roll</dd><dt>C</dt><dd>run</dd><dt>Left mouse, K</dt><dd>fire straight ahead; shots find their own height</dd><dt>Right mouse, L</dt><dd>hold to keep facing one way</dd><dt>R</dt><dd>reload</dd><dt>E</dt><dd>talk, open, enter</dd></dl></section>
 <section><h2>More keys</h2><dl><dt>X</dt><dd>draw or holster</dd><dt>Q Z</dt><dd>change weapon</dd><dt>F</dt><dd>use the quick item</dd><dt>G</dt><dd>throw</dd><dt>H</dt><dd>whistle for your horse</dd><dt>I J M</dt><dd>bag, journal, map</dd><dt>P</dt><dd>pause and settings</dd></dl></section>
-<section><h2>About this build</h2><p>This is the same game code as the Unity project, running in your browser for a quick look. An Xbox-style controller works too. On a phone it is best held sideways: the left stick moves, and dragging the red button aims as it fires.</p></section></div></main>
+<section><h2>About this build</h2><p>This is the same game code as the Unity project, running in your browser for a quick look. An Xbox-style controller works too. On a phone the game fills the screen: push a thumb anywhere on the left to walk, and the gun points the way you face and shoots enemies by itself. Touch play is also gentler: you take less damage and one tap wins a draw. Keyboard and controller play is tougher.</p></section></div></main>
 <script type="module" src="main.js"></script></body></html>

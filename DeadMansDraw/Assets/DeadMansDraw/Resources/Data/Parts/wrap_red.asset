@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: "wrap_red"
   displayName: "Oxblood leather"
-  description: "Recoil -6%, reload +6%."
+  description: "Follow-up shots +6%, reload +6%."
   slot: 4
   index: 3
   variant: 1

@@ -3,15 +3,20 @@ using UnityEngine;
 namespace DeadMansDraw
 {
     public enum Al { L, C, R }
-    /// <summary>Immediate-mode pixel UI in a 640x360 top-left space: nine-slice panels, bitmap text, and one focus model for mouse, keyboard, pad and touch.</summary>
+    /// <summary>Immediate-mode pixel UI in a space 360 units tall with x = 320 in the middle of the screen: nine-slice panels, bitmap text, and one focus model for mouse, keyboard, pad and touch.</summary>
     public static class UI
     {
         public static readonly Color Cream = new Color(.95f, .87f, .70f), Gold = new Color(.97f, .74f, .33f), Red = new Color(.86f, .20f, .16f), Dim = new Color(.64f, .55f, .47f), Ink = new Color(.22f, .13f, .10f), Green = new Color(.56f, .78f, .42f), White = Color.white, Shade = new Color(.05f, .03f, .05f, 1);
+        /// <summary>Left and right edge and full width of the screen. They are 0, 640, 640 at 16:9 and reach further out on a wider screen.</summary>
+        public static float L { get { return 320 - CameraManager.W / 2f; } } public static float R { get { return 320 + CameraManager.W / 2f; } } public static float FW { get { return CameraManager.W; } }
+        static float gk = 1, gx, gy; /// <summary>Draws what follows against a screen edge: side -1 left, 1 right, 0 middle, enlarged by k from that edge.</summary>
+        public static void Dock(int side, float k = 1, float y = 0) { origin = new Vector2(side < 0 ? L : side > 0 ? R - 640 : 0, 0); gk = k; gx = side < 0 ? L : side > 0 ? R : 320; gy = y; } public static void Undock() { origin = Vector2.zero; gk = 1; }
+        static float X(float x) { return gk == 1 ? x : gx + (x - gx) * gk; } static float Y(float y) { return gk == 1 ? y : gy + (y - gy) * gk; }
         static QuadBatch b; static Sprite white; struct F { public Rect r; public int id; public bool on; } static readonly List<F> now = new List<F>(), prev = new List<F>(); public static int focus; static int next; public static bool Click, RawClick, inputOn = true; public static Vector2 Mouse; static bool mouseMoved; static int wantFocus = -1; public static float alpha = 1; public static Vector2 origin; static readonly Dictionary<string, Sprite[]> nine = new Dictionary<string, Sprite[]>(); public static int FocusCount { get { return prev.Count; } }
         public static void Init(Transform t) { root = t; extra.Clear(); wrapCache.Clear(); b = new QuadBatch("UI", Art.UiMat, CameraManager.LUi, 1000, t); white = Art.Get("white"); }
         public static void BeginFrame()
         {
-            b.Begin(); foreach (var e in extra.Values) e.Begin(); prev.Clear(); prev.AddRange(now); now.Clear(); next = 0; alpha = 1; origin = Vector2.zero; Mouse = CameraManager.I.ScreenToUi(GameInput.MouseScreen); mouseMoved = GameInput.MouseIdle == 0; RawClick = Click = Input.GetMouseButtonDown(0) && !GameInput.UsingInjectedAim; inputOn = true; if (wantFocus >= 0) { focus = wantFocus; wantFocus = -1; }
+            b.Begin(); foreach (var e in extra.Values) e.Begin(); prev.Clear(); prev.AddRange(now); now.Clear(); next = 0; alpha = 1; Undock(); Mouse = CameraManager.I.ScreenToUi(GameInput.MouseScreen); mouseMoved = GameInput.MouseIdle == 0; RawClick = Click = Input.GetMouseButtonDown(0) && !GameInput.UsingInjectedAim; inputOn = true; if (wantFocus >= 0) { focus = wantFocus; wantFocus = -1; }
             if (prev.Count > 0) { if (focus >= prev.Count) focus = prev.Count - 1; if (focus < 0) focus = 0; Nav(); if (mouseMoved || Click) for (int i = 0; i < prev.Count; i++) if (prev[i].r.Contains(Mouse)) { if (focus != i && mouseMoved) AudioManager.I.Play("ui_move", .25f); focus = i; } }
         }
         static void Nav()
@@ -23,15 +28,15 @@ namespace DeadMansDraw
         public static void EndFrame() { b.End(); foreach (var e in extra.Values) e.End(); }
         static Color A(Color c) { c.a *= alpha; return c; }
         // ------------------------------------------------ primitives
-        static void Q(float x, float y, float w, float h, Rect u, Color c, bool flip = false) { x += origin.x; y += origin.y; float x0 = x - 320, y1 = 180 - y, x1 = x0 + w, y0 = y1 - h; if (flip) b.Quad(x0, y0, x1, y1, u.xMax, u.yMin, u.xMin, u.yMax, A(c)); else b.Quad(x0, y0, x1, y1, u.xMin, u.yMin, u.xMax, u.yMax, A(c)); }
+        static void Q(float x, float y, float w, float h, Rect u, Color c, bool flip = false) { x = X(x + origin.x); y = Y(y + origin.y); w *= gk; h *= gk; float x0 = x - 320, y1 = 180 - y, x1 = x0 + w, y0 = y1 - h; if (flip) b.Quad(x0, y0, x1, y1, u.xMax, u.yMin, u.xMin, u.yMax, A(c)); else b.Quad(x0, y0, x1, y1, u.xMin, u.yMin, u.xMax, u.yMax, A(c)); }
         static float Snap(float v) { return Mathf.Round(v * 2) * .5f; }
         public static void Rect_(float x, float y, float w, float h, Color c) { var u = QuadBatch.UV(white); Q(x, y, w, h, new Rect(u.center, Vector2.zero), c); }
         public static void Sprite(string n, float x, float y, Color? c = null, float scale = 1, bool flip = false) { var s = Art.Get(n); var z = Art.Size(s) * scale; Q(Snap(x), Snap(y), z.x, z.y, QuadBatch.UV(s), c ?? White, flip); }
         public static void SpriteC(string n, float x, float y, Color? c = null, float scale = 1, bool flip = false) { var z = Art.Size(Art.Get(n)) * scale; Sprite(n, x - z.x / 2, y - z.y / 2, c, scale, flip); }
         /// <summary>Part of a sprite in units, from the top left, for strips that slide in.</summary>
         public static void Crop(string n, float x, float y, Rect part, Color? c = null, bool flip = false) { var s = Art.Get(n); Q(x, y, part.width, part.height, UVp(s.rect, s.texture, part.x * s.pixelsPerUnit, part.y * s.pixelsPerUnit, part.width * s.pixelsPerUnit, part.height * s.pixelsPerUnit), c ?? White, flip); }
-        public static void Rot(string n, float x, float y, float deg, float sx, float sy, Color? c = null) { var s = Art.Get(n); b.Sprite(s, new Vector2(x + origin.x - 320, 180 - y - origin.y), deg, sx, sy, A(c ?? White)); }
-        public static void Line(float x0, float y0, float x1, float y1, float w, Color c) { b.Line(new Vector2(x0 + origin.x - 320, 180 - y0 - origin.y), new Vector2(x1 + origin.x - 320, 180 - y1 - origin.y), w, white, A(c)); }
+        public static void Rot(string n, float x, float y, float deg, float sx, float sy, Color? c = null) { var s = Art.Get(n); b.Sprite(s, new Vector2(X(x + origin.x) - 320, 180 - Y(y + origin.y)), deg, sx * gk, sy * gk, A(c ?? White)); }
+        public static void Line(float x0, float y0, float x1, float y1, float w, Color c) { b.Line(new Vector2(X(x0 + origin.x) - 320, 180 - Y(y0 + origin.y)), new Vector2(X(x1 + origin.x) - 320, 180 - Y(y1 + origin.y)), w * gk, white, A(c)); }
         public static void Panel(string n, float x, float y, float w, float h, Color? col = null, float corner = 24, float scale = 1)
         {
             var s = Art.Get(n); var r = s.rect; var t = s.texture; float pp = s.pixelsPerUnit, k = corner * pp; float d = Mathf.Min(corner * scale, Mathf.Min(w, h) / 2); var c = col ?? White; x = Mathf.Round(x); y = Mathf.Round(y); float[] xs = { x, x + d, x + w - d, x + w }, ys = { y, y + d, y + h - d, y + h }; float[] us = { 0, k, r.width - k, r.width }, vs = { 0, k, r.height - k, r.height };

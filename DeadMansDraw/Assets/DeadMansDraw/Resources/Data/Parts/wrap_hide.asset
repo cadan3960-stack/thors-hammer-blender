@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: "wrap_hide"
   displayName: "Rawhide wrap"
-  description: "Recoil -8%."
+  description: "Follow-up shots +8%."
   slot: 4
   index: 1
   variant: 1

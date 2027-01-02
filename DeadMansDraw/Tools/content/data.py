@@ -22,12 +22,12 @@ PARTS=dict([
 P(GRIP,0,'grip_walnut','Walnut','Plain wood, honestly carved.',0,'9e5736'),
 P(GRIP,1,'grip_ebony','Ebony','Dark, dense, steady. Handling +6%.',45,'4a3a42',handling=.06),
 P(GRIP,2,'grip_bone','Bone','Carved from something that lost. Draw +7%.',70,'e8dcc0',draw=.07),
-P(GRIP,3,'grip_cherry','Cherrywood','Warm and light. Draw +4%, recoil -4%.',60,'a83c2c',draw=.04,recoil=-.04),
+P(GRIP,3,'grip_cherry','Cherrywood','Warm and light. Draw +4%, follow-up shots +4%.',60,'a83c2c',draw=.04,recoil=-.04),
 P(GRIP,4,'grip_pearl','Mother of pearl','Vanity, mostly. Draw +10%, handling +4%.',160,'d8e4ee',draw=.10,handling=.04),
-P(GRIP,5,'grip_jade','Jade inlay','Cold in the hand on the hottest day. Recoil -12%.',190,'5c9c78',recoil=-.12),
+P(GRIP,5,'grip_jade','Jade inlay','Cold in the hand on the hottest day. Follow-up shots +12%.',190,'5c9c78',recoil=-.12),
 P(BARREL,0,'barrel_plain','Factory barrel','As it left the works.',0),
 P(BARREL,1,'barrel_long','Long barrel','Accuracy +12%, range +15%, draw -8%.',90,variant=1,accuracy=.12,range=.15,draw=-.08),
-P(BARREL,2,'barrel_heavy','Heavy barrel','Damage +8%, recoil -10%, handling -8%.',130,variant=2,damage=.08,recoil=-.10,handling=-.08),
+P(BARREL,2,'barrel_heavy','Heavy barrel','Damage +8%, follow-up shots +10%, handling -8%.',130,variant=2,damage=.08,recoil=-.10,handling=-.08),
 P(ENGR,0,'engr_none','Plain metal','Nothing to read.',0),
 P(ENGR,1,'engr_vine','Vinework','Rose and briar along the frame.',55,'f0d8a0',variant=1),
 P(ENGR,2,'engr_scroll','Banker scroll','Loops within loops. Looks expensive because it is.',95,'ffd870',variant=2),
@@ -39,9 +39,9 @@ P(FIN,3,'fin_brass','Brass','Bright as a band on Sunday.',80,'e8b860'),
 P(FIN,4,'fin_nickel','Nickel','Shines. Everybody will see you coming.',110,'f8fcff'),
 P(FIN,5,'fin_case','Case-hardened','Oil-slick colours and a tougher frame. Reload +5%.',140,'b88c9c',reload=.05),
 P(STOCK,0,'wrap_none','No wrap','Wood and metal and nothing between.',0),
-P(STOCK,1,'wrap_hide','Rawhide wrap','Recoil -8%.',35,'b8865a',variant=1,recoil=-.08),
-P(STOCK,2,'wrap_black','Black leather','Recoil -8%, handling +4%.',60,'4c4048',variant=1,recoil=-.08,handling=.04),
-P(STOCK,3,'wrap_red','Oxblood leather','Recoil -6%, reload +6%.',75,'8c2c2c',variant=1,recoil=-.06,reload=.06)])
+P(STOCK,1,'wrap_hide','Rawhide wrap','Follow-up shots +8%.',35,'b8865a',variant=1,recoil=-.08),
+P(STOCK,2,'wrap_black','Black leather','Follow-up shots +8%, handling +4%.',60,'4c4048',variant=1,recoil=-.08,handling=.04),
+P(STOCK,3,'wrap_red','Oxblood leather','Follow-up shots +6%, reload +6%.',75,'8c2c2c',variant=1,recoil=-.06,reload=.06)])
 
 CONS,AMMO,THROW,QUEST,COLL,VAL,HORSE,CLOTH=range(8)
 def I(n,icon,desc,kind,price=0,sell=0,stack=99,**k): return dict(displayName=n,icon=icon,description=desc,kind=kind,price=price,sellPrice=sell,maxStack=stack,**k)
@@ -52,7 +52,7 @@ ITEMS={
 'bandage':I('Bandage','bandage','Clean linen, more or less.',CONS,5,2,12,heal=35),
 'jerky':I('Jerky','jerky','It was a cow once. It has moved on.',CONS,3,1,20,heal=18),
 'venison':I('Venison','meat','Fresh from the ridge. Better over a fire, but you are not particular.',CONS,8,4,20,heal=30),
-'whiskey':I('Whiskey','whiskey','Takes the edge off. Takes the shake out of your gun hand, too.',CONS,6,3,10,heal=12,steady=14),
+'whiskey':I('Whiskey','whiskey','Takes the edge off. Quickens your gun hand for a while, too.',CONS,6,3,10,heal=12,steady=14),
 'tonic':I('Miracle tonic','tonic','The label promises eleven things. Two of them are true.',CONS,12,5,10,heal=50),
 'medicine':I('Doctor\'s medicine','medicine','The real article. Tastes like it.',CONS,22,9,8,heal=80),
 'bigtonic':I('Dead Man\'s Tonic','bigtonic','Doc Webb mixes it for one customer.',CONS,45,18,4,heal=200,steady=8),

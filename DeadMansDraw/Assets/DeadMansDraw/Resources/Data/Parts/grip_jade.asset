@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: "grip_jade"
   displayName: "Jade inlay"
-  description: "Cold in the hand on the hottest day. Recoil -12%."
+  description: "Cold in the hand on the hottest day. Follow-up shots +12%."
   slot: 0
   index: 5
   variant: 0

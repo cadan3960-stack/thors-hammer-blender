@@ -26,12 +26,26 @@ cd Tools/Preview/Web && AOT=1 ./build_web.sh && python3 serve.py     # then open
 |---|---|---|
 | Move, climb, crouch | A D, W, S | Left stick |
 | Jump, dodge roll, run | Space, Shift, Ctrl (C in the browser) | A, B, push the stick |
-| Aim, fire, steady | Mouse, left button, right button | Right stick, RT, LT |
+| Fire, hold facing | Left button or K, right button or L | RT, LT |
 | Reload, draw or holster | R, X | X, RS |
 | Talk, open, enter | E | Y |
 | Change weapon, throw, quick item | Q Z or wheel, G, F | RB, LB, D-pad up |
 | Whistle for the horse | H | LS |
 | Bag, map, journal, pause | I, M, J, Esc or P | Back for the map, Start to pause |
+
+The gun always points the way you face and has no kick. Shots find the right height for the enemy ahead, who is marked with corner brackets.
+
+**Touch screens:** the game fills the screen, and turns sideways when the phone is held upright. Push a thumb on the left to walk. The gun draws, fires and reloads by itself at enemies ahead.
+
+**Two levels of challenge** (all numbers are in `Scripts/Core/Difficulty.cs`, chosen by what was last used to play):
+
+| | Touch | Keyboard, mouse, controller |
+|---|---|---|
+| Damage taken / dealt | x0.5 / x1.4 | x1.25 / x0.92 |
+| Enemy reaction and aim time | x1.5 | x0.82 |
+| Enemy spread | x1.6 | x0.85 |
+| Resting heals to | full, 6 a second | 30%, 2 a second |
+| Duels | one tap after the word wins; tapping early is no foul; rivals are much slower and miss more | sight by hand, early draw is a foul, rivals slightly faster |
 
 Keys can be changed in Settings. In a duel, keep still until the word **DRAW**, then fire.
 
@@ -42,7 +56,7 @@ Keys can be changed in Settings. In a duel, keep still until the word **DRAW**, 
 - **Fighting:** 11 weapons with parts, finishes and upgrades; cover, rolling, throwing weapons, explosives; gunmen, riflemen, brutes, bounty hunters and the dead of Mercy; 4 bosses with phases.
 - **Duels:** tension, feints, false bells, reaction time and aim, a rating and 6 duellists.
 - **Living in it:** 6 bounties (dead or alive), a wanted level, honour and standing by region, shops, gunsmith, stable and horses, skills, poker, the shooting yard and a horse race.
-- **Interface:** title, 3 save slots and autosave, inventory, character, journal, map, shops, settings with accessibility options (aim assist, slower duels, less flashing, high contrast, larger text, screen shake).
+- **Interface:** title, 3 save slots and autosave, inventory, character, journal, map, shops, settings with accessibility options (slower duels, less flashing, high contrast, larger text, screen shake).
 
 ## What has been tested, and how
 
@@ -53,8 +67,9 @@ The Unity Editor was not available where this was made. Everything below was run
 | Every level builds; every door, chest, person and landmark can be reached; no one-way traps | passes, 25 levels |
 | Every conversation, every branch, in every story state | passes, 31 conversations |
 | 16 screens, 1,500 random presses each; saving and loading gives back the same game | passes |
-| A bot plays the whole game with button presses, all 21 missions | finished on each of 7 random seeds, about 55 game minutes each |
-| The same, story missions only | finished on each of 4 seeds, about 20 game minutes each |
+| A bot plays the whole game with button presses, all 21 missions, computer rules | finished on seeds 1 to 3: 4, 8 and 7 deaths, 23 duels won and 9 lost |
+| The same with touch rules (never presses fire in fights, answers duels in 0.40 to 0.75 s) | finished on seeds 1 to 3: no deaths, 18 duels won and none lost |
+| Story missions only, both sets of rules | finished on seeds 1 and 2 |
 | Browser build: loads, starts, takes keyboard, mouse and touch input, draws every level and screen | checked in Chromium |
 | Scripts compile against Unity 2021.3 reference libraries, editor scripts against 2021.1 | 0 errors |
 

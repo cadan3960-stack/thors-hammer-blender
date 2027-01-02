@@ -15,7 +15,7 @@ MonoBehaviour:
   id: "whiskey"
   displayName: "Whiskey"
   icon: "whiskey"
-  description: "Takes the edge off. Takes the shake out of your gun hand, too."
+  description: "Takes the edge off. Quickens your gun hand for a while, too."
   kind: 0
   price: 6
   sellPrice: 3

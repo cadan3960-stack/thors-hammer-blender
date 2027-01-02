@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: diggers
   m_EditorClassIdentifier: 
   id: "diggers"
-  script: "Rook: Evening, boys.\nRook: I believe you have something of mine in that strongbox.\n!tip {Draw} to draw. Aim with the mouse or stick, {Fire} to shoot, {Reload} to reload. {Crouch} behind a crate for cover.\n!fight q_diggers"
+  script: "Rook: Evening, boys.\nRook: I believe you have something of mine in that strongbox.\n!tip {Draw} to draw, {Fire} to shoot, {Reload} to reload. The gun points the way you face. {Crouch} behind a crate for cover. || Face him and your gun does the shooting. Keep moving, and roll out of the way.\n!fight q_diggers"
